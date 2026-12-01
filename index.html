@@ -301,7 +301,7 @@ document.getElementById('form-open').addEventListener('click',function(){
     <div class="hsi-steps hsi-i" style="animation-delay:2.1s"><span>先檢測</span><span>預防性防護</span><span>輕工程補救</span></div>
     <div class="hsi-i" style="animation-delay:2.6s;margin-top:14px"><button id="intro-enter" type="button" style="padding:14px 34px;border:0;border-radius:99px;background:#c9a45c;color:#102638;font:700 17px/1 inherit;cursor:pointer">進入網站 ♪</button></div>
   </div>
-  <button id="intro-skip" type="button" style="position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;padding:8px 18px;border-radius:99px;border:1px solid #fff;background:rgba(16,38,56,.5);color:#fff;font-size:14px;cursor:pointer;z-index:2">略過 ✕</button>
+  
 </div>
 <audio id="hs-audio" src="/music.mp3" loop preload="auto"></audio>
 <script>
@@ -326,7 +326,8 @@ document.getElementById('form-open').addEventListener('click',function(){
     evs.forEach(function(n){document.addEventListener(n,go,true)});
   }
   function play(){if(off)return;a.muted=false;var p=a.play();if(p&&p.catch)p.catch(arm)}
-  function hide(){el.style.clipPath='inset(0 0 100% 0)';el.style.pointerEvents='none';setTimeout(function(){el.style.display='none'},1000)}
+  function top(){if(!location.hash)window.scrollTo(0,0)}
+  function hide(){top();el.style.clipPath='inset(0 0 100% 0)';el.style.pointerEvents='none';setTimeout(function(){el.style.display='none';top()},1000)}
   function close(){if(closed)return;closed=true;try{sessionStorage.setItem('hsIntro','1')}catch(e){}hide();play()}
   b.addEventListener('click',function(){
     if(a.paused){off=false;try{sessionStorage.removeItem(KEY)}catch(e){}a.muted=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}
@@ -338,9 +339,9 @@ document.getElementById('form-open').addEventListener('click',function(){
   if(h){['',':before',':after'].forEach(function(p){if(src)return;var bg=getComputedStyle(h,p||null).backgroundImage;if(bg&&bg!=='none'&&bg.indexOf('url')>-1)src=bg})}
   if(src){img.style.backgroundImage=src;img.style.backgroundSize='cover';img.style.backgroundPosition='center'}
   document.getElementById('intro-enter').addEventListener('click',close);
-  document.getElementById('intro-skip').addEventListener('click',function(){closed=true;try{sessionStorage.setItem('hsIntro','1')}catch(e){}hide()});
   setTimeout(close,9000);
   try{document.getElementById('intro-enter').focus({preventScroll:true})}catch(e){}
 })();
+</script>
 </script><style>html,body{overflow-x:clip;max-width:100%}</style>
 </script></body></html>
