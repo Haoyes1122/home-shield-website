@@ -269,27 +269,43 @@ document.getElementById('form-open').addEventListener('click',function(){
 @keyframes hsring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#hs-music[aria-pressed="true"]::after{animation:none}}
 </style>
-<button id="hs-music" type="button" aria-label="播放背景音樂" aria-pressed="false">♪</button><div id="intro" style="position:fixed;inset:0;z-index:2147483000;background:#102638;display:flex;align-items:center;justify-content:center;transition:opacity .6s">
-  <iframe id="intro-frame" title="Home Shield 開場動畫" style="border:0;height:min(640px,88vh);aspect-ratio:9/16;max-width:94vw;border-radius:18px;visibility:hidden"></iframe>
-  <button id="intro-enter" type="button" style="position:absolute;inset:0;background:#102638;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:inherit;padding:24px">
-    <span style="letter-spacing:.2em;font-size:14px;color:#3fa7d6;font-weight:700">HOME SHIELD</span>
-    <span style="font-size:28px;font-weight:900;line-height:1.4;text-align:center">守護家的每一寸<br>從防水開始</span>
-    <span style="margin-top:12px;padding:12px 28px;border-radius:99px;background:#2b8fc0;font-size:16px;font-weight:700">點擊進入</span>
-    <span style="font-size:12px;opacity:.7">本站有背景音樂，可隨時在左下角停止</span>
-  </button>
-  <button id="intro-skip" type="button" style="position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;padding:8px 18px;border-radius:99px;border:1px solid #fff;background:transparent;color:#fff;font-size:14px;cursor:pointer;z-index:2">略過 ✕</button>
+<button id="hs-music" type="button" aria-label="播放背景音樂" aria-pressed="false">♪</button><style>
+#intro .hsi-copy{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;max-width:880px}
+#intro .hsi-i{opacity:0;transform:translateY(22px);animation:hsiu .9s ease-out forwards}
+@keyframes hsiu{to{opacity:1;transform:none}}
+#intro-img{animation:hsiz 12s ease-out forwards}
+@keyframes hsiz{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+#intro .hsi-line{display:block;height:2px;width:0;background:#c9a45c;animation:hsiw 1s .2s ease-out forwards}
+@keyframes hsiw{to{width:72px}}
+#intro h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(42px,8.5vw,104px);line-height:1.18;margin:14px 0 18px;color:#fff;letter-spacing:.02em}
+#intro h1 em{font-style:normal;color:#e6c98a}
+#intro .hsi-steps span{display:inline-block;padding:7px 14px;border:1px solid rgba(230,201,138,.7);border-radius:99px;font-size:clamp(13px,1.6vw,16px);margin:0 6px 8px 0;background:rgba(16,38,56,.45)}
+@media (max-width:700px){#intro .hsi-shade{background:linear-gradient(180deg,rgba(16,38,56,.78),rgba(16,38,56,.55) 60%,rgba(16,38,56,.78))!important}}
+@media (prefers-reduced-motion:reduce){#intro-img,#intro .hsi-i,#intro .hsi-line{animation:none!important;opacity:1;transform:none;width:72px}}
+</style>
+<div id="intro" role="dialog" aria-label="Home Shield 歡迎畫面" style="position:fixed;inset:0;z-index:2147483000;background:#102638;color:#fff;overflow:hidden;clip-path:inset(0);transition:clip-path .9s cubic-bezier(.7,0,.2,1);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+  <div id="intro-img" style="position:absolute;inset:0;background:linear-gradient(135deg,#27506e,#0f2335);background-size:cover;background-position:center"></div>
+  <div class="hsi-shade" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,38,56,.86) 0%,rgba(16,38,56,.55) 55%,rgba(16,38,56,.12) 100%)"></div>
+  <div class="hsi-copy">
+    <span class="hsi-line"></span>
+    <p class="hsi-i" style="animation-delay:.3s;margin-top:18px;letter-spacing:.2em;font-size:clamp(12px,1.5vw,15px);font-weight:700;color:#e6c98a">HOME SHIELD · 房屋健康管理</p>
+    <h1 class="hsi-i" style="animation-delay:.7s">防水，<br><em>從預防開始。</em></h1>
+    <p class="hsi-i" style="animation-delay:1.5s;font-size:clamp(16px,2.2vw,22px);line-height:1.7;margin-bottom:22px">先檢測，再預防；輕微狀況，不必大拆大修。</p>
+    <div class="hsi-steps hsi-i" style="animation-delay:2.1s"><span>先檢測</span><span>預防性防護</span><span>輕工程補救</span></div>
+    <div class="hsi-i" style="animation-delay:2.6s;margin-top:14px"><button id="intro-enter" type="button" style="padding:14px 34px;border:0;border-radius:99px;background:#c9a45c;color:#102638;font:700 17px/1 inherit;cursor:pointer">進入網站 ♪</button></div>
+  </div>
+  <button id="intro-skip" type="button" style="position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;padding:8px 18px;border-radius:99px;border:1px solid #fff;background:rgba(16,38,56,.5);color:#fff;font-size:14px;cursor:pointer;z-index:2">略過 ✕</button>
 </div>
 <audio id="hs-audio" src="/music.mp3" loop preload="auto"></audio>
 <script>
 (function(){
   var el=document.getElementById('intro'),b=document.getElementById('hs-music'),a=document.getElementById('hs-audio');
-  var f=document.getElementById('intro-frame'),enter=document.getElementById('intro-enter'),skip=document.getElementById('intro-skip');
-  if(!a||!b)return;
+  if(!el||!a||!b)return;
   a.volume=.4;
-  var KEY='hsMusicOff',off=false,started=false,closed=false,mutedStart=false,armed=false;
+  var KEY='hsMusicOff',off=false,closed=false,armed=false;
   try{off=sessionStorage.getItem(KEY)==='1'}catch(e){}
   function ui(on){b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'停止背景音樂':'播放背景音樂');b.textContent=on?'■':'♪'}
-  a.addEventListener('playing',function(){if(!a.muted)ui(true)});
+  a.addEventListener('playing',function(){ui(true)});
   a.addEventListener('pause',function(){ui(false)});
   a.addEventListener('error',function(){b.textContent='!';b.setAttribute('aria-label','音樂載入失敗，請確認 music.mp3 已上傳')});
   function arm(){
@@ -297,57 +313,27 @@ document.getElementById('form-open').addEventListener('click',function(){
     var evs=['pointerdown','keydown','touchend'];
     function go(e){
       if(e&&e.target&&b.contains(e.target))return;
-      evs.forEach(function(n){document.removeEventListener(n,go,true)});
-      armed=false;
+      evs.forEach(function(n){document.removeEventListener(n,go,true)});armed=false;
       if(!off&&a.paused){a.muted=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}
     }
     evs.forEach(function(n){document.addEventListener(n,go,true)});
   }
-  function playWithSound(rewind){
-    if(off)return;
-    a.muted=false;
-    if(rewind)a.currentTime=0;
-    var p=a.play();if(p&&p.catch)p.catch(arm);
-  }
-  function hideIntro(){
-    var n=document.querySelectorAll('[id=intro]');
-    for(var i=0;i<n.length;i++){n[i].style.opacity='0';n[i].style.pointerEvents='none'}
-    setTimeout(function(){for(var i=0;i<n.length;i++){n[i].style.display='none'}},600);
-  }
-  function close(){
-    if(closed)return;closed=true;
-    try{sessionStorage.setItem('hsIntro','1')}catch(e){}
-    hideIntro();
-    if(mutedStart&&!a.paused){a.currentTime=0;a.muted=false;ui(true)}
-    else playWithSound(true);
-  }
+  function play(){if(off)return;a.muted=false;var p=a.play();if(p&&p.catch)p.catch(arm)}
+  function hide(){el.style.clipPath='inset(0 0 100% 0)';el.style.pointerEvents='none';setTimeout(function(){el.style.display='none'},1000)}
+  function close(){if(closed)return;closed=true;try{sessionStorage.setItem('hsIntro','1')}catch(e){}hide();play()}
   b.addEventListener('click',function(){
     if(a.paused){off=false;try{sessionStorage.removeItem(KEY)}catch(e){}a.muted=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}
     else{a.pause();off=true;try{sessionStorage.setItem(KEY,'1')}catch(e){}}
   });
-  window.addEventListener('message',function(e){
-    if(e.data==='hs-song-play'&&!a.paused){a.pause();ui(false)}
-    if(e.data==='hs-done'&&started){setTimeout(close,500)}
-  });
   var seen=false;try{seen=!!sessionStorage.getItem('hsIntro')&&location.search.indexOf('intro')<0}catch(e){}
-  if(!el||seen){
-    if(el)el.style.display='none';
-    closed=true;playWithSound(false);
-    return;
-  }
-  enter.addEventListener('click',function(){
-    if(started)return;started=true;
-    if(!off){a.muted=true;mutedStart=true;var p=a.play();if(p&&p.catch)p.catch(function(){mutedStart=false})}
-    f.src='/video.html';f.style.visibility='visible';enter.style.display='none';
-    setTimeout(close,16000);
-  });
-  skip.addEventListener('click',function(){
-    if(!closed&&!off){mutedStart=false;a.muted=false;a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(arm)}
-    closed=true;try{sessionStorage.setItem('hsIntro','1')}catch(e){}
-    hideIntro();
-  });
+  if(seen){el.style.display='none';closed=true;play();return}
+  var img=document.getElementById('intro-img'),h=document.querySelector('.hero-photo'),src='';
+  if(h){['',':before',':after'].forEach(function(p){if(src)return;var bg=getComputedStyle(h,p||null).backgroundImage;if(bg&&bg!=='none'&&bg.indexOf('url')>-1)src=bg})}
+  if(src){img.style.backgroundImage=src;img.style.backgroundSize='cover';img.style.backgroundPosition='center'}
+  document.getElementById('intro-enter').addEventListener('click',close);
+  document.getElementById('intro-skip').addEventListener('click',function(){closed=true;try{sessionStorage.setItem('hsIntro','1')}catch(e){}hide()});
+  setTimeout(close,9000);
+  try{document.getElementById('intro-enter').focus({preventScroll:true})}catch(e){}
 })();
-</script>
-
 </script><style>html,body{overflow-x:clip;max-width:100%}</style>
 </script></body></html>
