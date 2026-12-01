@@ -6,7 +6,14 @@
 <title>首頁｜Home Shield 房屋健康管理</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css"></head><body class="home-page">
+<link rel="stylesheet" href="./styles.css"><style>.hs-seen #intro{display:none!important}</style>
+<script>
+try{history.scrollRestoration='manual'}catch(e){}
+try{
+  if(sessionStorage.getItem('hsIntro')&&location.search.indexOf('intro')<0)document.documentElement.classList.add('hs-seen');
+  else if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+}catch(e){}
+</script></head><body class="home-page">
 <header class="site-header" id="top">
   <div class="container nav-wrap">
     <a class="brand" href="./index.html" aria-label="Home Shield 首頁"><img src="./home-shield-logo.png" alt="HOME SHIELD 房屋健康管理" class="brand-logo"></a>
