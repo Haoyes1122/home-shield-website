@@ -34,6 +34,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offs
 .msg{margin-top:6px;font-size:15px}
 .sel{margin-top:10px;font-size:13px;color:var(--mute)}
 .note{margin-top:10px;font-size:12px;color:var(--mute)}
+.tip{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--chip)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btn{border-radius:99px;padding:11px 20px;font-size:15px;font-weight:700;text-decoration:none;border:1px solid var(--water);text-align:center}
 .pri{background:var(--water);color:#fff}
@@ -64,6 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offs
     <div class="lvl" id="lvl">尚未勾選</div>
     <div class="meter"><b id="bar"></b></div>
     <div class="msg" id="msg">請從上方勾選家裡看得到的徵兆。沒有的話，不用勾選。</div>
+    <p class="tip" id="tip" hidden></p>
     <div class="sel" id="sel"></div>
     <div class="acts" id="acts" hidden>
       <a class="btn pri" id="go" href="/contact.html" target="_top">預約房屋健檢</a>
@@ -112,6 +114,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offs
     var bar=document.getElementById('bar');bar.style.width=Math.min(100,r.s/12*100)+'%';bar.style.background=l.c;
     document.getElementById('msg').textContent=n?l.m:'請從上方勾選家裡看得到的徵兆。沒有的話，不用勾選。';
     document.getElementById('sel').textContent=n?'已勾選 '+n+' 項：'+r.t.join('、'):'';
+    var tp=document.getElementById('tip');tp.hidden=!n;
+    if(n)tp.textContent=l.min>=10?'徵兆較多時，建議先由專業人員現場評估，再決定處理方式。':'先檢測，再預防。輕微狀況可先評估能否以輕工程處理，原則上不破壞牆體與管線；實際處理方式以現場評估為準。';
     document.getElementById('acts').hidden=!n;
     document.getElementById('reset').hidden=!n;
   }
