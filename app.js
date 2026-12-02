@@ -148,3 +148,4 @@
     window.addEventListener('scroll',chk,{passive:true});chk();
   });
 })();
+;(function(){var s=document.createElement('script');s.src='/ticker.js?v=1';s.defer=true;document.head.appendChild(s)})();
