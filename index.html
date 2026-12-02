@@ -352,7 +352,7 @@ document.getElementById('form-open').addEventListener('click',function(){
   if(h){['',':before',':after'].forEach(function(p){if(src)return;var bg=getComputedStyle(h,p||null).backgroundImage;if(bg&&bg!=='none'&&bg.indexOf('url')>-1)src=bg})}
   if(src){img.style.backgroundImage=src;img.style.backgroundSize='cover';img.style.backgroundPosition='center'}
   document.getElementById('intro-enter').addEventListener('click',close);
-  setTimeout(close,9000);
+  
   try{document.getElementById('intro-enter').focus({preventScroll:true})}catch(e){}
 })();
 </script>
