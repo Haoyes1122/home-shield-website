@@ -6,64 +6,80 @@
 <title>房屋健康護照（範例）｜Home Shield</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap">
 <style>
-:root{--navy:#102638;--gold:#c9a45c;--gold-d:#b08a3e;--water:#2b8fc0;--ink:#1d2f3d;--mute:#5b6f7e;--line:#d9e1e7;--bg:#eef2f5;--ok:#1f9d6b;--amber:#c97a10;
+:root{--bg:#f4eddc;--paper:#fffdf7;--cream:#fbf3df;--gold:#b8923f;--gold2:#d8b867;--ink:#2a3340;--mute:#6f6b60;--line:#e6dcc6;--ok:#3f8f5f;--watch:#c27a1a;--todo:#b5452f;--done:#2b7fa8;--na:#8a8578;--btn:#8d6a22;
 padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;padding:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wrap{max-width:820px;margin:0 auto}
-.demo{background:#fff8e6;border:1px solid #ecd9a6;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.card h2{font-size:18px;margin-bottom:4px}.card p.s{font-size:14px;color:var(--mute);margin-bottom:12px}
+.demo{background:#fff4d6;border:1px solid #e8d08a;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.box h2{font-size:18px;margin-bottom:4px}.box p.s{font-size:14px;color:var(--mute);margin-bottom:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.row input{flex:1;min-width:150px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
-button,.btn{font:inherit;cursor:pointer;border-radius:99px;padding:11px 22px;border:1px solid var(--water);background:var(--water);color:#fff;font-weight:700;text-decoration:none;display:inline-block}
-.btn.sec,button.sec{background:#fff;color:var(--water)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offset:2px}
-.msg{font-size:14px;margin-top:10px;color:#d2453b;min-height:20px}
+.row input{flex:1;min-width:150px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+button,.btn{font:inherit;line-height:1.2;cursor:pointer;border-radius:99px;padding:10px 22px;border:1px solid var(--btn);background:var(--btn);color:#fff;font-weight:700;text-decoration:none;display:inline-block}
+.btn.ghost,button.ghost{background:transparent;color:var(--btn)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{font-size:14px;margin-top:10px;color:#b5452f;min-height:20px}
 .hint{font-size:13px;color:var(--mute);margin-top:8px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 #sheet{display:none}
-.sheet{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(16,38,56,.12);padding:34px 34px 28px}
-.sheet::after{content:"範例 SAMPLE";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-28deg);font-size:min(16vw,120px);font-weight:900;color:rgba(16,38,56,.05);white-space:nowrap;pointer-events:none}
-.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--navy);padding-bottom:16px}
-.brand{font-size:12px;letter-spacing:.22em;color:var(--gold-d);font-weight:700}
-.title{font-family:"Noto Serif TC",serif;font-size:clamp(26px,5vw,36px);color:var(--navy);line-height:1.25;margin:4px 0}
-.tag{font-size:12px;letter-spacing:.1em;color:var(--mute)}
-.pno{text-align:right}.pno small{display:block;font-size:11px;letter-spacing:.12em;color:var(--mute)}.pno b{font-size:20px;color:var(--navy);letter-spacing:.06em}
-.sec{margin-top:22px;break-inside:avoid}
-.sec h3{font-size:13px;letter-spacing:.16em;color:var(--gold-d);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.sheet{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(120,95,40,.16);padding:30px 30px 26px}
+.sheet::after{content:"範例 SAMPLE";position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-28deg);font-size:min(16vw,120px);font-weight:900;color:rgba(184,146,63,.08);white-space:nowrap;pointer-events:none}
+/* 護照卡（85.6 × 54 mm，像健保卡） */
+.pcard{container-type:inline-size;width:100%;max-width:480px;aspect-ratio:85.6/54;margin:0 auto;position:relative;border-radius:14px;border:1.5px solid var(--gold);background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.75),transparent 45%),linear-gradient(135deg,#fff8e3,#f0dcab);box-shadow:0 6px 18px rgba(120,95,40,.25);overflow:hidden;color:var(--ink)}
+.pcard .stripe{position:absolute;left:0;right:0;bottom:0;height:9cqw;background:var(--ink);color:#f0dcab;display:flex;align-items:center;padding:0 5cqw;font-size:2.8cqw;letter-spacing:.14em}
+.pcard .br{position:absolute;left:5cqw;top:4.6cqw;font-size:2.9cqw;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.pcard .tt{position:absolute;left:5cqw;top:9.6cqw;font-family:"Noto Serif TC",serif;font-weight:700;font-size:8cqw;line-height:1.2}
+.pcard .st{position:absolute;right:5cqw;top:4.4cqw;font-size:3cqw;font-weight:700;color:#fff;border-radius:99px;padding:.9cqw 3cqw}
+.pcard .no{position:absolute;left:5cqw;top:23cqw;line-height:1.35}.pcard .no small{display:block;font-size:2.6cqw;letter-spacing:.14em;color:var(--mute)}.pcard .no b{font-size:6cqw;letter-spacing:.08em;line-height:1.35}
+.pcard .inf{position:absolute;left:5cqw;top:39cqw;font-size:3.1cqw;line-height:1.5;color:#4a4a42}
+.pcard .qr{position:absolute;right:5cqw;top:17cqw;width:26cqw;height:26cqw;background:#fff;border:.4cqw solid var(--gold2);border-radius:1.6cqw;padding:.8cqw}
+.pcard .qr svg{display:block;width:100%;height:100%}
+.cap{text-align:center;font-size:12px;color:var(--mute);margin:10px 0 0}
+.sec{margin-top:24px;break-inside:avoid}
+.sec h3{font-size:13px;letter-spacing:.16em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lvl div{border:1.5px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:14px;color:var(--mute);background:#fff}
+.lvl div[aria-current]{color:#fff;font-weight:700;border-color:transparent}
+.lvl .l0[aria-current]{background:var(--ok)}.lvl .l1[aria-current]{background:var(--watch)}.lvl .l2[aria-current]{background:var(--todo)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.kv div{background:#f6f8fa;border-radius:8px;padding:10px 12px}.kv small{display:block;font-size:12px;color:var(--mute)}.kv b{font-size:15px;color:var(--navy)}
-.status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.badge{display:inline-block;padding:5px 14px;border-radius:99px;color:#fff;font-weight:700;font-size:14px;background:var(--ok)}.badge.watch{background:var(--amber)}
-.tl{position:relative;padding-left:22px;border-left:2px solid var(--gold)}
+.kv div{background:var(--cream);border-radius:8px;padding:10px 12px}.kv small{display:block;font-size:12px;color:var(--mute)}.kv b{font-size:15px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.chk div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;break-inside:avoid}
+.chk b{display:block;font-size:15px;margin-bottom:6px}.chk em{font-style:normal;display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.6}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:99px;padding:2px 11px}
+.chip.ok{background:var(--ok)}.chip.watch{background:var(--watch)}.chip.todo{background:var(--todo)}.chip.done{background:var(--done)}.chip.na{background:var(--na)}
+.tl{position:relative;padding-left:22px;border-left:2px solid var(--gold2)}
 .ev{position:relative;padding:0 0 18px 6px;break-inside:avoid}
 .ev::before{content:"";position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
 .ev .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ev .t{font-weight:700;font-size:16px;color:var(--navy)}
-.ev .k{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--water);border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:1px}
-.ev .k.c{background:var(--navy)}.ev .k.f{background:var(--ok)}
+.ev .t{font-weight:700;font-size:16px}
+.ev .k{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--done);border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:1px}
+.ev .k.c{background:var(--ink)}.ev .k.f{background:var(--ok)}
 .ev ul{list-style:none;padding:0;margin-top:4px}.ev li{font-size:14px}.ev li b{color:var(--mute);font-weight:500;margin-right:6px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f6f8fa;color:var(--navy);font-weight:700;font-size:13px}
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ph div{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:6px}
-.next{background:#fbf6ea;border-left:4px solid var(--gold);padding:12px 14px;border-radius:4px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cream);font-size:13px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.team div{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:12px;background:#fff;break-inside:avoid}
+.team small{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.1em}.team b{display:block;font-size:15px;margin:2px 0}.team span{display:block;font-size:13px;color:var(--mute)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ph div{aspect-ratio:4/3;border:1.5px dashed #d8c9a4;border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:6px;background:#fffaf0}
+.next{background:var(--cream);border-left:4px solid var(--gold);padding:12px 14px;border-radius:4px;font-size:15px}
 .fine{font-size:12px;color:var(--mute);line-height:1.8;margin-top:6px}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}.sign div{border-top:1px solid var(--ink);padding-top:6px;font-size:13px;color:var(--mute)}
 .foot{margin-top:20px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
 @page{size:A4;margin:12mm}
-@media print{body{background:#fff;padding:0}.noprint{display:none!important}.sheet{box-shadow:none;border:0;border-radius:0;padding:0}.wrap{max-width:none}}
-@media (max-width:560px){.sheet{padding:22px 16px}.pno{text-align:left}.sign{grid-template-columns:1fr}}
+@media print{body{background:#fff;padding:0}.noprint{display:none!important}.sheet{box-shadow:none;border:0;border-radius:0;padding:0;background:#fff}.wrap{max-width:none}.pcard{width:85.6mm;max-width:none;box-shadow:none}}
+@media (max-width:560px){.sheet{padding:20px 14px}.sign{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="demo noprint"><b>這是範例頁面。</b>用來展示房屋健康護照的樣式與查詢、下載流程，內容為虛構資料；目前尚未提供正式的線上查詢。</div>
 
-  <div class="card noprint" id="lookup">
+  <div class="box noprint" id="lookup">
     <h2>查詢房屋健康護照</h2>
     <p class="s">請輸入護照編號與驗證碼。</p>
     <div class="row">
-      <input id="no" type="text" inputmode="text" autocomplete="off" placeholder="護照編號，例如 HS-2026-0001" aria-label="護照編號">
+      <input id="no" type="text" autocomplete="off" placeholder="護照編號，例如 HS-2026-0001" aria-label="護照編號">
       <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="驗證碼" aria-label="驗證碼">
       <button id="go" type="button">查詢</button>
     </div>
@@ -74,8 +90,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
   <div id="sheet">
     <div class="bar noprint">
       <button id="dl" type="button">下載 PDF</button>
-      <button id="back" type="button" class="sec">重新查詢</button>
-      <a class="btn sec" href="/passport.html">回到護照介紹</a>
+      <button id="back" type="button" class="ghost">重新查詢</button>
+      <a class="btn ghost" href="/passport.html">回到護照介紹</a>
     </div>
     <article class="sheet" id="doc" aria-label="房屋健康護照"></article>
     <p class="hint noprint">按「下載 PDF」後，在列印視窗的「目的地」選擇「另存為 PDF」。</p>
@@ -84,40 +100,66 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 
 <script>
 (function(){
+  var QR='<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="護照查詢 QR code"><rect width="45" height="45" fill="#fff"/><path d="M4 4h7v1h-7zM12 4h3v1h-3zM16 4h1v1h-1zM18 4h1v1h-1zM21 4h2v1h-2zM26 4h2v1h-2zM30 4h3v1h-3zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM20 5h1v1h-1zM23 5h4v1h-4zM29 5h2v1h-2zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM17 6h1v1h-1zM19 6h4v1h-4zM24 6h5v1h-5zM31 6h2v1h-2zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM15 7h1v1h-1zM18 7h2v1h-2zM22 7h1v1h-1zM24 7h1v1h-1zM26 7h2v1h-2zM29 7h2v1h-2zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h3v1h-3zM21 8h2v1h-2zM25 8h1v1h-1zM27 8h1v1h-1zM29 8h4v1h-4zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h4v1h-4zM23 9h4v1h-4zM28 9h3v1h-3zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h4v1h-4zM25 11h1v1h-1zM27 11h2v1h-2zM30 11h3v1h-3zM4 12h2v1h-2zM8 12h3v1h-3zM15 12h1v1h-1zM17 12h2v1h-2zM20 12h3v1h-3zM24 12h3v1h-3zM28 12h1v1h-1zM31 12h1v1h-1zM35 12h1v1h-1zM37 12h4v1h-4zM7 13h2v1h-2zM11 13h4v1h-4zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM26 13h2v1h-2zM30 13h3v1h-3zM36 13h1v1h-1zM38 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h6v1h-6zM22 14h1v1h-1zM25 14h3v1h-3zM29 14h4v1h-4zM37 14h1v1h-1zM39 14h1v1h-1zM4 15h3v1h-3zM8 15h1v1h-1zM14 15h2v1h-2zM17 15h1v1h-1zM19 15h8v1h-8zM28 15h1v1h-1zM30 15h4v1h-4zM35 15h4v1h-4zM40 15h1v1h-1zM5 16h7v1h-7zM14 16h1v1h-1zM16 16h2v1h-2zM20 16h2v1h-2zM24 16h5v1h-5zM30 16h2v1h-2zM34 16h2v1h-2zM38 16h1v1h-1zM40 16h1v1h-1zM5 17h2v1h-2zM14 17h1v1h-1zM17 17h3v1h-3zM21 17h2v1h-2zM24 17h1v1h-1zM27 17h3v1h-3zM31 17h2v1h-2zM36 17h4v1h-4zM5 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM14 18h1v1h-1zM19 18h2v1h-2zM22 18h1v1h-1zM24 18h5v1h-5zM31 18h1v1h-1zM34 18h2v1h-2zM4 19h2v1h-2zM8 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h4v1h-4zM23 19h3v1h-3zM30 19h1v1h-1zM32 19h1v1h-1zM35 19h1v1h-1zM37 19h3v1h-3zM4 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h3v1h-3zM17 20h2v1h-2zM20 20h2v1h-2zM24 20h3v1h-3zM30 20h1v1h-1zM32 20h4v1h-4zM38 20h1v1h-1zM40 20h1v1h-1zM4 21h1v1h-1zM6 21h4v1h-4zM12 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM21 21h2v1h-2zM26 21h2v1h-2zM29 21h1v1h-1zM31 21h3v1h-3zM36 21h4v1h-4zM5 22h1v1h-1zM7 22h4v1h-4zM15 22h5v1h-5zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h2v1h-2zM31 22h2v1h-2zM35 22h1v1h-1zM5 23h5v1h-5zM11 23h3v1h-3zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM30 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM38 23h2v1h-2zM4 24h2v1h-2zM7 24h1v1h-1zM10 24h5v1h-5zM16 24h2v1h-2zM19 24h1v1h-1zM21 24h2v1h-2zM24 24h3v1h-3zM30 24h2v1h-2zM33 24h3v1h-3zM38 24h3v1h-3zM6 25h3v1h-3zM11 25h1v1h-1zM13 25h2v1h-2zM17 25h3v1h-3zM21 25h1v1h-1zM26 25h2v1h-2zM29 25h1v1h-1zM31 25h1v1h-1zM36 25h1v1h-1zM38 25h2v1h-2zM4 26h2v1h-2zM8 26h1v1h-1zM10 26h3v1h-3zM19 26h4v1h-4zM24 26h1v1h-1zM26 26h4v1h-4zM31 26h1v1h-1zM37 26h2v1h-2zM4 27h1v1h-1zM6 27h2v1h-2zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h2v1h-2zM24 27h2v1h-2zM27 27h2v1h-2zM31 27h1v1h-1zM36 27h1v1h-1zM38 27h2v1h-2zM4 28h3v1h-3zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h1v1h-1zM23 28h4v1h-4zM28 28h1v1h-1zM30 28h1v1h-1zM33 28h3v1h-3zM38 28h3v1h-3zM4 29h4v1h-4zM9 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM19 29h1v1h-1zM21 29h2v1h-2zM26 29h2v1h-2zM29 29h1v1h-1zM31 29h2v1h-2zM36 29h4v1h-4zM6 30h1v1h-1zM10 30h1v1h-1zM12 30h10v1h-10zM25 30h5v1h-5zM31 30h3v1h-3zM35 30h2v1h-2zM6 31h1v1h-1zM8 31h2v1h-2zM12 31h1v1h-1zM14 31h2v1h-2zM17 31h1v1h-1zM20 31h2v1h-2zM24 31h3v1h-3zM31 31h1v1h-1zM33 31h2v1h-2zM38 31h2v1h-2zM4 32h4v1h-4zM10 32h2v1h-2zM13 32h1v1h-1zM16 32h2v1h-2zM20 32h1v1h-1zM23 32h6v1h-6zM30 32h1v1h-1zM32 32h5v1h-5zM38 32h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM17 33h3v1h-3zM25 33h1v1h-1zM27 33h1v1h-1zM30 33h3v1h-3zM36 33h3v1h-3zM4 34h7v1h-7zM13 34h1v1h-1zM19 34h2v1h-2zM24 34h1v1h-1zM27 34h1v1h-1zM29 34h2v1h-2zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h2v1h-2zM16 35h1v1h-1zM18 35h5v1h-5zM24 35h2v1h-2zM32 35h1v1h-1zM36 35h1v1h-1zM38 35h3v1h-3zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h4v1h-4zM17 36h2v1h-2zM20 36h3v1h-3zM24 36h3v1h-3zM32 36h5v1h-5zM38 36h3v1h-3zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM13 37h1v1h-1zM16 37h1v1h-1zM19 37h1v1h-1zM21 37h2v1h-2zM24 37h1v1h-1zM26 37h2v1h-2zM29 37h1v1h-1zM31 37h1v1h-1zM33 37h2v1h-2zM37 37h1v1h-1zM39 37h2v1h-2zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM14 38h9v1h-9zM26 38h6v1h-6zM34 38h2v1h-2zM38 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h4v1h-4zM17 39h1v1h-1zM20 39h3v1h-3zM24 39h3v1h-3zM28 39h1v1h-1zM30 39h2v1h-2zM33 39h1v1h-1zM35 39h1v1h-1zM37 39h3v1h-3zM4 40h7v1h-7zM12 40h1v1h-1zM16 40h2v1h-2zM20 40h4v1h-4zM25 40h4v1h-4zM31 40h1v1h-1zM33 40h1v1h-1zM38 40h3v1h-3z" fill="#2a3340"/></svg>';
+  var LV=[['狀況穩定','#3f8f5f'],['持續觀察','#c27a1a'],['建議處理','#b5452f']];
+  var CH={ok:'✓ 無明顯異常',watch:'● 持續觀察',todo:'! 建議處理',done:'✓ 已處理',na:'－ '};
+
   /* 範例資料：之後可改成由後端查詢回傳，版面不用重做 */
-  var SAMPLE={no:'HS-2026-0001',code:'1234',issued:'2026-11-28',
+  var SAMPLE={no:'HS-2026-0001',code:'1234',issued:'2026-11-28',level:0,
     house:[['房屋類型','集合住宅（公寓）'],['屋齡','約 35 年'],['樓層','4 樓／共 5 樓'],['所在區域','○○市○○區']],
-    status:{label:'預防性防護完成',watch:false},
+    checks:[
+      ['屋頂與女兒牆','na','不適用','非頂樓住戶'],
+      ['外牆與窗框','ok','','未見滲水痕與明顯填縫老化'],
+      ['陽台與室內濕區','done','','浴室牆角已做預防性防護'],
+      ['地下室與背水面','na','不適用','無此區域'],
+      ['水塔與管線周邊','na','未檢查','建議納入下次檢查'],
+      ['排水與導水路徑','ok','','排水順暢']],
     next:'2027 年 5 月（建議於施工後約 6 個月再次檢查）',
     events:[
       {d:'2026-09-12',k:'檢測',c:'',t:'初次檢測',rows:[['方式','自我檢查＋照片初步判斷'],['區域','浴室、陽台'],['結果','浴室牆角有輕微潮濕痕跡，其餘未見明顯異常']]},
       {d:'2026-09-20',k:'檢測',c:'',t:'現場評估',rows:[['區域','浴室'],['建議','先以輕工程方式做預防性防護，原則上不破壞牆體與管線']]},
       {d:'2026-10-03',k:'施工',c:'c',t:'預防性防護施工',rows:[['區域','浴室牆角與地面交界'],['產品','BN-1000'],['方式','專業施工'],['備註','完工後拍照留存']]},
-      {d:'2026-11-05',k:'追蹤',c:'f',t:'後續追蹤',rows:[['結果','未見新增水痕'],['建議','約 6 個月後再次檢查']]}
-    ],
-    works:[['2026-10-03','浴室牆角與地面交界','BN-1000','專業施工','完工後拍照留存']]};
+      {d:'2026-11-05',k:'追蹤',c:'f',t:'後續追蹤',rows:[['結果','未見新增水痕'],['建議','約 6 個月後再次檢查']]}],
+    works:[['2026-10-03','浴室牆角與地面交界','BN-1000','專業施工','完工後拍照留存']],
+    team:[['檢測','Home Shield 檢測人員','○○○','自我檢查與現場評估'],['施工','○○防水工程行（合作團隊）','施工人員：○○○','BN-1000 預防性防護'],['完工驗證','Home Shield','○○○','完工後拍照與驗證']]};
 
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
   function sec(title){var s=el('section','sec');s.appendChild(el('h3','',title));return s}
 
   function render(p){
     var d=document.getElementById('doc');d.textContent='';
-    var h=el('div','head'),l=el('div'),r=el('div','pno');
-    l.appendChild(el('div','brand','HOME SHIELD'));l.appendChild(el('div','title','房屋健康護照'));l.appendChild(el('div','tag','HOME HEALTH PASSPORT · 房子的健保卡'));
-    r.appendChild(el('small','','護照編號'));r.appendChild(el('b','',p.no));r.appendChild(el('small','','建立日期　'+p.issued));
-    h.appendChild(l);h.appendChild(r);d.appendChild(h);
+    var lv=LV[p.level];
+    /* 護照卡 */
+    var c=el('div','pcard');c.setAttribute('role','group');c.setAttribute('aria-label','房屋健康護照卡');
+    c.appendChild(el('div','br','HOME SHIELD'));
+    c.appendChild(el('div','tt','房屋健康護照'));
+    var st=el('div','st','● '+lv[0]);st.style.background=lv[1];c.appendChild(st);
+    var no=el('div','no');no.appendChild(el('small','','護照編號'));no.appendChild(el('b','',p.no));c.appendChild(no);
+    var inf=el('div','inf');inf.appendChild(el('div','',p.house[3][1]+'・'+p.house[0][1]));inf.appendChild(el('div','','建立日期　'+p.issued));c.appendChild(inf);
+    var q=el('div','qr');q.innerHTML=QR;c.appendChild(q);
+    c.appendChild(el('div','stripe','HOME HEALTH PASSPORT · 房子的健保卡'));
+    d.appendChild(c);
+    d.appendChild(el('p','cap','掃描 QR code，可開啟本護照的查詢頁（仍需輸入驗證碼）。'));
+
+    var s0=sec('目前狀態'),l=el('div','lvl');
+    LV.forEach(function(x,i){var b=el('div','l'+i,x[0]);if(i===p.level){b.setAttribute('aria-current','true');b.textContent='✓ '+x[0]}l.appendChild(b)});
+    s0.appendChild(l);s0.appendChild(el('p','fine','狀態依檢查當時的紀錄標示，供日後維護參考，不是鑑定結果，也不代表任何保證。'));d.appendChild(s0);
 
     var s1=sec('房屋基本資料'),kv=el('div','kv');
-    p.house.forEach(function(x){var c=el('div');c.appendChild(el('small','',x[0]));c.appendChild(el('b','',x[1]));kv.appendChild(c)});
+    p.house.forEach(function(x){var e=el('div');e.appendChild(el('small','',x[0]));e.appendChild(el('b','',x[1]));kv.appendChild(e)});
     s1.appendChild(kv);d.appendChild(s1);
 
-    var s2=sec('目前狀態'),st=el('div','status');
-    st.appendChild(el('span','badge'+(p.status.watch?' watch':''),p.status.label));
-    s2.appendChild(st);d.appendChild(s2);
+    var s2=sec('6 個重點檢查結果'),g=el('div','chk');
+    p.checks.forEach(function(x){
+      var e=el('div');e.appendChild(el('b','',x[0]));
+      e.appendChild(el('span','chip '+x[1],(x[1]==='na'?CH.na+x[2]:CH[x[1]])));
+      e.appendChild(el('em','',x[3]));g.appendChild(e);
+    });
+    s2.appendChild(g);d.appendChild(s2);
 
     var s3=sec('健康歷程'),tl=el('div','tl');
     p.events.forEach(function(e){
-      var ev=el('div','ev'),top=el('div','d',e.d);ev.appendChild(top);
+      var ev=el('div','ev');ev.appendChild(el('div','d',e.d));
       var t=el('div','t',e.t);t.appendChild(el('span','k '+e.c,e.k));ev.appendChild(t);
       var ul=el('ul');e.rows.forEach(function(r){var li=el('li');li.appendChild(el('b','',r[0]));li.appendChild(document.createTextNode(r[1]));ul.appendChild(li)});
       ev.appendChild(ul);tl.appendChild(ev);
@@ -129,16 +171,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
     p.works.forEach(function(w){var tr=el('tr');w.forEach(function(x){tr.appendChild(el('td','',x))});tb.appendChild(tr)});
     s4.appendChild(tb);d.appendChild(s4);
 
-    var s5=sec('照片紀錄'),ph=el('div','ph');
+    var s5=sec('檢測與施工人員'),tm=el('div','team');
+    p.team.forEach(function(x){var e=el('div');e.appendChild(el('small','',x[0]));e.appendChild(el('b','',x[1]));e.appendChild(el('span','',x[2]));e.appendChild(el('span','',x[3]));tm.appendChild(e)});
+    s5.appendChild(tm);s5.appendChild(el('p','fine','如需聯絡，請透過 Home Shield 官方 LINE。'));d.appendChild(s5);
+
+    var s6=sec('照片紀錄'),ph=el('div','ph');
     ['施工前照片','施工後照片','追蹤照片'].forEach(function(x){ph.appendChild(el('div','',x+'（照片位置）'))});
-    s5.appendChild(ph);d.appendChild(s5);
+    s6.appendChild(ph);d.appendChild(s6);
 
-    var s6=sec('下次建議檢查');s6.appendChild(el('div','next',p.next));d.appendChild(s6);
+    var s7=sec('下次建議檢查');s7.appendChild(el('div','next',p.next));d.appendChild(s7);
 
-    var s7=sec('說明');
-    s7.appendChild(el('p','fine','本護照記錄的是檢查與施工當時的狀況，供屋主日後維護與管理參考，不代表任何效果保證。實際處理方式依檢測結果與現場條件而定。'));
-    var sg=el('div','sign');sg.appendChild(el('div','','檢查人員'));sg.appendChild(el('div','','屋主確認'));s7.appendChild(sg);
-    d.appendChild(s7);
+    var s8=sec('說明');
+    s8.appendChild(el('p','fine','本護照記錄的是檢查與施工當時的狀況，供屋主日後維護與管理參考，不代表任何效果保證。實際處理方式依檢測結果與現場條件而定。'));
+    var sg=el('div','sign');sg.appendChild(el('div','','檢查人員'));sg.appendChild(el('div','','屋主確認'));s8.appendChild(sg);d.appendChild(s8);
 
     var f=el('div','foot');f.appendChild(el('span','','Home Shield · 房屋健康管理'));f.appendChild(el('span','','產出日期　'+new Date().toISOString().slice(0,10)));d.appendChild(f);
   }
@@ -148,8 +193,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
     var no=document.getElementById('no').value.trim().toUpperCase(),code=document.getElementById('code').value.trim();
     if(no===SAMPLE.no&&code===SAMPLE.code){
       msg.textContent='';render(SAMPLE);
-      document.getElementById('lookup').style.display='none';document.getElementById('sheet').style.display='block';
-      window.scrollTo(0,0);
+      document.getElementById('lookup').style.display='none';document.getElementById('sheet').style.display='block';window.scrollTo(0,0);
     }else msg.textContent='查無符合的資料，請確認護照編號與驗證碼。';
   }
   document.getElementById('go').addEventListener('click',lookup);
@@ -161,6 +205,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
     var old=document.title;document.title='HomeShield-房屋健康護照-'+SAMPLE.no;
     window.print();setTimeout(function(){document.title=old},500);
   });
+  try{var m=location.search.match(/[?&]no=([^&]+)/);if(m){document.getElementById('no').value=decodeURIComponent(m[1]);document.getElementById('code').focus()}}catch(e){}
 })();
 </script>
 </body>
