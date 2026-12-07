@@ -4,7 +4,7 @@
   "compatibility_date": "2026-11-25",
   "ai": { "binding": "AI" },
   "kv_namespaces": [
-    { "binding": "PASSPORTS", "id": "在這裡貼上你的 KV 命名空間 ID" }
+    { "binding": "PASSPORTS", "id": "daafcb76ab0a42cd81d244fe63d66afd" }
   ],
   "assets": {
     "directory": "./",
