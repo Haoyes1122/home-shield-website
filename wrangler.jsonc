@@ -6,6 +6,12 @@
   "kv_namespaces": [
     { "binding": "PASSPORTS", "id": "daafcb76ab0a42cd81d244fe63d66afd" }
   ],
+  "previews": {
+    "kv_namespaces": [
+      { "binding": "PASSPORTS", "id": "efe02bfd84d64cb0bf08067b00c64d9b" }
+    ],
+    "ai": { "binding": "AI" }
+  },
   "assets": {
     "directory": "./",
     "run_worker_first": ["/api/*"]

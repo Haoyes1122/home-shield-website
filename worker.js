@@ -130,16 +130,21 @@ async function passportLookup(req, env, url) {
   const code = String((b && b.code) || '').trim();
   if (!NO_RE.test(no) || !/^\d{4}$/.test(code)) return NOT_FOUND();
 
-  const rec = await env.PASSPORTS.get('p:' + no, 'json');
-  const fkey = 'f:' + no;
-  const fails = parseInt((await env.PASSPORTS.get(fkey)) || '0', 10);
-  const given = await hmacHex(env.HASH_KEY, no + ':' + code);   // 不論有沒有這筆資料，都做同樣的運算
-  if (!rec || fails >= 5) return NOT_FOUND();
-  if (!safeEq(given, rec.h)) {
-    await env.PASSPORTS.put(fkey, String(fails + 1), { expirationTtl: 3600 });
-    return NOT_FOUND();
+  try {
+    const rec = await env.PASSPORTS.get('p:' + no, 'json');
+    const fkey = 'f:' + no;
+    const fails = parseInt((await env.PASSPORTS.get(fkey)) || '0', 10);
+    const given = await hmacHex(env.HASH_KEY, no + ':' + code);   // 不論有沒有這筆資料，都做同樣的運算
+    if (!rec || fails >= 5) return NOT_FOUND();
+    if (!safeEq(given, rec.h)) {
+      await env.PASSPORTS.put(fkey, String(fails + 1), { expirationTtl: 3600 });
+      return NOT_FOUND();
+    }
+    return json({ ok: true, data: rec.d });
+  } catch (e) {
+    console.error('passportLookup service error');
+    return json({ error: 'service_unavailable' }, 503);
   }
-  return json({ ok: true, data: rec.d });
 }
 
 function cleanData(no, d) {
