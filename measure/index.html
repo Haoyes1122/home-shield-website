@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="description" content="Home Shield 房屋面積初估：在臺灣航照圖上描點，分別試算外牆及屋頂防水範圍的參考面積。">
+  <link rel="icon" href="./shield.svg" type="image/svg+xml">
+  <title>外牆與屋頂面積初估｜HOME SHIELD</title>
+  <script type="module" crossorigin src="./assets/index-CRQyRdP9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-wO5Du38A.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-draw" viewBox="0 0 24 24"><path d="M13 20H4v-4L16 4a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3l-8 8m1-9 4 4M4 16l4 4"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-3 0-1 14H7L6 6m3 0V3h6v3m-5 4v6m4-6v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20Zm9-9 3 3m-7 1 2 2m-5 1 2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M21 11c0 4-3 6-8 9l.5-2C8 19 3 16.2 3 11s4-7 9-7 9 2.5 9 7Z"/><path d="M8 11h.01m4 0h.01m4 0h.01"/></symbol>
+    <symbol id="i-wall" viewBox="0 0 24 24"><path d="M4 21V5l10-2v18m0-13 6 2v11M2 21h20M8 8h2m-2 4h2m-2 4h2m7-3h.01m0 4h.01"/></symbol>
+    <symbol id="i-roof" viewBox="0 0 24 24"><path d="m3 14 9-8 9 8m-15-2v6h12v-6m-4-3V5h3v6M9 18h6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 4h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到量測工具</a>
+  <header class="site-head">
+    <div class="shell head-inner">
+      <a class="brand" href="https://home-shield-website.shihhao1122.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Home Shield 房屋健康管理首頁（新視窗）">
+        <img src="./shield.svg" width="40" height="40" alt="">
+        <span><strong>HOME SHIELD</strong><small>房屋健康管理</small></span>
+      </a>
+      <a class="home-link" href="https://home-shield-website.shihhao1122.workers.dev/" target="_blank" rel="noopener noreferrer">返回品牌網站 <svg><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="kicker-mark"></span> 房屋健檢工具 <span class="kicker-slash">/</span> <span lang="en">FIELD TOOL 01</span> <span class="badge">測試版</span></div>
+        <h1 id="title">防水面積<span>初估</span></h1>
+        <p>在航照上描點，或直接輸入尺寸，試算外牆與屋頂的參考面積。</p>
+      </div>
+      <ol class="steps" id="map-steps" aria-label="航照量測步驟">
+        <li data-step="1" aria-current="step"><b>01</b><span>描繪輪廓</span></li>
+        <li data-step="2"><b>02</b><span id="step-input">輸入牆高</span></li>
+        <li data-step="3"><b>03</b><span>查看結果</span></li>
+      </ol>
+    </section>
+
+    <div class="measure-toolbar">
+      <div class="mode-bar" role="group" aria-label="量測項目">
+        <span class="mode-label">量測項目</span>
+        <button class="button mode-button" type="button" id="wall-mode" aria-pressed="true"><svg aria-hidden="true"><use href="#i-wall"/></svg> 外牆面積</button>
+        <button class="button mode-button" type="button" id="roof-mode" aria-pressed="false"><svg aria-hidden="true"><use href="#i-roof"/></svg> 屋頂面積</button>
+      </div>
+      <div class="mode-bar" role="group" aria-label="量測方式">
+        <span class="mode-label">量測方式</span>
+        <button class="button mode-button" type="button" id="map-method" aria-pressed="true" aria-controls="map-workspace"><svg aria-hidden="true"><use href="#i-map"/></svg> 航照描點</button>
+        <button class="button mode-button" type="button" id="manual-method" aria-pressed="false" aria-controls="manual-workspace"><svg aria-hidden="true"><use href="#i-calc"/></svg> 手動輸入</button>
+      </div>
+    </div>
+
+    <div id="map-workspace">
+    <div class="workspace">
+      <section class="map-card panel" aria-labelledby="map-title">
+        <div class="panel-head map-head">
+          <div><div class="micro"><span>01</span> MAP WORKSPACE</div><h2 id="map-title">在地圖上標出建物</h2></div>
+          <button class="button example" id="demo" type="button"><svg><use href="#i-play"/></svg> 載入示範</button>
+        </div>
+        <div class="map-stage">
+          <div id="map" role="region" aria-label="臺灣航照地圖。描點時可按 Enter 在地圖中心加點。" aria-describedby="map-help"></div>
+          <div class="map-top-controls">
+            <div class="layer-toggle" role="group" aria-label="選擇地圖底圖">
+              <button type="button" id="photo" aria-pressed="true"><svg><use href="#i-map"/></svg>航照</button>
+              <button type="button" id="street" aria-pressed="false">街道</button>
+            </div>
+            <details class="location" id="location">
+              <summary title="移動地圖至其他位置"><svg><use href="#i-pin"/></svg><span>移動地圖</span></summary>
+              <div class="location-box">
+                <label for="places">快速跳轉</label>
+                <select id="places">
+                  <option value="">選擇地區</option><option value="taipei">臺北・信義區</option><option value="newtaipei">新北・板橋區</option><option value="taoyuan">桃園・桃園區</option><option value="taichung">臺中・西屯區</option><option value="tainan">臺南・中西區</option><option value="kaohsiung">高雄・苓雅區</option>
+                </select>
+                <form id="coordinate-form">
+                  <label for="coordinates">或貼上經緯度</label>
+                  <input id="coordinates" placeholder="例如 25.0375, 121.5637" autocomplete="off" spellcheck="false">
+                  <button class="button" type="submit">前往座標</button>
+                  <p class="form-error" id="coordinate-error" role="status" hidden></p>
+                </form>
+              </div>
+            </details>
+          </div>
+          <div id="map-mode" class="map-mode"><span></span>瀏覽模式</div>
+          <div class="map-buttons" role="group" aria-label="地圖縮放與定位">
+            <div class="zoom-pair"><button id="zoom-in" type="button" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button><button id="zoom-out" type="button" title="縮小" aria-label="縮小"><svg><use href="#i-minus"/></svg></button></div>
+            <button id="locate" type="button" title="定位到目前位置" aria-label="定位到目前位置"><svg><use href="#i-locate"/></svg></button>
+          </div>
+          <div class="map-crosshair" aria-hidden="true">+</div>
+          <p class="tile-error" id="tile-error" role="status" hidden>目前部分底圖未載入。可切換底圖，或稍後再試。</p>
+        </div>
+        <div class="map-actions">
+          <div class="edit-actions">
+            <button type="button" id="draw" class="button primary"><svg><use href="#i-draw"/></svg><span>開始描點</span></button>
+            <button type="button" id="finish" class="button soft" disabled><svg><use href="#i-check"/></svg> 完成圈選</button>
+            <button type="button" id="undo" class="button icon-button" disabled title="撤銷上一點" aria-label="撤銷上一點"><svg><use href="#i-undo"/></svg></button>
+            <button type="button" id="clear" class="button icon-button" disabled title="清除重畫" aria-label="清除重畫"><svg><use href="#i-trash"/></svg></button>
+          </div>
+          <span id="point-count" class="point-count">0 個轉角</span>
+        </div>
+        <div class="map-help" id="map-help" role="status"><svg><use href="#i-info"/></svg><span id="map-help-text">先找到建物，再按「開始描點」。依順序點選外緣轉角，至少 3 點。</span></div>
+        <div class="reuse-strip" id="reuse-strip" hidden><button class="button soft" type="button" id="reuse-wall"><svg aria-hidden="true"><use href="#i-copy"/></svg> 沿用外牆輪廓</button><small>屋頂邊界若不同，請另外描點。</small></div>
+      </section>
+
+      <aside class="side" aria-label="試算設定與結果">
+        <section class="panel height-card" id="wall-settings" aria-labelledby="height-title">
+          <div class="micro"><span>02</span> WALL HEIGHT</div>
+          <h2 id="height-title">設定外牆高度</h2>
+          <label for="height">共用牆高 <span>公尺</span></label>
+          <div class="height-entry"><svg><use href="#i-ruler"/></svg><input id="height" type="number" min="0.01" max="1000" step="any" inputmode="decimal" placeholder="例如 12" aria-describedby="height-hint height-error"><span>m</span></div>
+          <p class="subtle" id="height-hint">從圖說或現場取得高度；若各面高度不同，可在明細分別調整。</p>
+          <p class="form-error" id="height-error" role="status" hidden>請輸入大於 0、且不超過 1,000 m 的牆高。</p>
+        </section>
+        <section class="panel height-card" id="roof-settings" aria-labelledby="roof-type-title" hidden>
+          <div class="micro"><span>02</span> ROOF SETTINGS</div>
+          <h2 id="roof-type-title">設定屋頂類型</h2>
+          <fieldset class="roof-choices" aria-labelledby="roof-type-title">
+            <label><input type="radio" name="roof-type" value="flat" id="roof-flat" checked><span>平屋頂</span></label>
+            <label><input type="radio" name="roof-type" value="sloped" id="roof-sloped"><span>斜屋頂</span></label>
+          </fieldset>
+          <p class="subtle" id="flat-hint">平屋頂直接使用圈出的水平面積，不需要牆高。</p>
+          <div id="slope-field" hidden>
+            <label for="slope">已知坡度 <span>與水平面夾角</span></label>
+            <div class="height-entry"><svg aria-hidden="true"><use href="#i-ruler"/></svg><input id="slope" type="number" min="0" step="any" inputmode="decimal" placeholder="例如 30" aria-describedby="slope-hint slope-error"><span>°</span></div>
+            <p class="subtle" id="slope-hint">只適用於圈選範圍內各屋面坡度相同的情況。角度不明時，可先看水平投影。</p>
+            <p class="form-error" id="slope-error" role="status" hidden>請輸入大於或等於 0、且小於 90 度的角度。</p>
+          </div>
+        </section>
+        <section class="result-card" aria-labelledby="area-title">
+          <div class="micro"><span>03</span> AREA ESTIMATE</div>
+          <div class="result-title"><h2 id="area-title">外牆毛面積</h2><span id="area-badge">未扣門窗</span></div>
+          <p class="area-number" aria-live="polite"><output id="total" for="height">—</output><span>m²</span></p>
+          <p class="result-hint" id="result-hint">完成圈選並輸入牆高後顯示</p>
+          <div class="metrics">
+            <div><span>輪廓周長</span><strong id="perimeter">—</strong><small> m</small></div>
+            <div><span id="footprint-label">平面投影（非外牆）</span><strong id="footprint">—</strong><small> m²</small></div>
+          </div>
+          <p class="result-caveat" id="result-caveat">屋頂邊線可能與牆面不同。正式報價須以現場複丈及施工範圍確認為準。</p>
+        </section>
+        <section class="panel share-card" aria-label="複製摘要並用 LINE 洽詢">
+          <button type="button" class="button soft" id="copy" disabled><svg><use href="#i-copy"/></svg> 複製試算摘要</button>
+          <a href="https://home-shield-website.shihhao1122.workers.dev/line.html" target="_blank" rel="noopener noreferrer" class="button text-link"><svg><use href="#i-line"/></svg> LINE 洽詢 <svg class="external"><use href="#i-arrow-up"/></svg></a>
+          <p id="copy-status" role="status" hidden></p>
+          <textarea id="copy-fallback" rows="5" readonly aria-label="可手動複製的試算摘要" hidden></textarea>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel detail-card" id="wall-detail" aria-labelledby="detail-title">
+      <div class="panel-head detail-head"><div><div class="micro"><span>DETAIL</span> WALL BREAKDOWN</div><h2 id="detail-title">各面外牆明細</h2></div><span class="detail-tag" id="wall-count">尚無牆面</span></div>
+      <p class="empty" id="empty-detail">每標記一條邊線，這裡就會列出該段的推估長度。高度留白時，採用共用牆高。</p>
+      <table id="walls" hidden>
+        <thead><tr><th scope="col">牆面</th><th scope="col">水平長度</th><th scope="col">牆高</th><th scope="col">毛面積</th></tr></thead>
+        <tbody id="wall-rows"></tbody>
+      </table>
+    </section>
+    <section class="notice" aria-label="量測限制">
+      <svg><use href="#i-info"/></svg><div><strong>試算僅供初步評估</strong><p id="limit-text">航照上的屋頂邊線可能與實際牆面不一致；高度由使用者提供，不會從航照推算。以直立矩形牆面計算，未扣門窗。正式報價以現場複丈及施工範圍確認為準。</p></div>
+    </section>
+    </div>
+
+    <div id="manual-workspace" hidden>
+      <div class="workspace manual-layout">
+        <section class="panel manual-card" aria-labelledby="manual-title">
+          <div class="panel-head">
+            <div><div class="micro"><span>01</span> MANUAL MEASURE</div><h2 id="manual-title">輸入外牆尺寸</h2></div>
+            <span class="detail-tag">不需要地圖</span>
+          </div>
+          <p class="manual-intro" id="manual-intro">量好牆面寬、高後，直接填入公尺。不同牆面或不規則範圍可拆成不重疊的區塊。</p>
+          <div class="manual-rows" id="manual-rows"></div>
+          <div class="manual-actions">
+            <button class="button primary" type="button" id="add-part"><svg aria-hidden="true"><use href="#i-plus"/></svg> 新增區塊</button>
+            <span id="manual-count" class="point-count" aria-live="polite">已填 0 / 1 區塊</span>
+          </div>
+        </section>
+        <aside class="side" aria-label="手動輸入試算結果">
+          <section class="result-card" aria-labelledby="manual-result-title">
+            <div class="micro"><span>02</span> AREA ESTIMATE</div>
+            <div class="result-title"><h2 id="manual-result-title">外牆毛面積</h2><span id="manual-badge">未扣門窗</span></div>
+            <p class="area-number" aria-live="polite"><output id="manual-total">—</output><span>m²</span></p>
+            <p class="result-hint" id="manual-result-hint">輸入區塊尺寸後顯示面積</p>
+            <p class="result-caveat" id="manual-caveat">用你提供的尺寸試算；正式報價須依現場複丈及施工範圍確認。</p>
+          </section>
+          <section class="panel share-card" aria-label="複製手動試算摘要並用 LINE 洽詢">
+            <button type="button" class="button soft" id="manual-copy" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg> 複製試算摘要</button>
+            <a href="https://home-shield-website.shihhao1122.workers.dev/line.html" target="_blank" rel="noopener noreferrer" class="button text-link"><svg aria-hidden="true"><use href="#i-line"/></svg> LINE 洽詢 <svg class="external" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+            <p class="manual-copy-status" id="manual-copy-status" role="status" hidden></p>
+            <textarea class="manual-copy-fallback" id="manual-copy-fallback" rows="5" readonly aria-label="可手動複製的試算摘要" hidden></textarea>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="shell site-footer"><span>HOME SHIELD <b>／</b> 房屋健康管理</span><span>描點與輸入尺寸在瀏覽器內試算，不會自動傳送給 Home Shield。</span></footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><h2 id="reset-title"></h2><p id="reset-message"></p><div><button value="cancel" class="button" autofocus>取消</button><button value="ok" id="reset-confirm" class="button primary">確定</button></div></form></dialog>
+</body>
+</html>
