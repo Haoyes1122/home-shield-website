@@ -71,6 +71,8 @@ img{max-width:100%}
 .featured p{color:#d3dcdf}
 .solution-card a{font-size:12px;font-weight:700;color:var(--navy)}
 .featured a{color:#f0dfa9}
+.trust-company{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+.contact-promise{max-width:650px;margin:0 auto 18px;color:#d4dfe1;font-size:13px;line-height:1.9}
 .product-grid{gap:100px}
 .product-visual{min-height:440px;position:relative;display:grid;place-items:center;background:linear-gradient(140deg,#e8e8df,#f7f7f3);overflow:hidden}
 .product-orbit{position:absolute;border:1px solid rgba(177,140,67,.35);border-radius:50%;width:360px;height:360px}
