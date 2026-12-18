@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找地好靈通｜土地整合查詢與坪效分析</title>
+<meta name="description" content="找地好靈通：土地整合查詢與坪效分析，整合位置、面積、使用分區、公共設施保留用地提醒、地圖套繪與坪效分析。">
+<meta name="theme-color" content="#0b2e3d">
+<meta name="apple-mobile-web-app-title" content="找地好靈通">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-labelledby%3D%22title%20desc%22%3E%20%3Ctitle%20id%3D%22title%22%3E%E6%89%BE%E5%9C%B0%E5%A5%BD%E9%9D%88%E9%80%9A%3C%2Ftitle%3E%20%3Cdesc%20id%3D%22desc%22%3E%E6%89%8B%E6%8C%87%E9%BB%9E%E9%81%B8%E5%9C%B0%E5%9C%96%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%E8%88%87%E5%9C%9F%E5%9C%B0%E6%A0%BC%E7%B7%9A%3C%2Fdesc%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b2e3d%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f766e%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22pin%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f2d67c%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9a227%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23bg%29%22%2F%3E%20%3C%21--%20%E5%9C%9F%E5%9C%B0%E6%A0%BC%E7%B7%9A%20--%3E%20%3Cpath%20d%3D%22M5%2043%20L20%2038%20L31%2042%20L45%2037%20M10%2058%20L17%2040%20L15%2025%20M31%2058%20L31%2042%20L36%2029%20M5%2030%20L15%2025%20L27%2029%20L43%2023%22%20fill%3D%22none%22%20stroke%3D%22%23e8c766%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.28%22%2F%3E%20%3C%21--%20%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%20--%3E%20%3Cpath%20d%3D%22M25%205.5c6.6%200%2011.8%205.1%2011.8%2011.5%200%208.4-11.8%2020-11.8%2020S13.2%2025.4%2013.2%2017C13.2%2010.6%2018.4%205.5%2025%205.5Z%22%20fill%3D%22url%28%23pin%29%22%20stroke%3D%22%23fff3c4%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%224.8%22%20fill%3D%22%230b2e3d%22%2F%3E%20%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%21--%20%E9%BB%9E%E9%81%B8%E6%B3%A2%E7%B4%8B%20--%3E%20%3Cpath%20d%3D%22M31.5%2031.5a7%207%200%200%201%205%205%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%20%3Cpath%20d%3D%22M34.5%2027.5a11.5%2011.5%200%200%201%207.5%208%22%20fill%3D%22none%22%20stroke%3D%22%23e8c766%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22%2F%3E%20%3C%21--%20%E6%89%8B%E6%8C%87%E9%BB%9E%E9%81%B8%EF%BC%9A%E9%A3%9F%E6%8C%87%E6%9C%9D%E4%B8%8A%E9%BB%9E%E5%90%91%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%EF%BC%8C%E6%8F%A1%E6%8B%B3%E8%88%87%E6%89%8B%E8%85%95%E5%9C%A8%E5%8F%B3%E4%B8%8B%20--%3E%20%3Cpath%20d%3D%22M42.2%2027.2c2.9%200%204.9%202.2%204.9%205.2v8.7c1.7-1.3%204.4-.7%205.6%201.3%201.6-1.1%204-.4%204.9%201.6%201.5-.6%203.5.4%204%202.2l1.4%2017.8H37.2l-1.7-11.2c-.4-2.9.7-5.6%202.9-7.2V32.4c0-3%201.7-5.2%203.8-5.2Z%22%20fill%3D%22%23f4c7a1%22%20stroke%3D%22%230b2e3d%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%21--%20%E6%8B%87%E6%8C%87%20--%3E%20%3Cpath%20d%3D%22M38.4%2045.6c-3.8-.8-6.4%201-6.8%203.7-.4%203%202%205.4%205.8%206.1l2.3.4-1.3-10.2Z%22%20fill%3D%22%23f4c7a1%22%20stroke%3D%22%230b2e3d%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%21--%20%E6%8C%87%E7%94%B2%E8%88%87%E9%97%9C%E7%AF%80%E7%B7%9A%EF%BC%8C%E5%B0%8F%E5%B0%BA%E5%AF%B8%E4%BB%8D%E4%BF%9D%E7%95%99%E6%89%8B%E6%8C%87%E8%BE%A8%E8%AD%98%20--%3E%20%3Cellipse%20cx%3D%2242.4%22%20cy%3D%2232.2%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20fill%3D%22%23fff7ed%22%20opacity%3D%22.92%22%2F%3E%20%3Cpath%20d%3D%22M39.2%2039.2h6.4M47.2%2043.5v6.2M53%2045.2v5.8%22%20fill%3D%22none%22%20stroke%3D%22%23b7794c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E">
+<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-labelledby%3D%22title%20desc%22%3E%20%3Ctitle%20id%3D%22title%22%3E%E6%89%BE%E5%9C%B0%E5%A5%BD%E9%9D%88%E9%80%9A%3C%2Ftitle%3E%20%3Cdesc%20id%3D%22desc%22%3E%E6%89%8B%E6%8C%87%E9%BB%9E%E9%81%B8%E5%9C%B0%E5%9C%96%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%E8%88%87%E5%9C%9F%E5%9C%B0%E6%A0%BC%E7%B7%9A%3C%2Fdesc%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b2e3d%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f766e%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22pin%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f2d67c%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9a227%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23bg%29%22%2F%3E%20%3C%21--%20%E5%9C%9F%E5%9C%B0%E6%A0%BC%E7%B7%9A%20--%3E%20%3Cpath%20d%3D%22M5%2043%20L20%2038%20L31%2042%20L45%2037%20M10%2058%20L17%2040%20L15%2025%20M31%2058%20L31%2042%20L36%2029%20M5%2030%20L15%2025%20L27%2029%20L43%2023%22%20fill%3D%22none%22%20stroke%3D%22%23e8c766%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.28%22%2F%3E%20%3C%21--%20%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%20--%3E%20%3Cpath%20d%3D%22M25%205.5c6.6%200%2011.8%205.1%2011.8%2011.5%200%208.4-11.8%2020-11.8%2020S13.2%2025.4%2013.2%2017C13.2%2010.6%2018.4%205.5%2025%205.5Z%22%20fill%3D%22url%28%23pin%29%22%20stroke%3D%22%23fff3c4%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%224.8%22%20fill%3D%22%230b2e3d%22%2F%3E%20%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%21--%20%E9%BB%9E%E9%81%B8%E6%B3%A2%E7%B4%8B%20--%3E%20%3Cpath%20d%3D%22M31.5%2031.5a7%207%200%200%201%205%205%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%20%3Cpath%20d%3D%22M34.5%2027.5a11.5%2011.5%200%200%201%207.5%208%22%20fill%3D%22none%22%20stroke%3D%22%23e8c766%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22%2F%3E%20%3C%21--%20%E6%89%8B%E6%8C%87%E9%BB%9E%E9%81%B8%EF%BC%9A%E9%A3%9F%E6%8C%87%E6%9C%9D%E4%B8%8A%E9%BB%9E%E5%90%91%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%EF%BC%8C%E6%8F%A1%E6%8B%B3%E8%88%87%E6%89%8B%E8%85%95%E5%9C%A8%E5%8F%B3%E4%B8%8B%20--%3E%20%3Cpath%20d%3D%22M42.2%2027.2c2.9%200%204.9%202.2%204.9%205.2v8.7c1.7-1.3%204.4-.7%205.6%201.3%201.6-1.1%204-.4%204.9%201.6%201.5-.6%203.5.4%204%202.2l1.4%2017.8H37.2l-1.7-11.2c-.4-2.9.7-5.6%202.9-7.2V32.4c0-3%201.7-5.2%203.8-5.2Z%22%20fill%3D%22%23f4c7a1%22%20stroke%3D%22%230b2e3d%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%21--%20%E6%8B%87%E6%8C%87%20--%3E%20%3Cpath%20d%3D%22M38.4%2045.6c-3.8-.8-6.4%201-6.8%203.7-.4%203%202%205.4%205.8%206.1l2.3.4-1.3-10.2Z%22%20fill%3D%22%23f4c7a1%22%20stroke%3D%22%230b2e3d%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%21--%20%E6%8C%87%E7%94%B2%E8%88%87%E9%97%9C%E7%AF%80%E7%B7%9A%EF%BC%8C%E5%B0%8F%E5%B0%BA%E5%AF%B8%E4%BB%8D%E4%BF%9D%E7%95%99%E6%89%8B%E6%8C%87%E8%BE%A8%E8%AD%98%20--%3E%20%3Cellipse%20cx%3D%2242.4%22%20cy%3D%2232.2%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20fill%3D%22%23fff7ed%22%20opacity%3D%22.92%22%2F%3E%20%3Cpath%20d%3D%22M39.2%2039.2h6.4M47.2%2043.5v6.2M53%2045.2v5.8%22%20fill%3D%22none%22%20stroke%3D%22%23b7794c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-labelledby%3D%22title%20desc%22%3E%20%3Ctitle%20id%3D%22title%22%3E%E6%89%BE%E5%9C%B0%E5%A5%BD%E9%9D%88%E9%80%9A%3C%2Ftitle%3E%20%3Cdesc%20id%3D%22desc%22%3E%E6%89%8B%E6%8C%87%E9%BB%9E%E9%81%B8%E5%9C%B0%E5%9C%96%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%E8%88%87%E5%9C%9F%E5%9C%B0%E6%A0%BC%E7%B7%9A%3C%2Fdesc%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b2e3d%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f766e%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22pin%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f2d67c%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9a227%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23bg%29%22%2F%3E%20%3C%21--%20%E5%9C%9F%E5%9C%B0%E6%A0%BC%E7%B7%9A%20--%3E%20%3Cpath%20d%3D%22M5%2043%20L20%2038%20L31%2042%20L45%2037%20M10%2058%20L17%2040%20L15%2025%20M31%2058%20L31%2042%20L36%2029%20M5%2030%20L15%2025%20L27%2029%20L43%2023%22%20fill%3D%22none%22%20stroke%3D%22%23e8c766%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.28%22%2F%3E%20%3C%21--%20%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%20--%3E%20%3Cpath%20d%3D%22M25%205.5c6.6%200%2011.8%205.1%2011.8%2011.5%200%208.4-11.8%2020-11.8%2020S13.2%2025.4%2013.2%2017C13.2%2010.6%2018.4%205.5%2025%205.5Z%22%20fill%3D%22url%28%23pin%29%22%20stroke%3D%22%23fff3c4%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%224.8%22%20fill%3D%22%230b2e3d%22%2F%3E%20%3Ccircle%20cx%3D%2225%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%21--%20%E9%BB%9E%E9%81%B8%E6%B3%A2%E7%B4%8B%20--%3E%20%3Cpath%20d%3D%22M31.5%2031.5a7%207%200%200%201%205%205%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%20%3Cpath%20d%3D%22M34.5%2027.5a11.5%2011.5%200%200%201%207.5%208%22%20fill%3D%22none%22%20stroke%3D%22%23e8c766%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22%2F%3E%20%3C%21--%20%E6%89%8B%E6%8C%87%E9%BB%9E%E9%81%B8%EF%BC%9A%E9%A3%9F%E6%8C%87%E6%9C%9D%E4%B8%8A%E9%BB%9E%E5%90%91%E5%AE%9A%E4%BD%8D%E6%A8%99%E8%A8%98%EF%BC%8C%E6%8F%A1%E6%8B%B3%E8%88%87%E6%89%8B%E8%85%95%E5%9C%A8%E5%8F%B3%E4%B8%8B%20--%3E%20%3Cpath%20d%3D%22M42.2%2027.2c2.9%200%204.9%202.2%204.9%205.2v8.7c1.7-1.3%204.4-.7%205.6%201.3%201.6-1.1%204-.4%204.9%201.6%201.5-.6%203.5.4%204%202.2l1.4%2017.8H37.2l-1.7-11.2c-.4-2.9.7-5.6%202.9-7.2V32.4c0-3%201.7-5.2%203.8-5.2Z%22%20fill%3D%22%23f4c7a1%22%20stroke%3D%22%230b2e3d%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%21--%20%E6%8B%87%E6%8C%87%20--%3E%20%3Cpath%20d%3D%22M38.4%2045.6c-3.8-.8-6.4%201-6.8%203.7-.4%203%202%205.4%205.8%206.1l2.3.4-1.3-10.2Z%22%20fill%3D%22%23f4c7a1%22%20stroke%3D%22%230b2e3d%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%21--%20%E6%8C%87%E7%94%B2%E8%88%87%E9%97%9C%E7%AF%80%E7%B7%9A%EF%BC%8C%E5%B0%8F%E5%B0%BA%E5%AF%B8%E4%BB%8D%E4%BF%9D%E7%95%99%E6%89%8B%E6%8C%87%E8%BE%A8%E8%AD%98%20--%3E%20%3Cellipse%20cx%3D%2242.4%22%20cy%3D%2232.2%22%20rx%3D%222.5%22%20ry%3D%223.3%22%20fill%3D%22%23fff7ed%22%20opacity%3D%22.92%22%2F%3E%20%3Cpath%20d%3D%22M39.2%2039.2h6.4M47.2%2043.5v6.2M53%2045.2v5.8%22%20fill%3D%22none%22%20stroke%3D%22%23b7794c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E">
+<style>
+:root{--navy:#0b2e3d;--navy2:#123f4f;--teal:#0f766e;--teal2:#14b8a6;--gold:#c9a227;--gold2:#e8c766;--ink:#17252b;--muted:#61727a;--line:#dbe7e4;--bg:#eef4f3;--card:#fff;--soft:#f2f8f6;--shadow:0 10px 30px rgba(11,46,61,.10);--shadow2:0 4px 14px rgba(11,46,61,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:linear-gradient(180deg,#e7f0ee 0,#f7f9f8 340px);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,var(--navy) 0,var(--navy2) 55%,var(--teal) 130%);color:#fff;padding:30px 18px 26px;border-bottom:4px solid var(--gold);box-shadow:var(--shadow2)}
+header h1{font-size:32px;letter-spacing:.08em;font-weight:900;line-height:1.15}
+.brand{display:flex;align-items:center;gap:15px;max-width:760px;margin:0 auto}.brandLogo{width:62px;height:62px;flex:0 0 62px;border-radius:15px;box-shadow:0 8px 22px rgba(0,0,0,.28),0 0 0 1px rgba(232,199,102,.45)}.brandText{min-width:0}header .subtitle{margin:3px 0 0;color:var(--gold2);font-size:16px;font-weight:800;letter-spacing:.14em}header p#modeIntro{margin-left:0;margin-right:0}
+header p{opacity:.92;font-size:14.5px;margin:8px auto 0;max-width:760px;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:16px 12px 64px}
+button{font-family:inherit;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+button:active{transform:scale(.985)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.modeSwitch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px;background:rgba(255,255,255,.75);padding:8px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow2);backdrop-filter:blur(8px)}
+.modeSwitch button{padding:16px 10px;border:2px solid transparent;border-radius:15px;background:transparent;color:var(--navy);cursor:pointer;text-align:center}
+.modeSwitch button b{display:block;font-size:20px;margin-bottom:4px;letter-spacing:.03em}
+.modeSwitch button small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.modeSwitch button.on{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28);border-color:rgba(201,162,39,.65)}
+.modeSwitch button.on small{color:#d7f3ec}
+.modeNote{background:#fffdf4;border:1px solid #ead9a0;border-left:5px solid var(--gold);border-radius:14px;padding:12px 15px;margin-bottom:12px;font-size:15px;box-shadow:var(--shadow2)}
+.stepnav{position:sticky;top:8px;z-index:50;display:flex;gap:6px;background:rgba(255,255,255,.92);padding:7px;margin-bottom:14px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.stepnav button{flex:1;padding:11px 2px;font-size:15px;font-weight:800;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--navy);cursor:pointer}
+.stepnav button.on{background:linear-gradient(135deg,var(--teal),var(--navy2));color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.25)}
+.stepnav button small{display:block;font-size:11px;font-weight:600;opacity:.78;letter-spacing:.08em}
+.step{display:none;background:var(--card);border:1px solid rgba(219,231,228,.9);border-radius:22px;padding:22px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.step.active{display:block}
+.step h2{font-size:22px;margin-bottom:8px;color:var(--navy);letter-spacing:.03em}
+.step h2 .no{display:inline-block;background:linear-gradient(135deg,var(--gold),#a8841c);color:#fff;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;margin-right:9px;font-size:16px;box-shadow:0 4px 10px rgba(201,162,39,.35)}
+.progress{font-size:13px;font-weight:800;color:var(--teal);background:#e6f5f1;border:1px solid #bfe6dc;border-radius:99px;padding:4px 11px;float:right}
+.hint{color:var(--muted);font-size:14.5px;margin-bottom:14px;line-height:1.7}
+.bigbtn{display:block;width:100%;padding:15px;font-size:17px;font-weight:800;border:2px solid var(--teal);border-radius:15px;background:#fff;color:var(--navy);margin-bottom:10px;cursor:pointer;box-shadow:0 2px 8px rgba(11,46,61,.05)}
+.bigbtn.on{background:linear-gradient(135deg,var(--teal),var(--navy2));color:#fff;border-color:transparent;box-shadow:0 7px 18px rgba(15,118,110,.24)}
+.row{display:flex;gap:10px}.row .bigbtn{flex:1}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:10px 0}
+.blk{padding:12px 6px;border:2px solid var(--line);border-radius:13px;background:#fff;font-size:14px;cursor:pointer;text-align:center}
+.blk b{display:block;font-size:16px}.blk.on{border-color:var(--teal);background:#e6f5f1}
+.summary{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;border-radius:17px;padding:18px;margin-top:12px;box-shadow:var(--shadow2)}
+.summary .big{font-size:30px;font-weight:900}
+.zbar{margin-top:8px;font-size:14px}.zbar div{display:flex;justify-content:space-between;padding:2px 0}
+.chk{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #e7efec;font-size:15px}
+.chk small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.badge{font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap;margin-left:8px}
+.ok{background:#dcfce7;color:#166534}.wait{background:#fef9c3;color:#854d0e}.pay{background:#fee2e2;color:#991b1b}
+label{display:block;font-size:15px;font-weight:800;margin:15px 0 7px;color:var(--navy)}
+.plain{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+input,select{width:100%;padding:14px 15px;font-size:18px;border:2px solid var(--line);border-radius:14px;background:#fbfdfc;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(20,184,166,.16)}
+.qcond{background:var(--soft);border:1px solid #c8e6dd;border-left:5px solid var(--teal);border-radius:14px;padding:13px 15px;margin:12px 0;font-size:15px}
+.qform .row>div{flex:1;min-width:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.card{background:linear-gradient(180deg,#fff,var(--soft));border:1px solid #c8e6dd;border-radius:17px;padding:16px 12px;text-align:center;box-shadow:var(--shadow2)}
+.card .v{font-size:27px;font-weight:900;color:var(--navy)}
+.card .k{font-size:13px;color:var(--muted);margin-top:3px}
+.card.hero{grid-column:1/-1;background:linear-gradient(135deg,var(--navy),var(--teal));border-color:transparent}
+.card.hero .v{color:#fff;font-size:40px}.card.hero .k{color:#cdeee5}
+details{margin-top:14px;border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff}
+summary{font-weight:800;cursor:pointer;font-size:16px;padding:4px 0;color:var(--navy)}
+details.fold{border:1px solid var(--line);border-radius:18px;padding:14px;margin:13px 0;background:linear-gradient(180deg,#fff,#fbfdfc);box-shadow:var(--shadow2)}
+details.fold>summary{font-size:18px;font-weight:900;color:var(--navy);padding:6px 2px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"⌄";float:right;color:var(--gold);font-size:22px;line-height:1}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.plan{border:2px solid var(--line);border-radius:17px;padding:14px;background:#fff}
+.plan h3{text-align:center;margin-bottom:4px;color:var(--navy)}
+.plan .res{text-align:center;margin-top:12px}.plan .res .v{font-size:26px;font-weight:900;color:var(--teal)}
+.plan.win{border-color:var(--gold);background:#fffdf4;box-shadow:0 8px 22px rgba(201,162,39,.16)}
+.parcel{border:1px solid #c8e6dd;border-left:6px solid var(--teal);background:linear-gradient(180deg,#fff,var(--soft));border-radius:17px;padding:16px;margin-bottom:11px;box-shadow:var(--shadow2)}
+.parcel.ref{border-color:#e3e0dc;border-left-color:#a8a29e;background:#fafaf9;color:#57534e}
+.parcel .pno{display:inline-block;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-weight:900;border-radius:99px;padding:4px 13px;margin-right:8px}
+.parcel.ref .pno{background:#78716c}
+.parcel .pmeta{font-size:15.5px;margin:9px 0;line-height:1.75}
+.parcel .row button{flex:1;padding:12px;font-size:16px;font-weight:800;border-radius:13px;border:2px solid var(--teal);background:#fff;color:var(--navy);cursor:pointer}
+.parcel .row button.on{background:linear-gradient(135deg,var(--teal),var(--navy2));color:#fff;border-color:transparent}
+.parcel.ref .row button.on{background:#78716c;border-color:#78716c}
+.parcel .rm{flex:0 0 64px!important;border-color:#dc2626!important;color:#dc2626!important;background:#fff!important}
+.sectiongroup{margin:15px 0 9px;padding:11px 13px;border-radius:14px;background:var(--soft);border:1px solid #c8e6dd;font-weight:900;color:var(--navy)}
+.sectiongroup small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
+.sectiondot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.mapsectionlegend{font-size:14px;margin:6px 0;color:#374151}
+.confirmbar{background:linear-gradient(180deg,#fffdf4,#fff7e0);border:1px solid #ead9a0;border-left:6px solid var(--gold);border-radius:17px;padding:17px;margin-top:15px;font-size:16px;box-shadow:var(--shadow2)}
+.confirmbar .big{font-size:24px;font-weight:900;color:var(--navy);line-height:1.45}
+.alertred{background:#fef2f2;border:1px solid #fca5a5;border-left:6px solid #dc2626;color:#991b1b;border-radius:14px;padding:13px 15px;margin:11px 0;font-size:16px;font-weight:700;line-height:1.65}
+.alertgreen{background:#f0fdf4;border:1px solid #86efac;border-left:6px solid #16a34a;color:#14532d;border-radius:14px;padding:13px 15px;margin:11px 0;font-size:16px;font-weight:700;line-height:1.65}
+.alertyellow{background:#fefce8;border:1px solid #fde047;border-left:6px solid #eab308;color:#854d0e;border-radius:14px;padding:13px 15px;margin:11px 0;font-size:16px;font-weight:700;line-height:1.65}
+.qrow{display:flex;align-items:flex-start;gap:13px;border:1px solid var(--line);border-left:6px solid #cfded9;border-radius:17px;padding:16px 15px;margin-bottom:11px;cursor:pointer;background:#fff;box-shadow:var(--shadow2)}
+.qrow.sel{border-color:#9fd8cb;border-left-color:var(--gold);background:linear-gradient(180deg,#fff,#f2f8f6)}
+.qrow.added{opacity:.55;cursor:default}
+.qrow input[type=checkbox]{width:29px;height:29px;flex:0 0 29px;accent-color:var(--teal);margin-top:3px}
+.qrow .qmeta{flex:1;font-size:16px;line-height:1.8;min-width:0}
+.qrow .qmeta b:first-of-type{font-size:19px;color:var(--navy);letter-spacing:.01em}
+.addedtag{background:var(--teal);color:#fff;font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.qcount{font-size:16px;font-weight:800;margin:11px 0;color:var(--navy)}
+.areainput{width:130px!important;padding:8px!important;font-size:17px!important;display:inline-block}
+.pendingtag{background:#fef9c3;color:#854d0e;font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.publictag{background:#ffedd5;color:#9a3412;font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.publicwarn{display:block;background:#fff7ed;border:1px solid #fdba74;border-left:5px solid #ea580c;border-radius:12px;padding:10px 12px;margin-top:8px;color:#9a3412;font-weight:700;line-height:1.65}
+.govbtn{display:inline-block;margin-top:9px;margin-right:8px;padding:11px 17px;font-size:15px;font-weight:800;border:2px solid var(--navy);border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;text-decoration:none;box-shadow:var(--shadow2)}
+.govbtn.alt{background:#fff;color:var(--navy);border-color:var(--teal)}
+.method{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#e0f2fe;color:#075985}
+.warnbox{background:#fff7ed;border:1px solid #fdba74;border-left:5px solid #ea580c;border-radius:14px;padding:13px;margin:11px 0;font-size:15px;line-height:1.65}
+.ztablewrap{overflow-x:auto;margin:12px 0;border-radius:14px;border:1px solid var(--line)}
+.ztable{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.ztable th,.ztable td{border-bottom:1px solid #e3ece9;padding:9px 7px;text-align:right;white-space:nowrap}
+.ztable th{background:var(--navy);color:#fff;font-weight:800}
+.ztable td:first-child,.ztable th:first-child{text-align:left;white-space:normal}
+.ztable tr.total td{font-weight:900;background:#e6f5f1;color:var(--navy)}
+.ztable tr.nobuild td{color:#991b1b;background:#fef2f2}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.7}
+#mapCanvas{width:100%;height:auto;border:2px solid var(--navy);border-radius:17px;background:#eef4ee;display:block;box-shadow:var(--shadow2)}
+.maplegend{font-size:14px;margin:9px 0;color:#374151;line-height:1.7}
+.maplegend b.g{color:#15803d}.maplegend b.r{color:#78716c}
+.nextbtn{display:block;width:100%;padding:18px;font-size:20px;font-weight:900;border:none;border-radius:16px;background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;margin-top:17px;cursor:pointer;box-shadow:0 10px 24px rgba(15,118,110,.28);letter-spacing:.02em}
+.prevbtn{display:block;width:100%;padding:14px;font-size:17px;font-weight:800;border:2px solid var(--teal);border-radius:15px;background:#fff;color:var(--navy);margin-top:16px;cursor:pointer}
+.conclusion{grid-column:1/-1;background:linear-gradient(180deg,#fffdf4,#fff7e0);border:1px solid #ead9a0;border-left:6px solid var(--gold);border-radius:17px;padding:17px;font-size:19px;font-weight:800;text-align:center;color:var(--navy);line-height:1.6}
+.saveitem{border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:11px;background:#fff;box-shadow:var(--shadow2)}
+.saveitem b{font-size:17px;color:var(--navy)}.saveitem small{display:block;color:var(--muted);margin:4px 0 11px}
+.saveitem .row button{flex:1;padding:12px 6px;font-size:15px;font-weight:800;border-radius:13px;border:2px solid var(--teal);background:#fff;color:var(--navy);cursor:pointer}
+.saveitem .row button.del{border-color:#dc2626;color:#dc2626}
+.toast{display:none;background:#dcfce7;border:1px solid #86efac;color:#14532d;border-radius:14px;padding:13px 15px;margin:12px 0;font-weight:800}
+.quota{background:linear-gradient(180deg,#fffdf4,#fffbeb);border:1px solid #ead9a0;border-left:6px solid var(--gold);border-radius:16px;padding:14px 15px;margin:12px 0;font-weight:700;color:#5c4a12;line-height:1.75}
+.quota b{color:var(--navy)}
+.quota .qbtn{display:inline-block;margin:9px 8px 0 0;padding:12px 17px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;font-weight:900;font-size:16px;cursor:pointer;box-shadow:var(--shadow2)}
+.quota .qbtn.alt{background:#fff;color:var(--navy);border:2px solid var(--teal);box-shadow:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(6,30,41,.62);z-index:99;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.modal.show{display:flex}
+.modalbox{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:24px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3);border-top:5px solid var(--gold)}
+.modalbox h3{margin:0 0 10px;font-size:22px;color:var(--navy)}
+.adbox{background:linear-gradient(135deg,#0b2e3d,#123f4f);color:#fff;border-radius:17px;padding:36px 16px;text-align:center;font-size:20px;margin:14px 0;border:1px solid rgba(232,199,102,.5)}
+body[data-user-mode="beginner"] .pro-only{display:none!important}
+body[data-user-mode="pro"] .beginner-only{display:none!important}
+body[data-user-mode="pro"] .step{display:block!important}
+footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:var(--muted);line-height:1.7}
+@media(max-width:560px){body{font-size:16.5px}header{padding:24px 16px 20px}header h1{font-size:27px}.brand{gap:12px}.brandLogo{width:54px;height:54px;flex-basis:54px}header .subtitle{font-size:14px;letter-spacing:.08em}main{padding:12px 10px 52px}.step{padding:19px 14px;border-radius:19px}.modeSwitch button{padding:14px 6px}.modeSwitch button b{font-size:18px}.stepnav{top:6px;padding:6px}.stepnav button{font-size:14px;padding:10px 1px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card .v{font-size:23px}.cmp{grid-template-columns:1fr}.qrow{padding:14px 12px;gap:10px}.qrow .qmeta{font-size:15.5px}.nextbtn{font-size:18px;padding:16px}}
+</style>
+</head>
+<body data-user-mode="beginner">
+<header>
+<div class="brand"><svg class="brandLogo" aria-label="找地好靈通標誌" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc"> <defs> <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#0b2e3d"/> <stop offset="1" stop-color="#0f766e"/> </linearGradient> <linearGradient id="logoPin" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#f2d67c"/> <stop offset="1" stop-color="#c9a227"/> </linearGradient> </defs> <rect width="64" height="64" rx="14" fill="url(#logoBg)"/> <!-- 土地格線 --> <path d="M5 43 L20 38 L31 42 L45 37 M10 58 L17 40 L15 25 M31 58 L31 42 L36 29 M5 30 L15 25 L27 29 L43 23" fill="none" stroke="#e8c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".28"/> <!-- 定位標記 --> <path d="M25 5.5c6.6 0 11.8 5.1 11.8 11.5 0 8.4-11.8 20-11.8 20S13.2 25.4 13.2 17C13.2 10.6 18.4 5.5 25 5.5Z" fill="url(#logoPin)" stroke="#fff3c4" stroke-width="1.6" stroke-linejoin="round"/> <circle cx="25" cy="17" r="4.8" fill="#0b2e3d"/> <circle cx="25" cy="17" r="2" fill="#ffffff"/> <!-- 點選波紋 --> <path d="M31.5 31.5a7 7 0 0 1 5 5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".95"/> <path d="M34.5 27.5a11.5 11.5 0 0 1 7.5 8" fill="none" stroke="#e8c766" stroke-width="2.2" stroke-linecap="round" opacity=".9"/> <!-- 手指點選：食指朝上點向定位標記，握拳與手腕在右下 --> <path d="M42.2 27.2c2.9 0 4.9 2.2 4.9 5.2v8.7c1.7-1.3 4.4-.7 5.6 1.3 1.6-1.1 4-.4 4.9 1.6 1.5-.6 3.5.4 4 2.2l1.4 17.8H37.2l-1.7-11.2c-.4-2.9.7-5.6 2.9-7.2V32.4c0-3 1.7-5.2 3.8-5.2Z" fill="#f4c7a1" stroke="#0b2e3d" stroke-width="2.2" stroke-linejoin="round"/> <!-- 拇指 --> <path d="M38.4 45.6c-3.8-.8-6.4 1-6.8 3.7-.4 3 2 5.4 5.8 6.1l2.3.4-1.3-10.2Z" fill="#f4c7a1" stroke="#0b2e3d" stroke-width="2.2" stroke-linejoin="round"/> <!-- 指甲與關節線，小尺寸仍保留手指辨識 --> <ellipse cx="42.4" cy="32.2" rx="2.5" ry="3.3" fill="#fff7ed" opacity=".92"/> <path d="M39.2 39.2h6.4M47.2 43.5v6.2M53 45.2v5.8" fill="none" stroke="#b7794c" stroke-width="1.7" stroke-linecap="round"/> </svg><div class="brandText"><h1>找地好靈通</h1><p class="subtitle">土地整合查詢與坪效分析</p></div></div>
+<p id="modeIntro">新手小白先初步查詢：查土地、看位置／面積／分區／公設、地圖套繪與白話檢核。需要坪效、利潤、方案與存檔，再點旁邊「專業版」展開。</p>
+</header>
+<main>
+<div class="modeSwitch" role="group" aria-label="使用模式">
+<button id="userModeBeginner" class="on" onclick="setUserMode('beginner')"><b>🌱 小白版</b><small>初步查詢<br>位置・面積・分區・公設・地圖</small></button>
+<button id="userModePro" onclick="setUserMode('pro')"><b>🏗️ 專業版</b><small>完整分析<br>坪效・地下車位・方案・存檔報告</small></button>
+</div>
+<div class="modeNote" id="modeNote">🌱 <b>小白版：</b>先查土地、看條件就好；坪效利潤、方案比較與存檔進階功能先隱藏，資料不會消失，點旁邊「專業版」就展開。</div>
+<nav class="stepnav" id="stepNav">
+<button data-step="step1" onclick="goStep('step1')"><small>步驟1</small>查土地</button>
+<button data-step="step2" onclick="goStep('step2')"><small>步驟2</small>看條件</button>
+<button class="pro-only" data-step="step3" onclick="goStep('step3')"><small>步驟3</small>算坪效</button>
+<button class="pro-only" data-step="step4" onclick="goStep('step4')"><small>步驟4</small>比方案</button>
+<button class="pro-only" data-step="step5" onclick="goStep('step5')"><small>步驟5</small>存檔</button>
+</nav>
+
+<section class="step active" id="step1">
+<span class="progress" data-progress="1">步驟 1/2</span><h2><span class="no">1</span>查土地</h2>
+<p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時是空白新專案，不會預先載入任何標的；想看範例再按「載入內湖範例」。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
+<details class="fold" open id="foldQuery"><summary>🔍 查詢土地（點此收合／展開）</summary>
+<div class="quota" id="quotaBar"></div>
+<div class="qform">
+<div class="row">
+<div><label>縣市</label><select id="fCounty" onchange="onCountyChange()">
+<option selected>臺北市</option><option>新北市</option><option>桃園市</option><option>臺中市</option><option>臺南市</option><option>高雄市</option><option>臺東縣</option>
+</select></div>
+<div><label>行政區<span class="plain">選縣市後自動更新</span></label><select id="fDistrictSel" onchange="onDistrictChange()"></select>
+<input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 內湖區" style="display:none;margin-top:8px"></div>
+</div>
+<div class="row">
+<div><label>地段<span class="plain">選行政區後自動更新</span></label><select id="fSectionSel" onchange="onSectionChange()"></select>
+<input id="fSectionCustom" type="text" value="" placeholder="自行輸入地段，例如 西湖段" style="display:none;margin-top:8px"></div>
+<div><label>小段<span class="plain">沒有小段就選「無小段」</span></label><select id="fSubSel" onchange="onSubChange()"></select>
+<input id="fSubCustom" type="text" value="" placeholder="自行輸入小段，例如 一小段" style="display:none;margin-top:8px"></div>
+</div>
+<p class="note">行政區、地段、小段是連動下拉選單，像臺北市政府查詢系統一樣選就好，不用自己打；清單裡沒有的，選「✏️ 自行輸入」自己填。原型先放主要行政區與示範地段，正式版接政府地段代碼資料庫完整連動。</p>
+<label>地號<span class="plain">一筆就打一筆（例如 100）；多筆用逗號分開；連續多筆打範圍（例如 100-120）</span></label>
+<input id="fLot" type="text" inputmode="numeric" value="" placeholder="例如 100">
+<button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">🔍 查詢</button>
+<div class="row" style="margin-top:10px">
+<button class="bigbtn" onclick="loadCase('neihu')">載入內湖範例</button>
+<button class="bigbtn" style="border-color:#dc2626;color:#dc2626" onclick="clearAllProject()">🧹 清除全部／新專案</button>
+</div>
+<p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。內湖 552、566、553 只是範例，按「載入內湖範例」才會出現。</p>
+<div class="qcond" id="queryCondition">目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。</div>
+</div></details>
+<details class="fold" open id="foldList"><summary>📋 查詢清單與你選的地（點此收合／展開）</summary>
+<label>找地號<span class="plain">打數字就會自動篩選，不打也可以直接往下勾</span></label>
+<input id="qSearch" type="search" inputmode="numeric" placeholder="例如 100">
+<div class="row" style="margin-top:10px">
+<button class="bigbtn" onclick="qSelect('all')">本次查詢全部勾選</button>
+<button class="bigbtn" onclick="qSelect('none')">本次查詢全部取消</button>
+</div>
+<div class="qcount" id="qCount"></div>
+<div id="queryList"></div>
+<h3 style="margin:16px 0 10px">你選的地（第1筆、第2筆…）</h3>
+<div id="parcels"></div>
+<div class="confirmbar" id="confirmBar"></div></details>
+<details class="fold" id="foldMap"><summary>🗺️ 看地圖：圈選範圍（點此展開／收合）</summary>
+<p class="hint">臺北市查詢地筆會用臺北市政府圖層即時套繪：都市計畫分區、建物街道或2025年正射影像，疊上政府地籍圖與勾選範圍。勾選後編號就是第1筆、第2筆；灰色虛線框＝只看資訊。政府圖層載入失敗時只顯示白底真實地籍輪廓，不用假底圖。截圖可以下載存手機或傳給別人看。</p>
+<div class="row">
+<button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
+<button class="bigbtn" id="layerStreet" onclick="setLayer('street')">建物街道套繪</button>
+<button class="bigbtn" id="layerSat" onclick="setLayer('sat')">衛星地形套繪</button>
+</div>
+<canvas id="mapCanvas" width="1000" height="680"></canvas>
+<div class="mapsectionlegend" id="mapSectionLegend"></div>
+<div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
+<button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
+<button class="nextbtn" onclick="goStep('step2')">下一步：看這塊地的條件 →</button>
+</section>
+
+<section class="step" id="step2">
+<span class="progress" data-progress="2">步驟 2/2</span><h2><span class="no">2</span>看條件</h2>
+<p class="hint">依第 1 步選的地即時歸納：一筆看單筆結果，多筆看歸納結果。分區不同（例如住宅區和商業區）條件不一樣，會分開列。綠色＝查到了，黃色＝還要再查（每項有政府網站按鈕，點了新分頁開啟，照地段地號查），紅色＝免費先套繪、精確要謄本。內容為示範值，正式以政府查詢為準。</p>
+<div id="checklist"></div>
+<button class="prevbtn" onclick="goStep('step1')">← 上一步：查土地</button>
+<button class="nextbtn pro-only" onclick="goStep('step3')">下一步：算坪效 →</button>
+<button class="nextbtn beginner-only" onclick="setUserMode('pro','step3')">🏗️ 我要進階分析：點專業版展開坪效 →</button>
+<p class="note beginner-only">新手初步查詢到這裡就完成：位置、面積、分區、公設、地圖套繪與 17 項白話檢核都看得到。已查資料會保留。</p>
+</section>
+
+<section class="step pro-only" id="step3">
+<span class="progress" data-progress="3">步驟 3/5</span><h2><span class="no">3</span>算坪效</h2>
+<p class="hint">數字都先填好了，直接往下看結果就好。想換案例就點下面按鈕。建築師版只看能蓋多少，建商版看能賣多少、賺多少。</p>
+<div class="warnbox" id="zoneNote" style="display:none"></div>
+<div class="row">
+<button class="bigbtn" id="caseNeihu" onclick="loadCase('neihu')">載入內湖範例</button>
+<button class="bigbtn" id="caseA" onclick="loadCase('shilin')">次要範例：士林</button>
+<button class="bigbtn" id="caseB" onclick="loadCase('bali')">次要範例：八里</button>
+</div>
+<div class="row">
+<button class="bigbtn on" id="modeArch" onclick="setMode('arch')">建築師版（能蓋多少）</button>
+<button class="bigbtn" id="modeDev" onclick="setMode('dev')">建商版（能賣多少）</button>
+</div>
+<label>土地面積（坪）<span class="plain">第 1 步勾選並填面積後會自動帶進來，也可以自己改</span></label><input id="inArea" type="number" inputmode="decimal" value="" placeholder="先到第 1 步選地">
+<label>容積率（%）<span class="plain">這塊地能蓋的總量，數字越大能蓋越多</span></label><input id="inFar" type="number" inputmode="decimal" value="225">
+<label>獎勵（%）<span class="plain">政府多給的容積，例如老屋重建獎勵；不確定就先用預設值</span></label><input id="inBonus" type="number" inputmode="decimal" value="0">
+<label>容積移轉（%）<span class="plain">從別塊地買過來的容積；沒有就填 0</span></label><input id="inTransfer" type="number" inputmode="decimal" value="0">
+<details>
+<summary>進階設定（不懂就不用改，已經填好了）</summary>
+<label>建蔽率（%）<span class="plain">房子占地的比例，剩下的是空地</span></label><input id="inBcr" type="number" inputmode="decimal" value="45">
+<label>機電空間（%）<span class="plain">電梯、機房占的比例，不懂就不用改</span></label><input id="inMech" type="number" inputmode="decimal" value="15">
+<label>樓梯電梯間（%）<span class="plain">不懂就不用改</span></label><input id="inLift" type="number" inputmode="decimal" value="0">
+</details>
+<div id="devInputs" style="display:none">
+<label>公設比（%）<span class="plain">大廳、走廊、電梯等公共空間占的比例；比例越高，能賣的坪數越多。預設 27% 就好</span></label><input id="inPublic" type="number" inputmode="decimal" step="0.1" value="27">
+<p class="note">專有面積＝允建容積×1.17（陽台 0.12＋雨遮外皮 0.05）；銷坪係數＝1.17÷（1－公設比）；銷售面積＝允建容積×銷坪係數。公設比 20%→係數 1.46、27%→1.60、30%→1.67、32.5%→1.73，公設比越高銷售面積越多。</p>
+<label>賣價（萬／坪）<span class="plain">一坪打算賣多少錢</span></label><input id="inPrice" type="number" inputmode="decimal" value="110">
+<label>蓋房成本（萬／坪）<span class="plain">蓋一坪大約花多少錢</span></label><input id="inBuild" type="number" inputmode="decimal" value="30">
+<label>買地成本（萬）<span class="plain">土地總共花多少錢；合建不用買地就填 0</span></label><input id="inLand" type="number" inputmode="decimal" value="0">
+</div>
+<div id="basementInputs" style="margin-top:14px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc">
+<h3 style="margin:0 0 4px">地下室與車位</h3>
+<p class="hint" style="margin:0 0 6px">沒有地下規劃和車位分析，總銷金額就不完整。下面先用假設估車位，正式規劃依法定停車需求（都市計畫土地管制規則／建築技術規則）與建築師配置確認。</p>
+<label>地下層數（層）<span class="plain">沒有地下規劃就填 0</span></label><input id="inBaseFloors" type="number" inputmode="decimal" step="1" value="0">
+<label>地下每層面積（坪）<span class="plain">依規劃填，沒有就填 0</span></label><input id="inBaseFloorPing" type="number" inputmode="decimal" step="0.01" value="0">
+<label>每車位占面積（坪／位，含車道）<span class="plain">假設值：12.5 坪／位（約 40 平方公尺），可依規劃調整；只是估算假設，不是法規數字</span></label><input id="inParkingPing" type="number" inputmode="decimal" step="0.1" value="12.5">
+<div id="basementMoney" style="display:none">
+<label>車位單價（萬／位）<span class="plain">預設 0＝待填；沒填總銷就不含車位收入</span></label><input id="inParkingPrice" type="number" inputmode="decimal" value="0">
+<label>地下營造成本（萬／坪）<span class="plain">預設 0＝待填；地下造價通常高於地上，請依估價填</span></label><input id="inBaseBuild" type="number" inputmode="decimal" value="0">
+</div>
+<div id="basementSummary" class="note"></div>
+</div>
+<div class="warnbox" id="caseCompare" style="display:none;background:#eff6ff;border-color:#93c5fd;color:#1e3a5f">
+<b>內湖西湖段標的估算對照（使用者提供）</b><br>
+基地共計 491 平方公尺（148.5275 坪），分區第三種住宅區（住3）；552、566、553 個別面積待謄本確認。<br>
+地上（含陽台、屋頂突出物）估建 1,645 平方公尺（497.61 坪），約為基地面積的 3.35 倍（僅估算比值對照，不反推容積率定案）。<br>
+地下每層估 375 平方公尺（113.44 坪），約為基地面積的 76.4%；挖兩層共 750 平方公尺（226.8 坪）。<br>
+⚠️ 原資料未提供地下室規劃及車位分析：地下量體只有每層面積估算，車位數、法定停車需求與車位收入都還沒算；若資料裡有總銷金額，須補車位收入與地下成本後才完整，不能直接當完整總銷。<br>
+正式量體依都市計畫土地管制規則與建築師核算為準；下方坪效以基地總面積 148.5275 坪與住3示範參數試算，獎勵預設 0%，可自行調整比較。
+</div>
+<div id="zoneTable"></div>
+<div class="cards" id="results"></div>
+<button class="prevbtn" onclick="goStep('step2')">← 上一步：看條件</button>
+<button class="nextbtn" onclick="goStep('step4')">下一步：比方案 →</button>
+<p class="note">這是粗估，僅供前期參考。獎勵適用與上限、免計容積逐層檢核，實際以都市計畫土地管制規則與主管機關核定、建築師簽證與建照為準。</p>
+</section>
+
+<section class="step pro-only" id="step4">
+<span class="progress" data-progress="4">步驟 4/5</span><h2><span class="no">4</span>比方案</h2>
+<p class="hint" id="cmpHint">同一個基地（用上面第 3 步的面積與容積率），建築師版比建築坪效與建築面積。</p>
+<div class="cmp">
+<div class="plan" id="planA"><h3>方案 A</h3>
+<label>獎勵＋移轉（%）<span class="plain">政府多給＋買來的容積</span></label><input id="aBonus" type="number" inputmode="decimal" value="0">
+<div class="devOnly" style="display:none"><label>公設比（%）<span class="plain">公共空間占的比例</span></label><input id="aPublic" type="number" inputmode="decimal" step="0.1" value="27">
+<label>賣價（萬／坪）</label><input id="aPrice" type="number" inputmode="decimal" value="110"></div>
+<div class="res" id="resA"></div></div>
+<div class="plan" id="planB"><h3>方案 B</h3>
+<label>獎勵＋移轉（%）<span class="plain">政府多給＋買來的容積</span></label><input id="bBonus" type="number" inputmode="decimal" value="20">
+<div class="devOnly" style="display:none"><label>公設比（%）<span class="plain">公共空間占的比例</span></label><input id="bPublic" type="number" inputmode="decimal" step="0.1" value="27">
+<label>賣價（萬／坪）</label><input id="bPrice" type="number" inputmode="decimal" value="105"></div>
+<div class="res" id="resB"></div></div>
+</div>
+<p class="note">建築師版只比建築面積與建築坪效；建商版才以銷坪係數＝1.17÷（1－公設比）換銷售面積並算利潤（基礎公設比 27% → 係數 1.60）（簡化概估：（房屋＋車位收入）−營建−地下造價−土地−廣告5%，車位單價／地下造價未填時總銷與成本不完整，完整版照基地分析表 F21–F33）。</p>
+<button class="prevbtn" onclick="goStep('step3')">← 上一步：算坪效</button>
+<button class="nextbtn" onclick="goStep('step5')">下一步：存檔 →</button>
+</section>
+
+<section class="step pro-only" id="step5">
+<span class="progress" data-progress="5">步驟 5/5</span><h2><span class="no">5</span>存檔保留</h2>
+<p class="hint">查完記得存檔；下次開啟先是空白新專案，要用舊專案再到下面「我的存檔」按開啟，不會被上次存檔綁住。按第 1 步「清除全部／新專案」可清掉目前畫面與上次載入紀錄（存檔清單本身保留，要刪存檔在清單按刪除）。<b>存檔費用獨立計算</b>：查詢的當天權限是一筆，雲端存檔保留是另一筆，兩邊不綁。存在這台裝置、匯出檔案與下載報告不收費；要換手機，就用「匯出檔案」把專案檔傳過去，再「匯入檔案」讀回來。</p>
+<label>專案名稱<span class="plain">幫這塊地取個名字，之後比較好找</span></label>
+<input id="projectName" type="text" value="" placeholder="例如：大安仁愛段100">
+<div class="toast" id="saveToast"></div>
+<button class="nextbtn" onclick="saveProject()">💾 存檔（存在這台裝置）</button>
+<div class="row" style="margin-top:10px">
+<button class="bigbtn" onclick="exportProject()">⬇️ 匯出檔案</button>
+<button class="bigbtn" onclick="document.getElementById('importFile').click()">⬆️ 匯入檔案</button>
+</div>
+<input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importProject(this)">
+<button class="bigbtn" onclick="downloadReport()">📄 下載報告（HTML）</button>
+<p class="note">匯出的是 JSON 專案檔（勾選地筆、算進／只看、坪效參數、地下車位、方案都包在裡面）；報告是給人看的 HTML，含標的、套繪資訊、17 項檢核、坪效、地下車位與提醒，可傳給別人或印出來。</p>
+<div style="border:2px dashed #94a3b8;border-radius:12px;padding:14px;margin-top:14px;background:#f8fafc">
+<h3 style="margin:0 0 8px">☁️ 雲端存檔（獨立計費）</h3>
+<p class="note" style="margin:0 0 10px">雲端不用自己建，正式版租現成雲端儲存（例如 Cloudflare，量小幾乎不用錢、用戶多再小額擴充）。雲端存檔和查詢權限分開收：查完想長期保留、換裝置也能開，才付存檔費；不想留就不付。示範價格（待定案）：一個專案 30 元，或月費 99 元雲端保留。</p>
+<button class="bigbtn" style="width:100%" onclick="cloudArchiveDemo()">☁️ 雲端存檔（示範，不真的收款）</button>
+</div>
+<h3 style="margin:16px 0 10px">我的存檔</h3>
+<div id="saveList"></div>
+<button class="prevbtn" onclick="goStep('step4')">← 上一步：比方案</button>
+</section>
+
+
+
+<div class="modal" id="adModal"><div class="modalbox">
+<h3>看廣告解鎖後 5 筆</h3>
+<p>前 5 筆免費額度用完了。看完 20 秒廣告，再解鎖 5 筆（第 6–10 筆）。只看資訊不扣額度。</p>
+<div class="adbox">📺 廣告版位（示範）<br><small style="font-size:14px;opacity:.85">正式版接廣告聯播播放 20 秒廣告，現在不真的載入廣告</small><br><span id="adCount" style="font-size:34px;font-weight:800">20</span> 秒</div>
+<button class="nextbtn" id="adDoneBtn" disabled onclick="finishAd()">廣告看完，解鎖後 5 筆</button>
+<button class="bigbtn" style="width:100%;margin-top:10px" onclick="accelerateAd()">示範加速（正式版須看滿 20 秒廣告）</button>
+<button class="bigbtn" style="width:100%;margin-top:10px" onclick="closeQuotaModal('adModal')">先不要，維持 5 筆</button>
+</div></div>
+<div class="modal" id="payModal"><div class="modalbox">
+<h3>開通當天權限，不限筆數</h3>
+<p>免費 5 筆＋廣告 5 筆都用完了。付費開通<b>當天權限</b>，今天不限筆數，不用儲值、一天一用，隔天自動重置。</p>
+<p style="font-size:26px;font-weight:800;color:#14532d">99 元／天（示範金額）</p>
+<button class="nextbtn" onclick="finishPay()">LINE Pay 商家付款（示範，不真的收款）</button>
+<p class="note">正式版：跳轉 LINE Pay 官方付款頁，本站不碰卡號；付款後自動開通至當天午夜並寄電子發票。公司資訊、統一編號、聯絡方式、退費規則將顯示於此（正式上線前填入）。當天權限只含查詢不限筆數；雲端存檔獨立計費，本機存檔、匯出與報告不收費。</p>
+<button class="bigbtn" style="width:100%;margin-top:10px" onclick="previewAd()">📺 預覽廣告解鎖（20 秒示範）</button>
+<button class="bigbtn" style="width:100%;margin-top:10px" onclick="closeQuotaModal('payModal')">先不要，維持 10 筆</button>
+</div></div>
+</main>
+<footer>
+資料來源：臺北市政府都市發展局地籍圖與都市計畫使用分區圖層即時查詢（面積待謄本確認）；內湖範例估算（使用者提供，僅載入範例時使用）、士林／八里基地分析表案例值（次要範例），報告須標資料來源與查詢日期：<span id="today"></span>。分區與容許使用以政府核發證明為準。
+</footer>
+
+<script>
+// 查詢清單：勾選即自動加入標記清單並即時加總（第1筆、第2筆…依勾選順序編號）
+const QUERY_DEMO=[
+ {id:'274',lot:'士林區三玉段五小段 274 地號（示範）',ping:61.40,zone:'第三種住宅區',suggest:false},
+ {id:'275',lot:'士林區三玉段五小段 275 地號（示範）',ping:38.50,zone:'第三種住宅區',suggest:false},
+ {id:'276',lot:'士林區三玉段五小段 276 地號',ping:117.67,zone:'第三種住宅區',suggest:true},
+ {id:'277',lot:'士林區三玉段五小段 277 地號（示範）',ping:45.20,zone:'第三種住宅區',suggest:true},
+ {id:'278',lot:'士林區三玉段五小段 278 地號（示範）',ping:52.30,zone:'第三種住宅區',suggest:true},
+ {id:'279',lot:'士林區三玉段五小段 279 地號（示範）',ping:29.85,zone:'第三種住宅區',suggest:false},
+ {id:'280',lot:'士林區三玉段五小段 280 地號（示範）',ping:18.60,zone:'道路用地',suggest:false},
+ {id:'281',lot:'士林區三玉段五小段 281 地號（示範）',ping:73.15,zone:'第三種住宅區',suggest:false},
+ {id:'282',lot:'士林區三玉段五小段 282 地號（示範）',ping:24.90,zone:'第三種住宅區',suggest:false},
+ {id:'283',lot:'士林區三玉段五小段 283 地號（示範）',ping:96.42,zone:'第三種商業區（示範）',suggest:false},
+ {id:'284',lot:'士林區三玉段五小段 284 地號（示範）',ping:41.08,zone:'第三種住宅區',suggest:false},
+ {id:'285',lot:'士林區三玉段五小段 285 地號（示範）',ping:12.35,zone:'公園用地（示範）',suggest:false}];
+// 示範地籍輪廓（矩形座標，正式版用政府地籍圖輪廓）：276 與 277 共用一條邊界，系統判讀相連
+const DEMO_RECTS={'274':[70,80,180,150],'275':[250,80,170,150],'276':[420,70,230,190],'277':[650,80,180,150],
+ '278':[420,260,230,175],'279':[650,230,180,205],'280':[70,230,350,55],'281':[70,285,200,210],
+ '282':[270,285,150,210],'283':[830,80,120,200],'284':[420,435,230,155],'285':[830,280,120,155]};
+function rectPolygon(r){return [[r[0],r[1]],[r[0]+r[2],r[1]],[r[0]+r[2],r[1]+r[3]],[r[0],r[1]+r[3]]];}
+QUERY_DEMO.forEach(x=>{x.county='臺北市';x.district='士林區';x.section='三玉段';x.sub='五小段';x.uid='demo-'+x.id;x.pending=false;
+ x.polygon=rectPolygon(DEMO_RECTS[x.id]);x.geometrySource='示範地籍輪廓';});
+// 內湖範例標的：內湖西湖段一小段 552、566、553（住3，三筆相連）；個別面積未提供不拆分，基地共計491㎡/148.5275坪
+const NEIHU_GROUP_PING=148.5275, NEIHU_GROUP_SQM=491;
+const NEIHU=[
+ // 依使用者套繪圖判讀相連：合併範圍斜向長形，東北端尖點在549-1附近、南端尖點；552西北段、553中段、566西南小三角段
+ {id:'552',lot:'內湖區西湖段一小段 552 地號',rawRings:[[[307454.347,2775188.432],[307463.649,2775194.261],[307462.295,2775192.648],[307454.293,2775182.989],[307454.347,2775188.432]]],ping:0,zone:'第三種住宅區',polygon:[[820,190],[810,300],[650,300]],labelPt:[735,282]},
+ {id:'566',lot:'內湖區西湖段一小段 566 地號',rawRings:[[[307441.367,2775177.832],[307449.917,2775177.717],[307445.733,2775172.653],[307441.367,2775177.832]]],ping:0,zone:'第三種住宅區',polygon:[[340,540],[430,470],[545,470],[470,585]],labelPt:[445,535]},
+ {id:'553',lot:'內湖區西湖段一小段 553 地號',rawRings:[[[307462.295,2775192.648],[307463.649,2775194.261],[307466.984,2775198.213],[307468.764,2775200.57],[307468.54,2775197.387],[307468.127,2775191.076],[307467.238,2775178.967],[307466.706,2775172.366],[307460.637,2775161.866],[307457.601,2775156.721],[307445.733,2775172.653],[307449.917,2775177.717],[307454.184,2775177.7],[307454.293,2775182.175],[307454.293,2775182.989],[307462.295,2775192.648]]],ping:0,zone:'第三種住宅區',polygon:[[650,300],[810,300],[795,475],[765,520],[620,640],[470,585],[545,470],[545,390],[610,330]],labelPt:[680,490]}];
+NEIHU.forEach(x=>{x.county='臺北市';x.district='內湖區';x.section='西湖段';x.sub='一小段';
+ x.uid='neihu-'+x.id;x.pending=false;x.groupAreaId='neihu-xihu';x.sectcode='AC0457';x.zonemap='https://zonemap.udd.gov.taipei/ZoneMapOP/indexZoneMap_op.aspx?value=0457&value1='+x.id+'&value2=0';x.geometrySource='臺北市政府地籍圖圖層';});
+const PARCEL_REGISTRY={};QUERY_DEMO.concat(NEIHU).forEach(x=>PARCEL_REGISTRY[x.uid]=x);
+let lastQueryResults=[];
+let lastQueryText='';
+let queryMessage='目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。';
+let queryLoading=false;
+// 基地總面積只在三筆全納入時計入，避免拆分編造個別面積
+function neihuAllIn(list){return NEIHU.every(n=>list.some(x=>x.uid===n.uid));}
+function neihuPartialIn(list){const c=NEIHU.filter(n=>list.some(x=>x.uid===n.uid)).length;return c>0&&c<NEIHU.length;}
+function effectivePingSum(list){return list.reduce((a,x)=>a+(x.ping||0),0)+(neihuAllIn(list)?NEIHU_GROUP_PING:0);}
+function neihuIncludedCount(list){return NEIHU.filter(n=>list.some(x=>x.uid===n.uid)).length;}
+// 面積未知（內湖只選部分筆、或待查地未填面積）時不顯示錯誤的 0.00 坪
+function areaUnknown(list){return neihuPartialIn(list)||list.some(x=>x.pending&&!x.ping);}
+function areaText(list){
+ const sum=effectivePingSum(list);
+ if(!areaUnknown(list))return sum.toFixed(2)+' 坪';
+ const why=neihuPartialIn(list)?'已選 '+neihuIncludedCount(list)+' 筆，個別面積待謄本確認':'面積待填';
+ return sum>0?sum.toFixed(2)+' 坪＋待補（'+why+'）':'待補（'+why+'）';
+}
+
+// 臺北市政府都市發展局地籍/都市計畫圖層即時查詢（CSV開放資料下載500，改用政府ArcGIS圖層服務）
+const TAIPEI_SECTIONS=[["士林區","力行段","一小段","AE0953"],["士林區","力行段","二小段","AE0954"],["士林區","力行段","三小段","AE0955"],["士林區","三玉段","一小段","AE0823"],["士林區","三玉段","二小段","AE0824"],["士林區","三玉段","三小段","AE0825"],["士林區","三玉段","五小段","AE0827"],["士林區","三玉段","四小段","AE0826"],["士林區","中州段","","AE0841"],["士林區","天山段","一小段","AE0852"],["士林區","天山段","二小段","AE0853"],["士林區","天母段","一小段","AE0800"],["士林區","天母段","二小段","AE0801"],["士林區","天母段","三小段","AE0802"],["士林區","天母段","四小段","AE0803"],["士林區","天玉段","一小段","AE0967"],["士林區","天玉段","二小段","AE0968"],["士林區","天玉段","三小段","AE0969"],["士林區","平等段","一小段","AE0964"],["士林區","平等段","二小段","AE0965"],["士林區","平等段","三小段","AE0966"],["士林區","永平段","一小段","AE0848"],["士林區","永平段","二小段","AE0849"],["士林區","永平段","三小段","AE0850"],["士林區","永平段","四小段","AE0851"],["士林區","永新段","一小段","AE0834"],["士林區","永新段","二小段","AE0835"],["士林區","永新段","三小段","AE0836"],["士林區","永新段","四小段","AE0837"],["士林區","光華段","一小段","AE0812"],["士林區","光華段","二小段","AE0813"],["士林區","光華段","三小段","AE0814"],["士林區","光華段","四小段","AE0815"],["士林區","百齡段","一小段","AE0807"],["士林區","百齡段","二小段","AE0808"],["士林區","百齡段","三小段","AE0809"],["士林區","百齡段","五小段","AE0811"],["士林區","百齡段","六小段","AE1002"],["士林區","百齡段","四小段","AE0810"],["士林區","至善段","一小段","AE0944"],["士林區","至善段","七小段","AE0996"],["士林區","至善段","二小段","AE0945"],["士林區","至善段","三小段","AE0946"],["士林區","至善段","五小段","AE0948"],["士林區","至善段","六小段","AE0949"],["士林區","至善段","四小段","AE0947"],["士林區","芝山段","一小段","AE0828"],["士林區","芝山段","二小段","AE0829"],["士林區","芝山段","三小段","AE0830"],["士林區","芝蘭段","一小段","AE0956"],["士林區","芝蘭段","二小段","AE0957"],["士林區","芝蘭段","三小段","AE0958"],["士林區","芝蘭段","四小段","AE0959"],["士林區","海光段","一小段","AE0838"],["士林區","海光段","二小段","AE0839"],["士林區","海光段","三小段","AE0840"],["士林區","富安段","一小段","AE0845"],["士林區","富安段","二小段","AE0846"],["士林區","富安段","三小段","AE0847"],["士林區","菁山段","一小段","AE0970"],["士林區","菁山段","二小段","AE0971"],["士林區","華岡段","一小段","AE0960"],["士林區","華岡段","二小段","AE0961"],["士林區","華岡段","三小段","AE0962"],["士林區","華岡段","五小段","AE0997"],["士林區","華岡段","四小段","AE0963"],["士林區","陽明段","一小段","AE0816"],["士林區","陽明段","二小段","AE0817"],["士林區","陽明段","三小段","AE0818"],["士林區","陽明段","四小段","AE0819"],["士林區","新安段","一小段","AE0998"],["士林區","新安段","二小段","AE1003"],["士林區","新安段","三小段","AE1004"],["士林區","新安段","五小段","AE0999"],["士林區","新安段","六小段","AE1013"],["士林區","新安段","四小段","AE1005"],["士林區","溪山段","一小段","AE0972"],["士林區","溪山段","二小段","AE0973"],["士林區","溪山段","三小段","AE0974"],["士林區","溪洲段","一小段","AE0842"],["士林區","溪洲段","二小段","AE0843"],["士林區","溪洲段","三小段","AE0844"],["士林區","福林段","一小段","AE0820"],["士林區","福林段","二小段","AE0821"],["士林區","福林段","三小段","AE0822"],["士林區","福順段","一小段","AE0831"],["士林區","福順段","二小段","AE0832"],["士林區","福順段","三小段","AE0833"],["士林區","翠山段","一小段","AE0950"],["士林區","翠山段","二小段","AE0951"],["士林區","雙溪段","重劃一小段","AE0854"],["士林區","蘭雅段","一小段","AE0804"],["士林區","蘭雅段","二小段","AE0805"],["士林區","蘭雅段","三小段","AE0806"],["大同區","大同段","一小段","AB0277"],["大同區","大同段","二小段","AB0278"],["大同區","大龍段","一小段","AB0271"],["大同區","大龍段","二小段","AB0272"],["大同區","大龍段","三小段","AB0273"],["大同區","文昌段","一小段","AB0279"],["大同區","文昌段","二小段","AB0280"],["大同區","市府段","一小段","AB0260"],["大同區","市府段","二小段","AB0261"],["大同區","市府段","三小段","AB0262"],["大同區","玉泉段","一小段","AB0266"],["大同區","玉泉段","二小段","AB0267"],["大同區","延平段","一小段","AB0263"],["大同區","延平段","二小段","AB0264"],["大同區","延平段","三小段","AB0265"],["大同區","迪化段","一小段","AB0268"],["大同區","迪化段","二小段","AB0269"],["大同區","迪化段","三小段","AB0270"],["大同區","圓環段","一小段","AB0257"],["大同區","圓環段","二小段","AB0258"],["大同區","圓環段","三小段","AB0259"],["大同區","橋北段","一小段","AB0274"],["大同區","橋北段","二小段","AB0275"],["大同區","橋北段","三小段","AB0276"],["大同區","雙連段","一小段","AB0281"],["大同區","雙連段","二小段","AB0282"],["大同區","雙連段","三小段","AB0283"],["大安區","大安段","一小段","AF0228"],["大安區","大安段","二小段","AF0229"],["大安區","大安段","三小段","AF0230"],["大安區","仁愛段","一小段","AF0217"],["大安區","仁愛段","二小段","AF0218"],["大安區","仁愛段","三小段","AF0219"],["大安區","仁愛段","五小段","AF1201"],["大安區","仁愛段","六小段","AF1202"],["大安區","仁愛段","四小段","AF0220"],["大安區","辛亥段","一小段","AF0239"],["大安區","辛亥段","三小段","AF0241"],["大安區","辛亥段","五小段","AF0243"],["大安區","辛亥段","六小段","AF1203"],["大安區","辛亥段","四小段","AF0242"],["大安區","金華段","一小段","AF0200"],["大安區","金華段","二小段","AF0201"],["大安區","金華段","三小段","AF0202"],["大安區","金華段","四小段","AF0203"],["大安區","通化段","一小段","AF0211"],["大安區","通化段","二小段","AF0212"],["大安區","通化段","三小段","AF0213"],["大安區","通化段","五小段","AF0215"],["大安區","通化段","六小段","AF0216"],["大安區","通化段","四小段","AF0214"],["大安區","復興段","一小段","AF0225"],["大安區","復興段","二小段","AF0226"],["大安區","復興段","三小段","AF0227"],["大安區","瑞安段","一小段","AF0207"],["大安區","瑞安段","二小段","AF0208"],["大安區","瑞安段","三小段","AF0209"],["大安區","瑞安段","四小段","AF0210"],["大安區","學府段","一小段","AF0221"],["大安區","學府段","二小段","AF0222"],["大安區","學府段","三小段","AF0223"],["大安區","學府段","四小段","AF0224"],["大安區","龍泉段","一小段","AF0021"],["大安區","龍泉段","二小段","AF0022"],["大安區","龍泉段","三小段","AF0023"],["大安區","懷生段","一小段","AF0235"],["大安區","懷生段","二小段","AF0236"],["大安區","懷生段","三小段","AF0237"],["大安區","懷生段","四小段","AF0238"],["中山區","大佳段","一小段","AC0513"],["中山區","大佳段","二小段","AC0514"],["中山區","中山段","一小段","AC0400"],["中山區","中山段","二小段","AC0401"],["中山區","中山段","三小段","AC0402"],["中山區","中山段","四小段","AC0403"],["中山區","北安段","一小段","AC0405"],["中山區","北安段","二小段","AC0406"],["中山區","北安段","三小段","AC0407"],["中山區","北安段","四小段","AC0408"],["中山區","正義段","一小段","AC0410"],["中山區","正義段","二小段","AC0411"],["中山區","正義段","三小段","AC0412"],["中山區","正義段","四小段","AC0413"],["中山區","吉林段","一小段","AC0414"],["中山區","吉林段","二小段","AC0415"],["中山區","吉林段","三小段","AC0416"],["中山區","吉林段","五小段","AC0418"],["中山區","吉林段","四小段","AC0417"],["中山區","金泰段","","AC0520"],["中山區","長安段","一小段","AC0419"],["中山區","長安段","二小段","AC0420"],["中山區","長安段","三小段","AC0421"],["中山區","長安段","四小段","AC0422"],["中山區","長春段","一小段","AC0423"],["中山區","長春段","二小段","AC0424"],["中山區","長春段","三小段","AC0425"],["中山區","榮星段","七小段","AC0432"],["中山區","榮星段","二小段","AC0427"],["中山區","榮星段","三小段","AC0428"],["中山區","榮星段","五小段","AC0430"],["中山區","榮星段","六小段","AC0431"],["中山區","榮星段","四小段","AC0429"],["中山區","德惠段","一小段","AC0434"],["中山區","德惠段","二小段","AC0435"],["中山區","德惠段","三小段","AC0436"],["中山區","德惠段","四小段","AC0437"],["中正區","中正段","一小段","AB0204"],["中正區","中正段","二小段","AB0205"],["中正區","中正段","三小段","AB0206"],["中正區","公園段","一小段","AB0251"],["中正區","公園段","二小段","AB0252"],["中正區","公園段","三小段","AB0253"],["中正區","永昌段","一小段","AA0001"],["中正區","永昌段","二小段","AA0002"],["中正區","永昌段","三小段","AA0003"],["中正區","永昌段","五小段","AA0005"],["中正區","永昌段","六小段","AA0157"],["中正區","永昌段","四小段","AA0004"],["中正區","成功段","一小段","AB0248"],["中正區","成功段","二小段","AB0249"],["中正區","成功段","三小段","AB0250"],["中正區","河堤段","一小段","AA0008"],["中正區","河堤段","二小段","AA0009"],["中正區","河堤段","三小段","AA0010"],["中正區","河堤段","五小段","AA0012"],["中正區","河堤段","六小段","AA0013"],["中正區","河堤段","四小段","AA0011"],["中正區","南海段","一小段","AA0014"],["中正區","南海段","二小段","AA0015"],["中正區","南海段","三小段","AA0016"],["中正區","南海段","五小段","AA0018"],["中正區","南海段","四小段","AA0017"],["中正區","城中段","一小段","AB0254"],["中正區","城中段","二小段","AB0255"],["中正區","城中段","三小段","AB0256"],["中正區","福和段","一小段","AA0019"],["中正區","福和段","二小段","AA0020"],["中正區","臨沂段","一小段","AB0231"],["中正區","臨沂段","二小段","AB0232"],["中正區","臨沂段","三小段","AB0233"],["中正區","臨沂段","四小段","AB0234"],["內湖區","大湖段","一小段","AC0490"],["內湖區","大湖段","二小段","AC0491"],["內湖區","大湖段","三小段","AC0492"],["內湖區","大湖段","四小段","AC0493"],["內湖區","文德段","一小段","AC0453"],["內湖區","文德段","二小段","AC0454"],["內湖區","文德段","三小段","AC0455"],["內湖區","文德段","五小段","AC0517"],["內湖區","文德段","四小段","AC0456"],["內湖區","石潭段","一小段","AC0510"],["內湖區","石潭段","二小段","AC0511"],["內湖區","石潭段","三小段","AC0512"],["內湖區","石潭段","五小段","AC0524"],["內湖區","石潭段","四小段","AC0519"],["內湖區","安康段","","AC0522"],["內湖區","西湖段","一小段","AC0457"],["內湖區","西湖段","二小段","AC0458"],["內湖區","西湖段","四小段","AC0518"],["內湖區","東湖段","一小段","AC0473"],["內湖區","東湖段","七小段","AC0496"],["內湖區","東湖段","二小段","AC0474"],["內湖區","東湖段","八小段","AC0516"],["內湖區","東湖段","三小段","AC0475"],["內湖區","東湖段","五小段","AC0494"],["內湖區","東湖段","六小段","AC0495"],["內湖區","東湖段","四小段","AC0486"],["內湖區","康寧段","一小段","AC0460"],["內湖區","康寧段","二小段","AC0461"],["內湖區","康寧段","三小段","AC0462"],["內湖區","康寧段","四小段","AC0463"],["內湖區","碧山段","一小段","AC0507"],["內湖區","碧山段","二小段","AC0508"],["內湖區","碧山段","三小段","AC0509"],["內湖區","碧湖段","一小段","AC0464"],["內湖區","碧湖段","二小段","AC0465"],["內湖區","碧湖段","三小段","AC0466"],["內湖區","碧湖段","五小段","AC0468"],["內湖區","碧湖段","四小段","AC0467"],["內湖區","潭美段","一小段","AC0469"],["內湖區","潭美段","二小段","AC0470"],["內湖區","潭美段","三小段","AC0471"],["內湖區","潭美段","五小段","AC0523"],["內湖區","潭美段","四小段","AC0472"],["內湖區","舊宗段","","AC0521"],["文山區","公訓段","一小段","AA0117"],["文山區","公訓段","二小段","AA0118"],["文山區","公訓段","三小段","AA0119"],["文山區","木柵段","一小段","AA0125"],["文山區","木柵段","二小段","AA0126"],["文山區","木柵段","三小段","AA0127"],["文山區","木柵段","四小段","AA0128"],["文山區","木新段","三小段","AA0069"],["文山區","老泉段","一小段","AA0135"],["文山區","老泉段","二小段","AA0136"],["文山區","老泉段","三小段","AA0137"],["文山區","老泉段","四小段","AA0138"],["文山區","指南段","一小段","AA0139"],["文山區","指南段","二小段","AA0140"],["文山區","指南段","三小段","AA0141"],["文山區","指南段","四小段","AA0142"],["文山區","政大段","一小段","AA0150"],["文山區","政大段","二小段","AA0151"],["文山區","政大段","三小段","AA0152"],["文山區","政大段","五小段","AA0154"],["文山區","政大段","四小段","AA0153"],["文山區","草湳段","一小段","AA0147"],["文山區","草湳段","二小段","AA0148"],["文山區","草湳段","三小段","AA0149"],["文山區","博嘉段","一小段","AA0132"],["文山區","博嘉段","二小段","AA0133"],["文山區","博嘉段","三小段","AA0134"],["文山區","博嘉段","四小段","AA0156"],["文山區","富德段","一小段","AA0129"],["文山區","富德段","二小段","AA0130"],["文山區","富德段","三小段","AA0131"],["文山區","景美段","一小段","AA0050"],["文山區","景美段","二小段","AA0051"],["文山區","景美段","三小段","AA0052"],["文山區","景美段","五小段","AA0054"],["文山區","景美段","四小段","AA0053"],["文山區","華興段","一小段","AA0070"],["文山區","華興段","二小段","AA0071"],["文山區","華興段","三小段","AA0072"],["文山區","華興段","四小段","AA0073"],["文山區","萬芳段","一小段","AA0115"],["文山區","萬芳段","二小段","AA0123"],["文山區","萬芳段","三小段","AA0124"],["文山區","萬芳段","四小段","AA0155"],["文山區","萬隆段","一小段","AA0058"],["文山區","萬隆段","二小段","AA0059"],["文山區","萬慶段","一小段","AA0055"],["文山區","萬慶段","二小段","AA0056"],["文山區","萬慶段","二小段","AA0056"],["文山區","萬慶段","三小段","AA0057"],["文山區","實踐段","一小段","AA0074"],["文山區","實踐段","二小段","AA0075"],["文山區","實踐段","三小段","AA0076"],["文山區","興安段","一小段","AA0064"],["文山區","興安段","二小段","AA0065"],["文山區","興安段","三小段","AA0066"],["文山區","興安段","四小段","AA0067"],["文山區","興泰段","一小段","AA0120"],["文山區","興泰段","二小段","AA0121"],["文山區","興泰段","三小段","AA0122"],["文山區","興隆段","一小段","AA0060"],["文山區","興隆段","二小段","AA0061"],["文山區","興隆段","三小段","AA0062"],["文山區","興隆段","四小段","AA0063"],["文山區","頭廷段","一小段","AA0143"],["文山區","頭廷段","二小段","AA0144"],["文山區","頭廷段","三小段","AA0145"],["文山區","頭廷段","四小段","AA0146"],["北投區","八仙段","一小段","AE0935"],["北投區","八仙段","一小段","AE0935"],["北投區","八仙段","二小段","AE0936"],["北投區","三合段","","AE1014"],["北投區","大屯段","一小段","AE0987"],["北投區","大屯段","二小段","AE0988"],["北投區","大屯段","三小段","AE0989"],["北投區","大屯段","四小段","AE0990"],["北投區","大業段","一小段","AE0904"],["北投區","大業段","二小段","AE0905"],["北投區","大業段","三小段","AE0906"],["北投區","大業段","五小段","AE0952"],["北投區","大業段","四小段","AE0907"],["北投區","文林段","一小段","AE0887"],["北投區","文林段","二小段","AE0888"],["北投區","文林段","二小段","AE0888"],["北投區","文林段","二小段","AE0888"],["北投區","文林段","二小段","AE0888"],["北投區","文林段","三小段","AE0889"],["北投區","文林段","五小段","AE0891"],["北投區","文林段","四小段","AE0890"],["北投區","立農段","一小段","AE0892"],["北投區","立農段","二小段","AE0893"],["北投區","立農段","三小段","AE0894"],["北投區","立農段","五小段","AE0896"],["北投區","立農段","四小段","AE0895"],["北投區","行義段","一小段","AE0975"],["北投區","行義段","二小段","AE0976"],["北投區","行義段","三小段","AE0977"],["北投區","行義段","四小段","AE0978"],["北投區","秀山段","一小段","AE0929"],["北投區","秀山段","二小段","AE0930"],["北投區","秀山段","三小段","AE0931"],["北投區","奇岩段","一小段","AE0912"],["北投區","奇岩段","二小段","AE0913"],["北投區","奇岩段","三小段","AE0914"],["北投區","奇岩段","五小段","AE0916"],["北投區","奇岩段","六小段","AE1012"],["北投區","奇岩段","四小段","AE0915"],["北投區","泉源段","一小段","AE0983"],["北投區","泉源段","二小段","AE0984"],["北投區","泉源段","三小段","AE0985"],["北投區","泉源段","四小段","AE0986"],["北投區","洲美段","一小段","AE0941"],["北投區","洲美段","一小段","AE0941"],["北投區","洲美段","二小段","AE0942"],["北投區","振興段","一小段","AE0883"],["北投區","振興段","二小段","AE0884"],["北投區","振興段","三小段","AE0885"],["北投區","振興段","四小段","AE0886"],["北投區","桃源段","一小段","AE0926"],["北投區","桃源段","二小段","AE0927"],["北投區","桃源段","三小段","AE0928"],["北投區","桃源段","五小段","AE1001"],["北投區","桃源段","四小段","AE1000"],["北投區","崇仰段","一小段","AE0979"],["北投區","崇仰段","二小段","AE0980"],["北投區","崇仰段","三小段","AE0981"],["北投區","崇仰段","四小段","AE0982"],["北投區","軟橋段","","AE1016"],["北投區","湖山段","一小段","AE0991"],["北投區","湖山段","二小段","AE0992"],["北投區","湖山段","三小段","AE0993"],["北投區","湖田段","一小段","AE0994"],["北投區","湖田段","二小段","AE0995"],["北投區","開明段","一小段","AE0901"],["北投區","開明段","二小段","AE0902"],["北投區","開明段","三小段","AE0903"],["北投區","新民段","一小段","AE0897"],["北投區","新民段","二小段","AE0898"],["北投區","新民段","三小段","AE0899"],["北投區","新民段","四小段","AE0900"],["北投區","新洲美段","","AE1015"],["北投區","溫泉段","一小段","AE0908"],["北投區","溫泉段","二小段","AE0909"],["北投區","溫泉段","三小段","AE0910"],["北投區","溫泉段","四小段","AE0911"],["北投區","豐年段","一小段","AE0937"],["北投區","豐年段","二小段","AE0938"],["北投區","豐年段","三小段","AE0939"],["北投區","豐年段","四小段","AE0940"],["北投區","關渡段","一小段","AE0932"],["北投區","關渡段","一小段","AE0932"],["北投區","關渡段","二小段","AE0933"],["北投區","關渡段","三小段","AE0934"],["松山區","民生段","","AD0655"],["松山區","西松段","一小段","AD0600"],["松山區","西松段","二小段","AD0601"],["松山區","西松段","三小段","AD0704"],["松山區","延吉段","一小段","AD0609"],["松山區","延吉段","三小段","AD0611"],["松山區","延壽段","一小段","AD0613"],["松山區","美仁段","一小段","AD0602"],["松山區","美仁段","二小段","AD0603"],["松山區","敦化段","一小段","AD0614"],["松山區","敦化段","二小段","AD0615"],["松山區","敦化段","三小段","AD0616"],["松山區","敦化段","五小段","AD0706"],["松山區","敦化段","四小段","AD0705"],["松山區","濱江段","一小段","AD0620"],["松山區","濱江段","二小段","AD0621"],["松山區","濱江段","四小段","AD0623"],["松山區","寶清段","一小段","AD0604"],["松山區","寶清段","七小段","AD0712"],["松山區","寶清段","七小段","AD0712"],["松山區","寶清段","二小段","AD0605"],["松山區","寶清段","二小段","AD0605"],["松山區","寶清段","三小段","AD0606"],["松山區","寶清段","五小段","AD0608"],["松山區","寶清段","六小段","AD0711"],["松山區","寶清段","四小段","AD0607"],["信義區","三興段","一小段","AD0624"],["信義區","三興段","二小段","AD0625"],["信義區","三興段","三小段","AD0626"],["信義區","永吉段","一小段","AD0630"],["信義區","永吉段","二小段","AD0631"],["信義區","永吉段","三小段","AD0632"],["信義區","永吉段","四小段","AD0633"],["信義區","永春段","一小段","AD0627"],["信義區","永春段","二小段","AD0628"],["信義區","永春段","三小段","AD0629"],["信義區","吳興段","一小段","AD0638"],["信義區","吳興段","二小段","AD0639"],["信義區","吳興段","三小段","AD0640"],["信義區","虎林段","一小段","AD0634"],["信義區","虎林段","三小段","AD0636"],["信義區","虎林段","五小段","AD0703"],["信義區","虎林段","四小段","AD0637"],["信義區","信義段","一小段","AD0641"],["信義區","信義段","二小段","AD0642"],["信義區","信義段","三小段","AD0687"],["信義區","信義段","五小段","AD0689"],["信義區","信義段","四小段","AD0688"],["信義區","犁和段","一小段","AD0707"],["信義區","犁和段","二小段","AD0708"],["信義區","犁和段","三小段","AD0709"],["信義區","犁和段","四小段","AD0710"],["信義區","祥和段","一小段","AD0643"],["信義區","祥和段","二小段","AD0644"],["信義區","祥和段","三小段","AD0645"],["信義區","祥和段","四小段","AD0646"],["信義區","逸仙段","二小段","AD0618"],["信義區","逸仙段","三小段","AD0619"],["信義區","雅祥段","一小段","AD0647"],["信義區","雅祥段","二小段","AD0648"],["信義區","雅祥段","三小段","AD0649"],["信義區","雅祥段","四小段","AD0650"],["信義區","福德段","一小段","AD0651"],["信義區","福德段","二小段","AD0652"],["信義區","福德段","三小段","AD0653"],["信義區","福德段","四小段","AD0654"],["南港區","大豐段","一小段","AD0656"],["南港區","大豐段","二小段","AD0657"],["南港區","大豐段","三小段","AD0658"],["南港區","中南段","一小段","AD0659"],["南港區","中南段","二小段","AD0660"],["南港區","中南段","三小段","AD0661"],["南港區","中南段","五小段","AD0663"],["南港區","中南段","四小段","AD0662"],["南港區","玉成段","一小段","AD0664"],["南港區","玉成段","二小段","AD0665"],["南港區","玉成段","三小段","AD0666"],["南港區","玉成段","五小段","AD0668"],["南港區","玉成段","四小段","AD0667"],["南港區","向陽段","","AD0714"],["南港區","南港段","一小段","AD0669"],["南港區","南港段","二小段","AD0670"],["南港區","南港段","三小段","AD0714"],["南港區","南港段","三小段","AD0671"],["南港區","南港段","四小段","AD0672"],["南港區","新光段","一小段","AD0673"],["南港區","新光段","二小段","AD0674"],["南港區","新光段","三小段","AD0675"],["南港區","經貿段","","AD0713"],["南港區","經貿段","","AD0713"],["南港區","舊莊段","一小段","AD0676"],["南港區","舊莊段","二小段","AD0677"],["南港區","舊莊段","三小段","AD0678"],["南港區","舊莊段","四小段","AD0679"],["南港區","麗山段","一小段","AD0680"],["南港區","麗山段","二小段","AD0681"],["南港區","麗山段","三小段","AD0682"],["南港區","麗山段","五小段","AD0684"],["南港區","麗山段","四小段","AD0683"],["萬華區","直興段","一小段","AB0040"],["萬華區","直興段","二小段","AB0041"],["萬華區","直興段","三小段","AB0042"],["萬華區","青年段","一小段","AB0006"],["萬華區","青年段","二小段","AB0007"],["萬華區","莒光段","一小段","AB0027"],["萬華區","莒光段","二小段","AB0028"],["萬華區","莒光段","三小段","AB0029"],["萬華區","莒光段","四小段","AB0030"],["萬華區","華中段","一小段","AB0031"],["萬華區","華中段","二小段","AB0032"],["萬華區","華中段","三小段","AB0033"],["萬華區","華中段","四小段","AB0034"],["萬華區","華江段","一小段","AB0035"],["萬華區","華江段","二小段","AB0036"],["萬華區","華江段","二小段","AB0036"],["萬華區","華江段","二小段","AB0036"],["萬華區","華江段","二小段","AB0036"],["萬華區","華江段","二小段","AB0036"],["萬華區","華江段","三小段","AB0037"],["萬華區","萬大段","一小段","AB0038"],["萬華區","萬大段","二小段","AB0039"],["萬華區","萬華段","一小段","AB0043"],["萬華區","萬華段","二小段","AB0044"],["萬華區","漢中段","一小段","AB0045"],["萬華區","漢中段","二小段","AB0046"],["萬華區","漢中段","三小段","AB0047"],["萬華區","福星段","一小段","AB0244"],["萬華區","福星段","二小段","AB0245"],["萬華區","福星段","三小段","AB0246"],["萬華區","福星段","四小段","AB0247"],["萬華區","龍山段","一小段","AB0048"],["萬華區","龍山段","二小段","AB0049"],["萬華區","雙園段","一小段","AB0024"],["萬華區","雙園段","二小段","AB0025"],["萬華區","雙園段","三小段","AB0026"]];
+const TP_LAND='https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/Land/MapServer/5/query';
+const TP_ZONE='https://uptilev.gov.taipei/arcgis/rest/services/UrbanPlan2/UP2/MapServer/2/query';
+function tpSectCode(district,section,sub){const r=TAIPEI_SECTIONS.find(s=>s[0]===district&&s[1]===section&&(s[2]||'')===(sub||''));return r?r[3]:null;}
+async function tpFetch(url,params){let last;for(let i=0;i<2;i++){try{const r=await fetch(url+'?'+new URLSearchParams(params));if(!r.ok)throw new Error(r.status);return await r.json();}catch(e){last=e;}}throw last;}
+
+async function tpFetchPost(url,params){let last;for(let i=0;i<2;i++){try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params)});if(!r.ok)throw new Error(r.status);return await r.json();}catch(e){last=e;}}throw last;}
+function pointInRings(x,y,rings){let inside=false;for(const ring of rings||[]){for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}}return inside;}
+function zoneSharesBySampling(parcelRings,zoneFeatures){
+ const pts=(parcelRings||[]).flat();if(!pts.length||!zoneFeatures.length)return[];
+ const xs=pts.map(pt=>pt[0]),ys=pts.map(pt=>pt[1]);
+ const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+ const w=Math.max(1,maxx-minx),h=Math.max(1,maxy-miny);
+ const nx=Math.max(40,Math.min(180,Math.round(w/1.5))),ny=Math.max(40,Math.min(240,Math.round(h/1.5)));
+ const counts=new Map();let total=0;
+ for(let iy=0;iy<ny;iy++)for(let ix=0;ix<nx;ix++){
+  const x=minx+(ix+0.5)*w/nx,y=miny+(iy+0.5)*h/ny;
+  if(!pointInRings(x,y,parcelRings))continue;
+  total++;
+  for(const f of zoneFeatures){const rings=f.geometry&&f.geometry.rings;if(rings&&pointInRings(x,y,rings)){const a=f.attributes||{};const name=(a['使用分區']||'').trim();if(!name)continue;const key=name+'|'+(a['分區代碼']||'');const cur=counts.get(key)||{zone:name,code:a['分區代碼']||'',short:(a['分區簡稱']||'').trim(),note:(a['分區說明']||'').trim(),count:0};cur.count++;counts.set(key,cur);break;}}
+ }
+ if(!total)return[];
+ const shares=[...counts.values()].map(v=>({zone:v.zone,code:v.code,short:v.short,note:v.note,share:v.count/total})).filter(v=>v.share>=0.003).sort((a,b)=>b.share-a.share);
+ const covered=shares.reduce((a,v)=>a+v.share,0);if(covered>=0.90)shares.forEach(v=>v.share=v.share/covered);
+ if(shares.length&&covered<0.90)shares.push({zone:'分區圖層未涵蓋部分',code:'',short:'未涵蓋',note:'可能為道路等公共設施用地，待土地使用分區證明確認',share:1-covered});
+ return shares;
+}
+function geometryAreaSqm(rings){let total=0;for(const ring of rings||[]){let a=0;for(let i=0,j=ring.length-1;i<ring.length;j=i++)a+=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];total+=a/2;}return Math.abs(total);}
+// 公共設施保留用地初步提醒：只標「疑似」，不斷定保留地身分，正式以分區證明與都市計畫書圖為準
+const PUBLIC_FACILITY_KEYWORDS=[['道路用地','道路用地'],['計畫道路','計畫道路'],['道路','道路用地'],['公園','公園用地'],['學校','學校用地'],['文教','文教用地'],['機關','機關用地'],['市場','市場用地'],['停車場','停車場用地'],['綠地','綠地'],['廣場','廣場用地'],['兒童遊樂場','兒童遊樂場用地'],['體育場','體育場用地'],['運動場','運動場用地'],['公墓','公墓用地'],['墓地','墓地用地'],['污水','污水處理設施用地'],['垃圾','垃圾處理設施用地'],['變電所','變電所用地']];
+function parcelAspectRatio(x){
+ const rings=x.rawRings&&x.rawRings.length?x.rawRings:(x.rawRing?[x.rawRing]:(x.polygon?[x.polygon]:[]));
+ const pts=rings.flat();if(pts.length<2)return 0;
+ const xs=pts.map(pt=>pt[0]),ys=pts.map(pt=>pt[1]);
+ const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+ if(!w||!h)return 0;return Math.max(w,h)/Math.min(w,h);
+}
+function publicFacilityInfo(x){
+ if(!x)return null;
+ const shares=x.zoneShares||[];
+ const texts=[x.zone||'',x.zoneNote||'',...shares.flatMap(v=>[v.zone||'',v.short||'',v.note||''])].join(' ');
+ // 「分區圖層未涵蓋部分」的說明含道路等字樣，先排除，避免誤判成已確認道路用地
+ const zoneText=texts.replace(/分區圖層未涵蓋部分/g,'').replace(/可能為道路等公共設施用地[^，。]*/g,'');
+ for(const [kw,label] of PUBLIC_FACILITY_KEYWORDS){
+  if(zoneText.includes(kw))return{suspected:true,type:label,reason:'分區顯示含「'+label+'」'};
+ }
+ const uncoveredShare=shares.filter(v=>(v.zone||'').includes('未涵蓋')).reduce((a,v)=>a+(v.share||0),0);
+ const uncoveredText=(x.zone||'').includes('未涵蓋')||/分區圖層查不到分區|分區圖層沒有回傳|沒有回傳分區/.test(x.queryError||'');
+ const aspect=parcelAspectRatio(x);
+ if((uncoveredShare>=0.5||uncoveredText)&&aspect>=4){
+  const pct=uncoveredShare?('約 '+Math.round(uncoveredShare*100)+'% '):'';
+  return{suspected:true,type:'分區圖層未涵蓋長條地',reason:'分區圖層未涵蓋'+pct+'，且地形為長條狀（長寬比約 '+aspect.toFixed(1)+'）'};
+ }
+ return null;
+}
+function publicFacilityHTML(x){
+ const info=publicFacilityInfo(x);
+ if(!info)return '<br>🏛️ 公共設施用地別：初步未見公共設施用地跡象（不代表不是保留地，仍以分區證明為準）';
+ return '<br>🏛️ 公共設施用地別：'+info.type+' <span class="publictag">疑似公共設施保留用地</span>'
+  +'<span class="publicwarn">⚠️ 疑似公共設施保留用地，待分區證明確認（'+info.reason+'）。這只是初步提醒，不能斷定就是保留地；公設從業人員下一步請申請土地使用分區證明，並查都市計畫書圖，確認用地別、計畫內容與是否為保留地。</span>';
+}
+function publicFacilityText(x){
+ const info=publicFacilityInfo(x);
+ return info?('疑似公共設施保留用地（'+info.type+'，'+info.reason+'），待分區證明確認；下一步申請土地使用分區證明並查都市計畫書圖'):'初步未見公共設施用地跡象（仍以分區證明為準）';
+}
+
+async function queryZoneByParcel(parcelRings){
+ const geom=JSON.stringify({rings:parcelRings,spatialReference:{wkid:3826}});
+ let z=await tpFetchPost(TP_ZONE,{geometry:geom,geometryType:'esriGeometryPolygon',spatialRel:'esriSpatialRelIntersects',outFields:'使用分區,分區簡稱,分區說明,分區代碼',returnGeometry:'true',outSR:3826,f:'json'});
+ if(z&&z.error)throw new Error(z.error.message||'分區圖層查詢失敗');
+ let shares=zoneSharesBySampling(parcelRings,z.features||[]);
+ if(shares.length)return shares;
+ // 備援：輪廓內多點取樣逐點查（邊界內縮概念，避開中心點落在分區外）
+ const pts=(parcelRings||[]).flat();const xs=pts.map(pt=>pt[0]),ys=pts.map(pt=>pt[1]);
+ const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);const found=new Map();
+ for(const fx of [0.25,0.5,0.75])for(const fy of [0.25,0.5,0.75]){
+  const x=minx+(maxx-minx)*fx,y=miny+(maxy-miny)*fy;if(!pointInRings(x,y,parcelRings))continue;
+  try{const r=await tpFetchPost(TP_ZONE,{geometry:JSON.stringify({x,y,spatialReference:{wkid:3826}}),geometryType:'esriGeometryPoint',spatialRel:'esriSpatialRelIntersects',outFields:'使用分區,分區簡稱,分區說明,分區代碼',returnGeometry:'false',outSR:3826,f:'json'});
+   const a=r.features&&r.features[0]&&r.features[0].attributes;const name=a&&(a['使用分區']||'').trim();
+   if(name&&!found.has(name))found.set(name,{zone:name,code:a['分區代碼']||'',short:(a['分區簡稱']||'').trim(),note:(a['分區說明']||'').trim(),share:0});
+  }catch(e){}
+ }
+ return [...found.values()];
+}
+async function queryTaipeiGov(district,section,sub,lots){
+ const code=tpSectCode(district,section,sub);if(!code)return null;
+ const out=[];
+ for(const lot of lots){
+  const mother=lot.split('-')[0], child=lot.split('-')[1]||'0';
+  const uid=['臺北市',district,section,sub,lot].join('|');
+  const existing=PARCEL_REGISTRY[uid];
+  const base={uid,id:lot,county:'臺北市',district,section,sub,pending:true,ping:existing?existing.ping||0:0,
+   include:existing?!!existing.include:false,lot:district+section+sub+' '+lot+' 地號',sectcode:code,
+   zonemap:'https://zonemap.udd.gov.taipei/ZoneMapOP/indexZoneMap_op.aspx?value='+code+'&value1='+mother+'&value2='+child};
+  try{
+   const d=await tpFetch(TP_LAND,{where:"SECTCODE='"+code+"' AND LANDCODE='"+lot+"'",outFields:'TOWN,SECTCODE,LANDCODE',returnGeometry:'true',outSR:3826,f:'json'});
+   if(d&&d.error)throw new Error(d.error.message||'政府圖層查詢失敗');
+   const f=(d.features||[])[0];
+   if(!f){out.push(Object.assign(existing||{},base,{zone:'政府地籍圖查無此地號',govZone:false,queryError:'查無此地號，請確認地段、小段與地號',polygon:null,rawRing:null}));continue;}
+   const rings=f.geometry&&f.geometry.rings;const ring=rings&&rings[0];
+   if(!ring||!ring.length)throw new Error('政府地籍圖沒有回傳輪廓');
+   let zone='待政府查詢',zoneNote='',govZone=false,queryError='',zoneShares=[];
+   try{zoneShares=await queryZoneByParcel(rings);
+    if(zoneShares.length){govZone=true;
+     zone=zoneShares.length===1?zoneShares[0].zone:zoneShares.map(v=>v.zone+(v.share?'（約'+Math.round(v.share*100)+'%）':'')).join('＋');
+     zoneNote=zoneShares.length>1?'跨分區：'+zoneShares.map(v=>v.zone+(v.share?'約'+Math.round(v.share*100)+'%':'')).join('、')+'（輪廓相交取樣估算，正式以分區證明為準）':(zoneShares[0].note||'');
+    }else queryError='地籍圖有這筆，但分區圖層查不到分區，請點「看政府套繪圖」確認，或申請土地使用分區證明';
+   }catch(e){queryError='分區查詢失敗：'+(e&&e.message?e.message:e)+'，請稍後再查或點「看政府套繪圖」確認';}
+   const areaSqm=geometryAreaSqm(rings);out.push(Object.assign(existing||{},base,{zone,zoneNote,zoneShares,govZone,queryError,areaSqm,ping:areaSqm*0.3025,rawRing:ring,rawRings:rings,polygon:null,geometrySource:'臺北市政府地籍圖圖層'}));
+  }catch(e){
+   out.push(Object.assign(existing||{},base,{zone:'待政府查詢',govZone:false,queryError:'政府圖層查詢失敗：'+(e&&e.message?e.message:e)+'，請稍後再查或點政府套繪圖確認',polygon:null,rawRing:null}));
+  }
+ }
+ // 多筆輪廓共同正規化，保留相連關係
+ const pts=out.flatMap(x=>x.rawRing||[]);
+ if(pts.length){const xs=pts.map(pt=>pt[0]),ys=pts.map(pt=>pt[1]);const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const sc=Math.min(900/Math.max(1,maxx-minx),580/Math.max(1,maxy-miny));
+  out.forEach(x=>{if(x.rawRing)x.polygon=x.rawRing.map(pt=>[50+(pt[0]-minx)*sc,630-(pt[1]-miny)*sc]);});}
+ out.forEach(x=>PARCEL_REGISTRY[x.uid]=x);
+ return out;
+}
+
+function normLoc(v){return (v||'').trim().replace(/台/g,'臺').replace(/\s/g,'');}
+function parseLots(lotText){
+ const t=(lotText||'').trim().replace(/\s/g,'');
+ if(!t)return{lots:null,overflow:false};
+ const lots=[];let overflow=false;
+ t.split(/[,，、]/).forEach(part=>{
+  if(!part)return;
+  const range=part.match(/^(\d+)-(\d+)$/);
+  if(range&&+range[2]>=+range[1]){
+   for(let n=+range[1];n<=+range[2];n++){
+    if(lots.length>=50){overflow=true;break;}
+    if(!lots.includes(String(n)))lots.push(String(n));
+   }
+   if(+range[2]-+range[1]+1>50)overflow=true;
+  }else if(!lots.includes(part)){
+   if(lots.length>=50)overflow=true;else lots.push(part);
+  }
+ });
+ return{lots,overflow};
+}
+let lastQueryOverflow=false,lastQueryBlankUnknown=false;
+
+const COUNTY_DISTRICTS={
+ '臺北市':['中正區','大同區','中山區','松山區','大安區','萬華區','信義區','士林區','北投區','內湖區','南港區','文山區'],
+ '新北市':['板橋區','三重區','中和區','永和區','新莊區','新店區','土城區','蘆洲區','樹林區','鶯歌區','三峽區','淡水區','汐止區','瑞芳區','泰山區','林口區','深坑區','石碇區','坪林區','三芝區','石門區','八里區','平溪區','雙溪區','貢寮區','金山區','萬里區','烏來區'],
+ '桃園市':['桃園區','中壢區','平鎮區','八德區','楊梅區','蘆竹區','大溪區','龜山區','龍潭區','大園區','觀音區','新屋區','復興區'],
+ '臺中市':['中區','東區','南區','西區','北區','西屯區','南屯區','北屯區','豐原區','大里區','太平區','清水區','沙鹿區','大甲區','東勢區','梧棲區','烏日區','神岡區','大肚區','大雅區','后里區','霧峰區','潭子區','龍井區','外埔區','和平區','石岡區','大安區','新社區'],
+ '臺南市':['中西區','東區','南區','北區','安平區','安南區','永康區','歸仁區','新化區','左鎮區','玉井區','楠西區','南化區','仁德區','關廟區','龍崎區','官田區','麻豆區','佳里區','西港區','七股區','將軍區','學甲區','北門區','新營區','後壁區','白河區','東山區','六甲區','下營區','柳營區','鹽水區','善化區','大內區','山上區','新市區','安定區'],
+ '高雄市':['新興區','前金區','苓雅區','鹽埕區','鼓山區','旗津區','前鎮區','三民區','楠梓區','小港區','左營區','仁武區','大社區','岡山區','路竹區','阿蓮區','田寮區','燕巢區','橋頭區','梓官區','彌陀區','永安區','湖內區','鳳山區','大寮區','林園區','鳥松區','大樹區','旗山區','美濃區','六龜區','內門區','杉林區','甲仙區','桃源區','那瑪夏區','茂林區','茄萣區'],
+ '臺東縣':['臺東市','成功鎮','關山鎮','卑南鄉','大武鄉','太麻里鄉','東河鄉','長濱鄉','鹿野鄉','池上鄉','綠島鄉','延平鄉','海端鄉','達仁鄉','金峰鄉','蘭嶼鄉']};
+const DISTRICT_SECTIONS={
+ '臺北市|內湖區':['西湖段','康寧段','東湖段','潭美段','舊宗段','文德段','石潭段','碧山段'],
+ '臺北市|士林區':['三玉段','天母段','芝山段','福林段','蘭雅段','陽明段','永新段','百齡段'],
+ '臺北市|北投區':['大業段','溫泉段','奇岩段','唭哩岸段','石牌段'],
+ '臺北市|中山區':['中山段','長安段','松江段','大直段'],
+ '臺北市|大安區':['大安段','仁愛段','龍泉段','學府段'],
+ '臺北市|信義區':['信義段','三張犁段','永吉段','五分埔段'],
+ '臺北市|南港區':['南港段','玉成段','新光段','中南段'],
+ '臺北市|文山區':['木柵段','景美段','萬芳段','政大段'],
+ '新北市|板橋區':['江翠段','文化段','新民段','民權段','光華段','後埔段'],
+ '新北市|淡水區':['水仙段','鄧公段','新興段','竹圍段','淡水段'],
+ '新北市|新店區':['中央段','寶橋段','安坑段','碧潭段'],
+ '新北市|中和區':['中原段','員山段','南勢角段','秀峰段'],
+ '新北市|林口區':['力行段','文化段','建林段','麗林段'],
+ '桃園市|桃園區':['中路段','大樹林段','中正段','東門段'],
+ '桃園市|中壢區':['中壢段','青埔段','內壢段','過嶺段'],
+ '桃園市|龜山區':['自強段','龜山段','大崗段','文化段'],
+ '臺中市|西屯區':['西屯段','何厝段','逢甲段','福星段'],
+ '臺中市|北屯區':['北屯段','水湳段','松竹段','軍功段'],
+ '臺南市|安平區':['安平段','金華段','育平段','華平段'],
+ '臺南市|永康區':['永康段','大灣段','鹽行段','中華段'],
+ '高雄市|左營區':['左營段','菜公段','新庄段','屏山段'],
+ '高雄市|鳳山區':['鳳山段','五甲段','中崙段','牛潮埔段'],
+ '臺東縣|臺東市':['臺東段','豐榮段','豐里段','岩灣段'],
+ '臺東縣|綠島鄉':['公館東段','公館西段','上南寮段','下南寮段','中寮段']};
+const SUB_OPTIONS=['','一小段','二小段','三小段','四小段','五小段','六小段','七小段','八小段'];
+function fillSelect(id,options,selected,emptyLabel){
+ const el=document.getElementById(id);
+ el.innerHTML=options.map(o=>'<option value="'+o+'">'+(o===''?(emptyLabel||'無小段'):o)+'</option>').join('')
+  +'<option value="__custom__">✏️ 自行輸入</option>';
+ if(options.includes(selected))el.value=selected;
+ else if(selected){el.value='__custom__';}
+ else el.selectedIndex=0;
+ toggleCustom(id.replace('Sel',''),el.value);
+}
+function toggleCustom(name,val){
+ const c=document.getElementById('f'+name+'Custom');
+ if(c)c.style.display=val==='__custom__'?'block':'none';
+}
+function fieldVal(name){
+ const sel=document.getElementById('f'+name+'Sel');
+ if(!sel)return '';
+ if(sel.value==='__custom__')return document.getElementById('f'+name+'Custom').value.trim();
+ return sel.value;
+}
+function setField(name,val,options,emptyLabel){
+ fillSelect('f'+name+'Sel',options,val,emptyLabel);
+ if(val&&!options.includes(val))document.getElementById('f'+name+'Custom').value=val;
+}
+function districtOptions(){return COUNTY_DISTRICTS[document.getElementById('fCounty').value]||[];}
+function sectionOptions(){
+ if(document.getElementById('fCounty').value==='臺北市'){
+  return [...new Set(TAIPEI_SECTIONS.filter(s=>s[0]===fieldVal('District')).map(s=>s[1]))];
+ }
+ const key=document.getElementById('fCounty').value+'|'+fieldVal('District');
+ return DISTRICT_SECTIONS[key]||[];
+}
+function subOptions(){
+ if(document.getElementById('fCounty').value==='臺北市'){
+  const subs=[...new Set(TAIPEI_SECTIONS.filter(s=>s[0]===fieldVal('District')&&s[1]===fieldVal('Section')).map(s=>s[2]||''))];
+  if(subs.length)return subs;
+ }
+ return SUB_OPTIONS;
+}
+function onCountyChange(keep){
+ const cur=keep?fieldVal('District'):'';
+ setField('District',districtOptions().includes(cur)?cur:(districtOptions()[0]||''),districtOptions());
+ onDistrictChange(keep);
+}
+function onDistrictChange(keep){
+ toggleCustom('District',document.getElementById('fDistrictSel').value);
+ const cur=keep?fieldVal('Section'):'';
+ const opts=sectionOptions();
+ if(opts.length)setField('Section',opts.includes(cur)?cur:opts[0],opts);
+ else{fillSelect('fSectionSel',[],cur||'__custom__');if(cur)document.getElementById('fSectionCustom').value=cur;
+  document.getElementById('fSectionSel').value='__custom__';toggleCustom('Section','__custom__');}
+ onSectionChange(keep);
+}
+function onSectionChange(keep){
+ toggleCustom('Section',document.getElementById('fSectionSel').value);
+ const cur=keep?fieldVal('Sub'):'';
+ const so=subOptions();setField('Sub',so.includes(cur)?cur:(so[0]||''),so,'無小段');
+}
+function onSubChange(){toggleCustom('Sub',document.getElementById('fSubSel').value);}
+function setFormLocation(county,district,section,sub){
+ document.getElementById('fCounty').value=county;
+ setField('District',district,districtOptions());
+ setField('Section',section,sectionOptions().length?sectionOptions():[section]);
+ setField('Sub',sub,subOptions(),'無小段');
+}
+async function runQuery(){
+ const county=document.getElementById('fCounty').value;
+ const district=fieldVal('District');
+ const section=fieldVal('Section');
+ const sub=fieldVal('Sub');
+ const lot=document.getElementById('fLot').value.trim();
+ lastQueryText=county+(district||'')+(section?' '+section:'')+(sub||'')+(lot?' '+lot+' 地號':'');
+ const parsed=parseLots(lot);
+ lastQueryOverflow=parsed.overflow;
+ const demoMatch=normLoc(county)==='臺北市'&&normLoc(district).includes('士林')&&normLoc(section).includes('三玉')&&normLoc(sub).includes('五');
+ const neihuMatch=normLoc(county)==='臺北市'&&normLoc(district).includes('內湖')&&normLoc(section).includes('西湖')&&normLoc(sub).includes('一');
+ const finish=(results,message)=>{
+  lastQueryResults=Array.isArray(results)?results:[];
+  queryMessage=message||'';
+  queryLoading=false;
+  const btn=document.getElementById('queryBtn');if(btn){btn.disabled=false;btn.textContent='🔍 查詢';}
+  document.getElementById('qSearch').value='';
+  renderQuery();renderParcels();calc();
+  const cond=document.getElementById('queryCondition');
+  if(cond)cond.scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ if(!district||!section){
+  lastQueryBlankUnknown=false;
+  finish([],'⚠️ 還不能查詢：請先選行政區和地段，再填地號。');
+  return;
+ }
+ if(!parsed.lots||!parsed.lots.length){
+  lastQueryBlankUnknown=true;
+  finish([],'⚠️ 還不能查詢：請填地號（例如 100；多筆用逗號分開；連續多筆打 100-120），再按查詢。');
+  return;
+ }
+ lastQueryBlankUnknown=false;
+ const makePending=(zone,queryError)=>parsed.lots.map(id=>{
+  if(neihuMatch){const d=NEIHU.find(x=>x.id===id);if(d)return d;}
+  if(demoMatch){const d=QUERY_DEMO.find(x=>x.id===id);if(d)return d;}
+  const uid=[county,district,section,sub,id].join('|');
+  const existing=PARCEL_REGISTRY[uid];
+  const x=Object.assign(existing||{},{uid,id,county,district,section,sub,pending:true,
+   ping:existing?existing.ping||0:0,include:existing?!!existing.include:false,
+   zone:zone||'待政府查詢',queryError:queryError||'',polygon:existing?existing.polygon||null:null,
+   geometrySource:'正式版依政府地籍圖判讀',lot:(district||'')+(section||'')+(sub||'')+' '+id+' 地號'});
+  PARCEL_REGISTRY[uid]=x;return x;
+ });
+ if(normLoc(county)==='臺北市'){
+  const code=tpSectCode(district,section,sub);
+  if(!code){
+   finish(makePending('待政府查詢','找不到這個地段小段的政府代碼，請確認行政區、地段、小段是否選對'),
+    '⚠️ 查不到地段代碼：'+lastQueryText+'。地筆已列在下面，請確認行政區、地段、小段，或點政府連結查。');
+   return;
+  }
+  queryLoading=true;
+  queryMessage='⏳ 查詢中：向臺北市政府地籍與都市計畫圖層查詢 '+lastQueryText+'，請稍等…';
+  const btn=document.getElementById('queryBtn');if(btn){btn.disabled=true;btn.textContent='⏳ 查詢中…';}
+  renderQuery();
+  try{
+   const gov=await queryTaipeiGov(district,section,sub,parsed.lots);
+   if(gov&&gov.length){
+    const ok=gov.filter(x=>x.govZone).length;
+    const allFailed=ok===0&&gov.every(x=>x.queryError&&x.queryError.includes('失敗'));
+    finish(gov,ok===gov.length
+     ?'✅ 查詢完成：'+lastQueryText+'，查到 '+gov.length+' 筆，分區已顯示在下面清單，勾選你要的地。'
+     :allFailed?'⚠️ 查詢失敗：政府圖層暫時連不上。地筆已列在下面，不會空白；請稍後再按查詢，或點政府套繪圖確認。'
+     :'⚠️ 查詢完成但有 '+ (gov.length-ok) +' 筆沒查到分區：地筆都列在下面，請看每筆提醒，或點政府套繪圖確認。');
+    return;
+   }
+   finish(makePending('待政府查詢','政府圖層沒有回傳結果'),'⚠️ 政府圖層沒有回傳結果：地筆已列在下面，請稍後再查，或點政府連結確認。');
+  }catch(e){
+   finish(makePending('待政府查詢','政府圖層查詢失敗：'+(e&&e.message?e.message:e)),
+    '⚠️ 查詢失敗：政府圖層暫時連不上。地筆已列在下面，不會空白；請稍後再按查詢，或點政府連結查。');
+  }
+  return;
+ }
+ finish(makePending('待政府查詢','這個縣市尚未串接自動查詢'),
+  '查詢條件：'+lastQueryText+'。這個縣市尚未串接自動查詢，地筆已列在下面，請點政府連結查分區、自己填面積。');
+}
+
+let manualOverride=false; // 依標記清單分區計算；手動改面積/容積後切換
+let parcels=[], confirmed=false;
+function isAdded(uid){return parcels.some(x=>x.uid===uid);}
+function escAttr(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
+function areaCell(x){if(x.groupAreaId)return '個別面積待謄本確認（勾選算進分析後才加總）';if(x.areaSqm)return '面積 '+x.areaSqm.toFixed(2)+' 平方公尺（'+x.ping.toFixed(2)+' 坪，圖面計算，正式以謄本為準）';return x.pending?('面積 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="待填坪數" value="'+(x.ping||'')+'" onclick="event.preventDefault()" onchange="setArea(\''+escAttr(x.uid)+'\',this.value)"> 坪 <span class="pendingtag">面積待填</span>'):('面積 '+x.ping.toFixed(2)+' 坪');}
+function setArea(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;x.ping=parseFloat(val)||0;confirmed=false;renderQuery();renderParcels();calc();}
+function qFiltered(){const q=document.getElementById('qSearch').value.trim();return lastQueryResults.filter(x=>!q||x.id.includes(q)||x.lot.includes(q));}
+
+// ===== 額度模式：前5筆免費、後5筆看20秒廣告、再多付費開通當天不限（不用儲值，一天一用）=====
+const QUOTA_KEY='landQuotaV1';
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function loadQuota(){try{const q=JSON.parse(localStorage.getItem(QUOTA_KEY)||'null');if(q&&q.date===todayStr())return q;}catch(e){}return{date:todayStr(),adUnlocked:false,dayPass:false};}
+let quota=loadQuota();
+function saveQuota(){try{localStorage.setItem(QUOTA_KEY,JSON.stringify(quota));}catch(e){}}
+function quotaAllowed(){return quota.dayPass?Infinity:(quota.adUnlocked?10:5);}
+function quotaUsed(){return parcels.filter(x=>x.include).length;}
+function renderQuota(){
+ const el=document.getElementById('quotaBar');if(!el)return;
+ const used=quotaUsed();
+ if(quota.dayPass)el.innerHTML='🎫 <b>當天權限已開通：今天不限筆數</b>（已算進分析 '+used+' 筆，隔天自動重置）。只看資訊不扣額度；雲端存檔獨立計費，本機存檔／報告不收費。';
+ else if(quota.adUnlocked)el.innerHTML='📺 廣告額度已解鎖：免費 5 筆＋廣告 5 筆，共 10 筆。已用 <b>'+used+' 筆</b>，剩 <b>'+Math.max(0,10-used)+' 筆</b>；超過 10 筆可付費開通當天不限。只看資訊不扣額度。';
+ else el.innerHTML='🆓 免費額度：前 5 筆免費，已用 <b>'+used+' 筆</b>，免費剩 <b>'+Math.max(0,5-used)+' 筆</b>；第 6–10 筆看 20 秒廣告解鎖，再多付費開通當天不限。只看資訊不扣額度；雲端存檔獨立計費，本機存檔／報告不收費。';
+ el.innerHTML+='<br><button class="qbtn" onclick="previewAd()">📺 預覽廣告解鎖</button><button class="qbtn alt" onclick="previewPay()">🎫 預覽付費開通</button>';
+}
+let pendingQuotaAction=null, adTimer=null;
+function closeQuotaModal(id){document.getElementById(id).classList.remove('show');if(adTimer){clearInterval(adTimer);adTimer=null;}pendingQuotaAction=null;}
+function openAdModal(){
+ document.getElementById('payModal').classList.remove('show');
+ document.getElementById('adModal').classList.add('show');
+ let sec=20;const c=document.getElementById('adCount'),b=document.getElementById('adDoneBtn');
+ c.textContent=sec;b.disabled=true;b.textContent='廣告播放中…';
+ if(adTimer)clearInterval(adTimer);
+ adTimer=setInterval(()=>{sec--;c.textContent=Math.max(0,sec);if(sec<=0){clearInterval(adTimer);adTimer=null;b.disabled=false;b.textContent='廣告看完，解鎖後 5 筆';}},1000);
+}
+function previewAd(){pendingQuotaAction=null;openAdModal();}
+function previewPay(){pendingQuotaAction=null;document.getElementById('adModal').classList.remove('show');document.getElementById('payModal').classList.add('show');}
+function gateQuota(desiredIncluded,action){
+ if(desiredIncluded<=quotaAllowed()){action();return true;}
+ pendingQuotaAction=action;
+ if(!quota.adUnlocked&&desiredIncluded>5){
+  openAdModal();
+ }else{
+  document.getElementById('payModal').classList.add('show');
+ }
+ renderQuery();renderParcels();
+ return false;
+}
+function accelerateAd(){if(adTimer){clearInterval(adTimer);adTimer=null;}document.getElementById('adCount').textContent=0;const b=document.getElementById('adDoneBtn');b.disabled=false;b.textContent='廣告看完，解鎖後 5 筆（示範加速）';}
+function finishAd(){quota.adUnlocked=true;saveQuota();document.getElementById('adModal').classList.remove('show');
+ const act=pendingQuotaAction;pendingQuotaAction=null;
+ // 解鎖後若仍超過10筆，續跳付費
+ if(act){const before=quotaUsed();act();if(quotaUsed()>10){/*action已自行gate*/}}
+ renderQuota();renderQuery();renderParcels();calc();}
+function finishPay(){quota.dayPass=true;saveQuota();document.getElementById('payModal').classList.remove('show');
+ const act=pendingQuotaAction;pendingQuotaAction=null;if(act)act();
+ renderQuota();renderQuery();renderParcels();calc();}
+
+function renderQuery(){
+ const list=qFiltered();
+ const cond=document.getElementById('queryCondition');
+ const pendingN=lastQueryResults.filter(x=>x.pending).length;
+ if(cond){
+  let head=queryMessage;
+  if(!head){
+   head=lastQueryResults.length
+    ?'查詢條件：<b>'+lastQueryText+'</b>，查到 <b>'+lastQueryResults.length+' 筆</b>，在下面勾選你要的地。'
+    :'目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。';
+  }
+  cond.innerHTML=head
+   +(lastQueryResults.length&&pendingN?'<br>其中 '+pendingN+' 筆面積請自己填（或申請謄本確認）；臺北市政府圖層查詢者面積已用輪廓圖面計算自動帶入（正式以謄本為準）。':'')
+   +(lastQueryOverflow?'<br>⚠️ 地號太多，先列前 50 筆，請分段查詢（例如先查 1-50，再查 51-100）。':'')
+   +(parcels.length?'<br>已選的 '+parcels.length+' 筆（跨 '+sectionGroups().length+' 個地段）會保留；要全部重來按「清除全部／新專案」。':'');
+ }
+ const listEl=document.getElementById('queryList');
+ if(queryLoading){
+  listEl.innerHTML='<p class="hint">⏳ 查詢中：向臺北市政府圖層查詢 '+lastQueryText+'，請稍等，結果會出現在這裡。</p>';
+ }else{
+  listEl.innerHTML=list.map(x=>{
+   const checked=isAdded(x.uid);
+   return '<div class="qrow'+(checked?' sel':'')+'" onclick="if(event.target.tagName!==\'INPUT\'&&event.target.tagName!==\'A\'){const c=this.querySelector(\'input[type=checkbox]\');c.checked=!c.checked;qToggle(\''+escAttr(x.uid)+'\',c.checked);}">'
+    +'<input type="checkbox" '+(checked?'checked':'')+' onchange="qToggle(\''+escAttr(x.uid)+'\',this.checked)">'
+    +'<span class="qmeta"><b>📍 位置：'+x.lot+'</b>'+(x.govZone?' <span class="pendingtag">政府圖層查詢</span>':x.pending?' <span class="pendingtag">待政府查詢</span>':'')+'<br>📐 '+areaCell(x)+'<br>🏷️ 分區：'+x.zone
+    +(x.zoneNote?'<br>'+x.zoneNote:'')+publicFacilityHTML(x)
+    +(x.queryError?'<br><span style="color:#b45309;font-weight:700">⚠️ '+x.queryError+'</span>':'')
+    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">看政府套繪圖 ↗</a>':x.pending?'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去政府網站查分區 ↗</a>':'')
+    +'</span></div>';}).join('')
+   ||(lastQueryResults.length?'<p class="hint">清單裡找不到這個地號，換個數字試試，或把找地號框清空看全部查詢結果。</p>'
+     :'<p class="hint">還沒有查詢結果。選好行政區、地段、小段，填地號按「查詢」，查到的地就會出現在這裡；想看範例按「載入內湖範例」。</p>');
+ }
+ const t=parcelTotals();renderQuota();
+ document.getElementById('qCount').textContent=queryLoading?'查詢中…':'查詢結果 '+lastQueryResults.length+' 筆'+(list.length!==lastQueryResults.length?'（篩選後顯示 '+list.length+' 筆）':'')+'，已勾選 '+t.total+' 筆（跨 '+t.sections+' 個地段），算進分析 '+t.inc+' 筆，'+(t.inc?'加總面積 '+areaText(parcels.filter(x=>x.include)):'尚未勾選算進分析，未加總');
+}
+
+function qToggle(uid,on){
+ manualOverride=false;
+ if(on&&!isAdded(uid)){
+  const doAdd=()=>{const x=PARCEL_REGISTRY[uid];if(x){x.include=true;parcels.push(x);}confirmed=false;renderQuery();renderParcels();calc();};
+  gateQuota(quotaUsed()+1,doAdd);return;
+ }
+ if(!on)parcels=parcels.filter(x=>x.uid!==uid);
+ confirmed=false;renderQuery();renderParcels();calc();}
+function qSelect(t){
+ manualOverride=false;
+ const ids=new Set(qFiltered().map(x=>x.uid));
+ if(t==='none')parcels=parcels.filter(x=>!ids.has(x.uid));
+ else{
+  const toAdd=qFiltered().filter(x=>!isAdded(x.uid));
+  const room=quotaAllowed()===Infinity?toAdd.length:Math.max(0,quotaAllowed()-quotaUsed());
+  toAdd.slice(0,room).forEach(x=>{x.include=true;parcels.push(x);});
+  confirmed=false;renderQuery();renderParcels();calc();
+  if(toAdd.length>room){
+   const rest=toAdd.slice(room);
+   gateQuota(quotaUsed()+rest.length,()=>{
+     const room2=quotaAllowed()===Infinity?rest.length:Math.max(0,quotaAllowed()-quotaUsed());
+     rest.slice(0,room2).forEach(x=>{if(!isAdded(x.uid)){x.include=true;parcels.push(x);}});
+     confirmed=false;renderQuery();renderParcels();calc();
+     if(rest.length>room2)gateQuota(quotaUsed()+(rest.length-room2),()=>{rest.slice(room2).forEach(x=>{if(!isAdded(x.uid)){x.include=true;parcels.push(x);}});confirmed=false;renderQuery();renderParcels();calc();});
+   });
+  }
+  return;
+ }
+ confirmed=false;renderQuery();renderParcels();calc();}
+function parcelTotals(){const inc=parcels.filter(x=>x.include);return{total:parcels.length,inc:inc.length,ref:parcels.length-inc.length,ping:effectivePingSum(inc),sections:sectionGroups().length};}
+
+// 相連判讀：依地籍輪廓幾何，邊界共用一段（不只碰到一個角）才算相連，邊界相接才算同一塊
+function segSharedLength(p1,p2,p3,p4){
+ const eps=1e-9, d1x=p2[0]-p1[0], d1y=p2[1]-p1[1], d2x=p4[0]-p3[0], d2y=p4[1]-p3[1];
+ if(Math.abs(d1x*d2y-d1y*d2x)>eps)return 0;                 // 不平行
+ if(Math.abs(d1x*(p3[1]-p1[1])-d1y*(p3[0]-p1[0]))>eps)return 0; // 不共線
+ const axis=Math.abs(d1x)>=Math.abs(d1y)?0:1;
+ const a1=Math.min(p1[axis],p2[axis]),a2=Math.max(p1[axis],p2[axis]);
+ const b1=Math.min(p3[axis],p4[axis]),b2=Math.max(p3[axis],p4[axis]);
+ const overlap=Math.min(a2,b2)-Math.max(a1,b1);
+ if(overlap<=eps)return 0;                                  // 只碰到一個點不算相連
+ const len=Math.hypot(d1x,d1y), span=Math.abs(p2[axis]-p1[axis]);
+ return span?overlap*len/span:0;
+}
+function polygonsTouch(a,b){
+ if(!a||!b)return false;
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){
+  if(segSharedLength(a[i],a[(i+1)%a.length],b[j],b[(j+1)%b.length])>1e-9)return true;}
+ return false;
+}
+function adjacencyGroups(list){
+ const src=list||parcels.filter(x=>x.include);
+ const parent=src.map((_,i)=>i);
+ const find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
+ for(let i=0;i<src.length;i++)for(let j=i+1;j<src.length;j++){
+  // 跨縣市永遠不併組；沒有輪廓（待政府地籍圖）不臆測相連
+  if(src[i].county===src[j].county&&polygonsTouch(src[i].polygon,src[j].polygon)){
+   const ri=find(i),rj=find(j);if(ri!==rj)parent[rj]=ri;}
+ }
+ const byRoot={};
+ src.forEach((x,i)=>{const r=find(i);(byRoot[r]=byRoot[r]||[]).push({x:x,index:parcels.indexOf(x)});});
+ return Object.values(byRoot)
+  .sort((a,b)=>a[0].index-b[0].index)
+  .map((items,gi)=>({no:gi+1,items:items,n:items.length,
+   ping:effectivePingSum(items.map(it=>it.x)),
+   unknown:items.some(it=>!it.x.polygon),
+   counties:[...new Set(items.map(it=>it.x.county||'縣市待確認'))],
+   sections:[...new Set(items.map(it=>sectionLabel(it.x)))]}));
+}
+function adjacencyText(groups){
+ if(!groups.length)return '尚未選地';
+ return '共 '+groups.length+' 組相連土地：'+groups.map(g=>'第'+g.no+'組 '+g.n+' 筆・'+areaText(g.items.map(it=>it.x))
+  +(g.unknown?'（輪廓待政府地籍圖判讀）':'')
+  +'（'+g.items.map(it=>'第'+(it.index+1)+'筆 '+it.x.id+' 地號').join('、')+'）').join('；');
+}
+function mergeCheck(){
+ const inc=parcels.filter(x=>x.include);
+ const alerts=[];let block=false,blockReason='';
+ if(manualOverride||!inc.length)return{alerts,block,blockReason,inc,adj:adjacencyGroups(inc),adjUnknown:false};
+ const counties=[...new Set(inc.map(x=>x.county||'縣市待確認'))];
+ const sections=[...new Set(inc.map(x=>sectionKey(x)))];
+ const adj=adjacencyGroups(inc);
+ const adjUnknown=adj.some(g=>g.unknown);
+ const zones=[...new Set(inc.map(x=>x.zone))];
+ const nobuild=inc.filter(x=>ZONE_INFO[x.zone]&&ZONE_INFO[x.zone].far===0);
+ const buildable=inc.filter(x=>ZONE_INFO[x.zone]&&ZONE_INFO[x.zone].far>0);
+ const pendingZone=inc.filter(x=>x.zone==='待政府查詢'||x.zone.includes('查無此地號'));
+ const missingArea=inc.filter(x=>!x.ping&&!(x.groupAreaId&&neihuAllIn(inc)));
+ if(counties.length>1){block=true;blockReason='跨縣市';
+  alerts.push({level:'red',text:'⛔ 跨縣市土地不能合併開發計算（'+counties.join('＋')+'），請分開專案。下一步：把其中一個縣市的地改「只看資訊」或移除，另開一個專案算。評估表只分縣市列示、不合計，避免產生錯誤數字。'});}
+ else if(inc.length>1&&adjUnknown){
+  block=true;blockReason='相連待判讀';
+  alerts.push({level:'red',text:'⛔ 有土地還沒有地籍輪廓，系統還不能判讀有沒有相連（'+adjacencyText(adj)+'）。正式版會依政府地籍圖自動判讀，不用你自己確認；在判讀出來前不合併計算，避免錯誤數字。'});}
+ else if(inc.length>1&&adj.length>1){
+  block=true;blockReason='土地不相連';
+  alerts.push({level:'red',text:'⛔ 系統依地籍輪廓判讀：'+adjacencyText(adj)+'。沒連到的地不能當同一塊合併計算，評估表分組列示、不合計，避免錯誤數字。下一步：只留其中一組算進分析（其他改「只看資訊」），或分開專案各算一組。'});}
+ else if(inc.length>1){
+  alerts.push({level:'green',text:'✅ 系統依地籍輪廓判讀：'+adjacencyText(adj)+'，邊界相接'+(sections.length>1?'（跨 '+sections.length+' 個地段也相連）':'')+'，可合併計算，不用你自己確認相鄰。'});}
+ const publicSuspects=inc.filter(x=>publicFacilityInfo(x));
+ if(publicSuspects.length)alerts.push({level:'yellow',text:'⚠️ 有 '+publicSuspects.length+' 筆疑似公共設施保留用地（'+publicSuspects.map(x=>x.id+' 地號：'+publicFacilityInfo(x).type).join('、')+'），待分區證明確認，不能直接斷定是保留地。公設從業人員下一步：申請土地使用分區證明，並查都市計畫書圖確認用地別與計畫內容；確認前不要把這幾筆當一般可建地計算。'});
+ if(zones.length>1)alerts.push({level:'yellow',text:'⚠️ 分區不同（'+zones.join('＋')+'）：容積率、建蔽率不一樣，評估表依分區分開算再合計；相連與否由系統依地籍輪廓判讀（見上方）。'});
+ if(nobuild.length)alerts.push({level:'red',text:'⛔ 有不能蓋房子的用地混在算進分析裡（'+[...new Set(nobuild.map(x=>x.zone))].join('＋')+'，共 '+nobuild.length+' 筆）：不計入可建容積。建議把這幾筆改「只看資訊」，另外處理，不要跟可蓋的地混算。'});
+ if(nobuild.length&&!buildable.length&&!pendingZone.length&&inc.every(x=>ZONE_INFO[x.zone])){block=true;blockReason='無可建用地';
+  alerts.push({level:'red',text:'⛔ 目前算進分析的全部是不能蓋房子的用地，沒有可建容積可以算，已停算。請加入住宅／商業等可蓋的地，或把這些改「只看資訊」。'});}
+ if(pendingZone.length||missingArea.length){block=true;if(!blockReason)blockReason='資料不完整';
+  const need=[];if(pendingZone.length)need.push(pendingZone.length+' 筆分區待政府查詢／查無此地號');if(missingArea.length)need.push(neihuPartialIn(inc)?'內湖三筆只選了 '+neihuIncludedCount(inc)+' 筆，個別面積待謄本確認、總面積待補（不以 0 計算）':missingArea.length+' 筆面積待填');
+  alerts.push({level:'red',text:'⛔ 資料還不完整（'+need.join('、')+'）：評估表標「待補齊」、不給合計總量，避免算出錯誤數字。下一步：先去政府網站查分區、填面積（不確定就申請謄本確認），補齊後自動恢復計算。'});}
+ return{alerts,block,blockReason,inc,counties,adj,adjUnknown};
+}
+function mergeAlertsHTML(){const m=mergeCheck();return m.alerts.map(a=>'<div class="alert'+a.level+'">'+a.text+'</div>').join('');}
+const SECTION_COLORS=['#15803d','#2563eb','#dc2626','#9333ea','#ea580c','#0891b2','#be185d','#65a30d'];
+function sectionKey(x){return [x.county||'',x.district||'',x.section||'',x.sub||''].join('|');}
+function sectionLabel(x){return (x.county||'')+(x.district||'')+(x.section||'')+(x.sub||'');}
+function sectionShort(x){return (x.section||'')+(x.sub||'')||sectionLabel(x);}
+function sectionGroups(list){
+ const src=list||parcels, groups=[], byKey={};
+ src.forEach((x,i)=>{const k=sectionKey(x);
+  if(!byKey[k]){byKey[k]={key:k,label:sectionLabel(x),short:sectionShort(x),items:[],color:SECTION_COLORS[groups.length%SECTION_COLORS.length]};groups.push(byKey[k]);}
+  byKey[k].items.push({x:x,index:i});});
+ return groups;
+}
+function sectionColor(x){const g=sectionGroups().find(g=>g.key===sectionKey(x));return g?g.color:'#15803d';}
+function groupedLotsText(){
+ return sectionGroups().map(g=>g.label+'：'+g.items.map(it=>'第'+(it.index+1)+'筆 '+it.x.id+' 地號'+(it.x.include?'':'（只看）')).join('、')).join('；')||'尚未選地';
+}
+function renderParcels(){
+ const groups=sectionGroups();
+ const adj=adjacencyGroups(parcels.filter(x=>x.include));
+ const adjNoByUid={};adj.forEach(g=>g.items.forEach(it=>adjNoByUid[it.x.uid]=g));
+ document.getElementById('parcels').innerHTML=groups.map(g=>{
+  const incItems=g.items.filter(it=>it.x.include);
+  const incPing=effectivePingSum(incItems.map(it=>it.x));
+  return '<div class="sectiongroup"><span class="sectiondot" style="background:'+g.color+'"></span>'+g.label
+   +'<small>共 '+g.items.length+' 筆・已選算進分析 '+incItems.length+' 筆・'+(incItems.length?'小計 '+areaText(incItems.map(it=>it.x)):'未加總（勾選算進分析後才加總）')+'</small></div>'
+   +g.items.map(it=>{const x=it.x,i=it.index;
+    return '<div class="parcel'+(x.include?'':' ref')+'" style="border-color:'+(x.include?g.color:'#d6d3d1')+'"><span class="pno" style="background:'+(x.include?g.color:'#78716c')+'">第'+(i+1)+'筆</span><b>'+x.lot+'</b>'
+    +'<div class="pmeta">'+areaCell(x)+'・'+x.zone+'・'+(x.include?'✅ 算進分析':'👀 只看資訊（不計入面積）')+(x.include?'・相連判讀：第'+adjNoByUid[x.uid].no+'組'+(adjNoByUid[x.uid].unknown?'（待政府地籍圖判讀）':''):'')+publicFacilityHTML(x)+(x.pending&&!x.ping?'<br>⚠️ 面積還沒填，填了才會加總；不確定就申請謄本確認最準確。':'')+'</div>'
+    +'<div class="row"><button class="'+(x.include?'on':'')+'" onclick="setInclude('+i+',true)">算進分析</button>'
+    +'<button class="'+(x.include?'':'on')+'" onclick="setInclude('+i+',false)">只看資訊</button>'
+    +'<button class="rm" onclick="removeParcel('+i+')">移除</button></div></div>';}).join('');
+ }).join('')||'<p class="hint">還沒有選地。回到上面勾選你要查的地，勾了就會自動出現在這裡。</p>';
+ const t=parcelTotals();
+ const mc=mergeCheck();
+ document.getElementById('confirmBar').innerHTML=mergeAlertsHTML()+'<div>查詢範圍共 <b>'+t.total+' 筆</b>、跨 <b>'+t.sections+' 個地段</b>：算進分析 <b>'+t.inc+' 筆</b>、只看資訊 <b>'+t.ref+' 筆</b></div>'
+  +(groups.length?'<div>'+groups.map(g=>'<span class="sectiondot" style="background:'+g.color+'"></span>'+g.label+' '+g.items.length+' 筆').join('　')+'</div>':'')
+  +(t.inc?'<div>🔗 系統依地籍輪廓判讀：<b>'+adjacencyText(adj)+'</b>'+(adj.length>1?'。不相連的組別分開計算、不合併總量。':'。')+'</div>':'')
+  +'<div class="big">'+(t.inc?'已選算進分析 '+t.inc+' 筆，加總面積 '+areaText(parcels.filter(x=>x.include)):'尚未勾選算進分析，未加總')+'</div>'
+  +(neihuPartialIn(parcels.filter(x=>x.include))?'<div>⚠️ 內湖 552、566、553 只選了其中 '+neihuIncludedCount(parcels.filter(x=>x.include))+' 筆：個別面積待謄本確認，總面積待補，不以 0 計算。三筆全選算進分析後才加總顯示。</div>':'')
+  +(parcels.some(x=>x.include&&x.pending&&!x.ping)?'<div>⚠️ 有算進分析的地還沒填面積，總面積還不完整，請先填面積或申請謄本確認。</div>':'')
+  +(confirmed?'<div>✅ 已確認，坪效分析基地面積已帶入 '+areaText(parcels.filter(x=>x.include))+'。改動地筆後請重新確認。</div>':'')
+  +'<button class="bigbtn on" style="margin-top:10px" '+(t.inc?'':'disabled')+' onclick="confirmRange()">'+(!t.inc?'先勾選算進分析的地筆，勾了才加總':mc.block?'⚠️ 先處理上面的提醒（'+mc.blockReason+'），不能合併計算':'就用這幾筆（'+t.inc+' 筆・跨 '+t.sections+' 個地段・'+areaText(parcels.filter(x=>x.include))+'），'+(userMode==='pro'?'開始算坪效':'看這塊地的條件'))+'</button>';
+ if(!manualOverride){const zz=zoneSummary();document.getElementById('inArea').value=(!t.inc||areaUnknown(parcels.filter(x=>x.include)))?'':t.ping.toFixed(2);if(zz.weightedFar)document.getElementById('inFar').value=zz.weightedFar.toFixed(1);if(zz.weightedBcr)document.getElementById('inBcr').value=zz.weightedBcr.toFixed(1);}
+ renderChecklist();renderMap();
+}
+function setInclude(i,v){manualOverride=false;
+ if(v&&!parcels[i].include){gateQuota(quotaUsed()+1,()=>{parcels[i].include=true;confirmed=false;renderQuery();renderParcels();calc();});return;}
+ parcels[i].include=v;confirmed=false;renderQuery();renderParcels();calc();}
+function removeParcel(i){manualOverride=false;parcels.splice(i,1);confirmed=false;renderQuery();renderParcels();calc();}
+function confirmRange(){manualOverride=false;const t=parcelTotals();if(!t.inc)return;const mc=mergeCheck();if(mc.block){confirmed=false;renderParcels();calc();document.getElementById('confirmBar').scrollIntoView({behavior:'smooth',block:'center'});return;}document.getElementById('inArea').value=t.ping.toFixed(2);const z=zoneSummary();if(z.weightedFar)document.getElementById('inFar').value=z.weightedFar.toFixed(1);confirmed=true;renderParcels();calc();goStep(userMode==='pro'?'step3':'step2');}
+const ZONE_INFO={
+ '第一種住宅區':{far:60,bcr:30,label:'住一'},'第二種住宅區':{far:120,bcr:35,label:'住二'},
+ '第二之一種住宅區':{far:160,bcr:35,label:'住二之一'},'第二之二種住宅區':{far:225,bcr:35,label:'住二之二'},
+ '第三種住宅區':{far:225,bcr:45,label:'住三'},'第三之一種住宅區':{far:300,bcr:45,label:'住三之一'},
+ '第三之二種住宅區':{far:400,bcr:45,label:'住三之二'},'第四種住宅區':{far:300,bcr:50,label:'住四'},
+ '第四之一種住宅區':{far:400,bcr:50,label:'住四之一'},'第四之一種住宅區(特)':{far:400,bcr:50,label:'住四之一(特)'},'第四種商業區(特)':{far:800,bcr:75,label:'商四特'},'第三種商業區(特)':{far:560,bcr:65,label:'商三特'},
+ '第一種商業區':{far:360,bcr:55,label:'商一'},'第二種商業區':{far:630,bcr:65,label:'商二'},
+ '第三種商業區':{far:560,bcr:65,label:'商三'},'第三種商業區（示範）':{far:560,bcr:65,label:'商三'},
+ '第四種商業區':{far:800,bcr:75,label:'商四'},
+ '第一種工業區':{far:300,bcr:55,label:'工一'},'第二種工業區':{far:300,bcr:55,label:'工二'},
+ '第三種工業區':{far:300,bcr:55,label:'工三'},'科技工業區':{far:300,bcr:55,label:'科工'},
+ '道路用地':{far:0,bcr:0,label:'道路'},'分區圖層未涵蓋部分':{far:0,bcr:0,label:'未涵蓋'},'公園用地':{far:0,bcr:0,label:'公園'},'公園用地（示範）':{far:0,bcr:0,label:'公園'}};
+function zoneSummary(){
+ const inc=parcels.filter(x=>x.include), ref=parcels.filter(x=>!x.include);
+ const by={}; inc.forEach(x=>{const shares=(x.zoneShares&&x.zoneShares.length&&x.zoneShares.some(v=>v.share>0))?x.zoneShares:null;
+  if(shares){shares.forEach(v=>{by[v.zone]=by[v.zone]||{n:0,ping:0};by[v.zone].ping+=(x.ping||0)*v.share;});by[shares[0].zone].n++;}
+  else{by[x.zone]=by[x.zone]||{n:0,ping:0};by[x.zone].n++;by[x.zone].ping+=x.ping||0;}});
+ if(neihuAllIn(inc)&&by['第三種住宅區'])by['第三種住宅區'].ping+=NEIHU_GROUP_PING;
+ const total=effectivePingSum(inc);
+ let wPing=0,wFar=0,wBcr=0;
+ Object.entries(by).forEach(([z,v])=>{const info=ZONE_INFO[z]||ZONE_INFO[z.replace(/\(特\)|（特）/g,'')];if(info&&info.far){wPing+=v.ping;wFar+=v.ping*info.far;wBcr+=v.ping*info.bcr;}});
+ return{inc,ref,by,total,mixed:Object.keys(by).length>1,
+  weightedFar:wPing?wFar/wPing:0,weightedBcr:wPing?wBcr/wPing:0,buildPing:wPing};
+}
+function zoneLines(z){
+ return Object.entries(z.by).map(([zone,v])=>{const info=ZONE_INFO[zone]||ZONE_INFO[zone.replace(/\(特\)|（特）/g,'')]||{};
+  return (info.label||zone)+'（'+zone+'）'+v.n+' 筆・'+(v.ping?v.ping.toFixed(2)+' 坪':'面積待補（個別面積待謄本確認）')+(z.total&&v.ping?'・占 '+(v.ping/z.total*100).toFixed(1)+'%':'')
+   +(info.far?'・容積率 '+info.far+'%・建蔽率 '+info.bcr+'%（示範值）':(zone==='待政府查詢'||zone.includes('查無此地號')?'・分區還沒查到，先點政府連結查，查到前不算容積':'・容積率／建蔽率待對土管確認，確認前不算容積'));}).join('<br>');
+}
+
+// 地圖圈選與截圖：臺北市政府 ArcGIS 圖層即時套繪（不再使用示範色塊／假道路底圖）
+let mapLayer='urban';
+const LAYER_NAMES={urban:'都市計畫套繪',street:'建物街道套繪',sat:'衛星地形套繪'};
+const MAP_SOURCES={
+ urban:'臺北市政府都市計畫使用分區圖＋分區文字註記＋地籍圖',
+ street:'臺北市政府電子地圖（建物、道路、路名）＋地籍圖',
+ sat:'臺北市政府2025年正射影像＋地籍圖'};
+let mapBaseCache={},mapBaseState={key:'',status:'none',source:''};
+function setLayer(l){mapLayer=l;
+ ['urban','street','sat'].forEach(k=>document.getElementById('layer'+(k==='urban'?'Urban':k==='street'?'Street':'Sat')).classList.toggle('on',k===l));
+ renderMap();}
+function parcelRings(x){return x.rawRings&&x.rawRings.length?x.rawRings:(x.rawRing?[x.rawRing]:null);}
+function mapDisplayParcels(){
+ const display=[],seen=new Set();
+ lastQueryResults.concat(parcels).forEach(x=>{if(!seen.has(x.uid)){seen.add(x.uid);display.push(x);}});
+ return display;
+}
+function mapView(display){
+ const real=display.filter(x=>parcelRings(x));
+ if(!real.length)return null;
+ const pts=real.flatMap(x=>parcelRings(x).flat());
+ let minx=Math.min(...pts.map(pt=>pt[0])),maxx=Math.max(...pts.map(pt=>pt[0]));
+ let miny=Math.min(...pts.map(pt=>pt[1])),maxy=Math.max(...pts.map(pt=>pt[1]));
+ const padX=Math.max(32,(maxx-minx)*0.65),padY=Math.max(26,(maxy-miny)*0.65);
+ minx-=padX;maxx+=padX;miny-=padY;maxy+=padY;
+ const aspect=1000/680;let w=maxx-minx,h=maxy-miny;
+ if(w/h<aspect){const nw=h*aspect,cx=(minx+maxx)/2;minx=cx-nw/2;maxx=cx+nw/2;}
+ else{const nh=w/aspect,cy=(miny+maxy)/2;miny=cy-nh/2;maxy=cy+nh/2;}
+ return{bbox:[minx,miny,maxx,maxy],scale:1000/(maxx-minx),real};
+}
+function arcgisExport(service,view,extra){
+ const q=new URLSearchParams({bbox:view.bbox.map(v=>v.toFixed(2)).join(','),bboxSR:3826,imageSR:3826,
+  size:'1000,680',format:'png32',transparent:'true',f:'image',...(extra||{})});
+ return service+'/export?'+q.toString();
+}
+function mapBaseUrls(view){
+ const land=arcgisExport('https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/Land/MapServer',view,{layers:'show:5'});
+ if(mapLayer==='urban')return[
+  arcgisExport('https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/UrbanPlan/MapServer',view,{layers:'show:1'}),
+  arcgisExport('https://uptilev.gov.taipei/arcgis/rest/services/UrbanPlan2/UP2/MapServer',view,{layers:'show:0'}),
+  land];
+ if(mapLayer==='street')return[
+  arcgisExport('https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer',view,{}),
+  land];
+ return[
+  arcgisExport('https://www.historygis.udd.gov.taipei/arcgis/rest/services/Aerial/Ortho_2025/MapServer',view,{layers:'show:0',transparent:'false'}),
+  land];
+}
+async function fetchMapImage(url){
+ let last;
+ for(let i=0;i<2;i++){
+  try{
+   const r=await fetch(url,{mode:'cors'});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const blob=await r.blob();
+   if(!blob.type.startsWith('image/'))throw new Error('政府圖層未回傳影像');
+   const img=new Image();img.src=URL.createObjectURL(blob);
+   await img.decode();return img;
+  }catch(e){last=e;}
+ }
+ throw last;
+}
+function loadMapBase(key,view){
+ if(mapBaseCache[key])return mapBaseCache[key];
+ const entry={status:'loading',images:[]};mapBaseCache[key]=entry;
+ Promise.allSettled(mapBaseUrls(view).map(fetchMapImage)).then(results=>{
+  entry.images=results.map(r=>r.status==='fulfilled'?r.value:null);
+  // 第一張是該模式主底圖；主底圖失敗就不拿其他圖層冒充，改白底真輪廓
+  entry.status=entry.images[0]?'ready':'failed';
+  entry.partial=entry.images.some(v=>!v);
+  if(mapBaseState.key===key)renderMap();
+ });
+ return entry;
+}
+// 比例尺依 TWD97 座標與畫布比例實際計算（scale = px / 公尺）
+function drawScaleBar(ctx,x,y,scale){
+ if(!scale||!isFinite(scale))return;
+ const candidates=[2,5,10,20,25,50,100,200,500];
+ const meters=candidates.reduce((best,m)=>Math.abs(Math.log(m*scale/170))<Math.abs(Math.log(best*scale/170))?m:best,candidates[0]);
+ const total=meters*scale,half=total/2;
+ ctx.save();
+ ctx.fillStyle='rgba(255,255,255,.92)';ctx.beginPath();ctx.roundRect(x-10,y-36,total+20,60,8);ctx.fill();
+ ctx.strokeStyle='rgba(17,24,39,.35)';ctx.lineWidth=1;ctx.stroke();
+ ctx.fillStyle='#111827';ctx.fillRect(x,y,half,12);
+ ctx.fillStyle='#ffffff';ctx.fillRect(x+half,y,half,12);
+ ctx.strokeStyle='#111827';ctx.lineWidth=2;ctx.strokeRect(x,y,total,12);
+ ctx.beginPath();ctx.moveTo(x+half,y);ctx.lineTo(x+half,y+12);ctx.stroke();
+ ctx.fillStyle='#111827';ctx.font='bold 17px sans-serif';ctx.textAlign='center';
+ ctx.fillText('0',x,y-9);ctx.fillText(String(meters/2),x+half,y-9);ctx.fillText(meters+'公尺',x+total,y-9);
+ ctx.restore();
+}
+function renderMap(){
+ const cv=document.getElementById('mapCanvas');if(!cv)return;
+ if(cv.width!==1000||cv.height!==680){cv.width=1000;cv.height=680;}
+ const ctx=cv.getContext('2d'),W=1000,H=680;
+ const display=mapDisplayParcels(),view=mapView(display);
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ const legend=document.getElementById('mapSectionLegend');
+ if(!view){
+  mapBaseState={key:'',status:'none',source:''};
+  ctx.fillStyle='#14532d';ctx.font='bold 30px sans-serif';ctx.textAlign='center';
+  ctx.fillText(display.length?'尚無政府地籍輪廓可套繪':'尚未查詢土地',W/2,300);
+  ctx.fillStyle='#475569';ctx.font='24px sans-serif';
+  ctx.fillText(display.length?'請用查詢結果的「看政府套繪圖」連結確認位置':'選好地段地號查詢後，地圖會顯示政府套繪',W/2,348);
+  ctx.textAlign='left';
+  if(legend)legend.innerHTML='底圖：尚無真實地籍輪廓，不顯示假底圖。'
+   +(parcels.some(x=>x.include)?'<br>🔗 相連判讀：'+adjacencyText(adjacencyGroups(parcels.filter(x=>x.include))):'');
+  return;
+ }
+ const key=mapLayer+'|'+view.bbox.map(v=>v.toFixed(1)).join(',');
+ const entry=loadMapBase(key,view);
+ mapBaseState={key,status:entry.status,source:MAP_SOURCES[mapLayer]};
+ if(entry.status==='ready'){
+  entry.images.forEach(img=>{if(img)ctx.drawImage(img,0,0,W,H);});
+ }else{
+  ctx.fillStyle='#14532d';ctx.font='bold 27px sans-serif';
+  ctx.fillText(entry.status==='loading'?'臺北市政府圖層載入中…':'政府底圖載入失敗，白底顯示真實地籍輪廓',28,48);
+  if(entry.status==='failed'){ctx.fillStyle='#475569';ctx.font='23px sans-serif';
+   ctx.fillText('請稍後切換圖層重試，或點下方政府套繪圖連結確認',28,84);}
+ }
+ const order={};parcels.forEach((x,i)=>order[x.uid]={no:i+1,include:x.include});
+ const tx=pt=>[(pt[0]-view.bbox[0])*view.scale,H-(pt[1]-view.bbox[1])*view.scale];
+ view.real.forEach(x=>{
+  const o=order[x.uid],rings=parcelRings(x);
+  rings.forEach(ring=>{
+   ctx.beginPath();ring.forEach((pt,i)=>{const p=tx(pt);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();
+   if(o&&o.include){ctx.fillStyle='rgba(22,197,94,.18)';ctx.fill();}
+   ctx.lineWidth=o?6:2.5;
+   ctx.strokeStyle=o?(o.include?'#16a34a':'#57534e'):'rgba(71,85,105,.8)';
+   ctx.setLineDash(o&&!o.include?[13,8]:[]);ctx.stroke();ctx.setLineDash([]);
+  });
+  const pts=rings.flat().map(tx);
+  const cx=pts.reduce((a,pt)=>a+pt[0],0)/pts.length,cy=pts.reduce((a,pt)=>a+pt[1],0)/pts.length;
+  if(o){
+   const label='第'+o.no+'筆 '+x.id+' 地號';
+   ctx.font='bold 24px sans-serif';const tw=ctx.measureText(label).width+28;
+   const bx=Math.max(8,Math.min(W-tw-8,cx-tw/2)),by=Math.max(8,Math.min(H-50,cy-21));
+   ctx.fillStyle=o.include?'#16a34a':'#57534e';
+   ctx.beginPath();ctx.roundRect(bx,by,tw,42,21);ctx.fill();
+   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(label,bx+tw/2,by+29);ctx.textAlign='left';
+  }else{
+   ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+   ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(x.id,cx,cy);
+   ctx.fillStyle='#334155';ctx.fillText(x.id,cx,cy);ctx.textAlign='left';
+  }
+ });
+ ctx.font='bold 23px sans-serif';
+ const lt=LAYER_NAMES[mapLayer]+'（臺北市政府圖層）';
+ const lw=ctx.measureText(lt).width+32;
+ ctx.fillStyle='rgba(20,83,45,.94)';ctx.beginPath();ctx.roundRect(W-lw-16,H-58,lw,44,12);ctx.fill();
+ ctx.fillStyle='#fff';ctx.fillText(lt,W-lw,H-28);
+ drawScaleBar(ctx,24,H-38,view.scale);
+ const govLink=(parcels.find(x=>x.zonemap)||display.find(x=>x.zonemap)||{}).zonemap;
+ if(legend)legend.innerHTML='底圖來源：'+MAP_SOURCES[mapLayer]
+  +(entry.status==='loading'?'（載入中）':entry.status==='failed'?'（載入失敗，白底真輪廓）':entry.partial?'（部分標註圖層未載入）':'')
+  +(govLink?'　<a href="'+govLink+'" target="_blank" rel="noopener">看政府套繪圖 ↗</a>':'')
+  +(sectionGroups().length?'<br>地段顏色：'+sectionGroups().map(g=>'<span class="sectiondot" style="background:'+g.color+'"></span>'+g.label).join('　'):'')
+  +(parcels.some(x=>x.include)?'<br>🔗 相連判讀：'+adjacencyText(adjacencyGroups(parcels.filter(x=>x.include))):'');
+}
+function downloadShot(){
+ const src=document.getElementById('mapCanvas');
+ const t=parcelTotals();
+ const imgW=1000, imgH=Math.round(imgW*src.height/src.width), imgX=Math.round((1080-imgW)/2);
+ const out=document.createElement('canvas');out.width=1080;out.height=145+imgH+270;
+ const ctx=out.getContext('2d');
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,out.width,out.height);
+ ctx.fillStyle='#14532d';ctx.fillRect(0,0,1080,120);
+ ctx.fillStyle='#fff';ctx.font='bold 44px sans-serif';ctx.fillText('土地圈選範圍',40,58);
+ ctx.font='28px sans-serif';ctx.fillText(LAYER_NAMES[mapLayer]+'・共 '+t.total+' 筆・跨 '+t.sections+' 個地段・'+adjacencyGroups(parcels.filter(x=>x.include)).length+' 組相連土地（算進分析 '+t.inc+' 筆、只看資訊 '+t.ref+' 筆）',40,100);
+ ctx.drawImage(src,imgX,145,imgW,imgH);
+ // 比例尺已依實際座標繪在地圖內，截圖等比例複製不重繪
+ ctx.fillStyle='#1c2b26';ctx.font='bold 34px sans-serif';
+ ctx.fillText(t.inc?'已選算進分析 '+t.inc+' 筆，加總面積 '+areaText(parcels.filter(x=>x.include)):'尚未勾選算進分析，未加總',40,145+imgH+48);
+ let shotY=145+imgH+82;
+ if(neihuAllIn(parcels.filter(x=>x.include))){ctx.font='26px sans-serif';ctx.fillStyle='#14532d';
+  ctx.fillText('標的：內湖區西湖段一小段 552、566、553 地號・住3・基地 491 平方公尺（148.5275 坪）',40,shotY);shotY+=34;}
+ ctx.font='26px sans-serif';ctx.fillStyle='#374151';
+ const groupLines=sectionGroups().map(g=>g.label+'：'+g.items.map(it=>'第'+(it.index+1)+'筆 '+it.x.id+'地號'+(it.x.include?'':'（只看）')).join('、'));
+ if(!groupLines.length)ctx.fillText('尚未選地',40,shotY);
+ groupLines.slice(0,3).forEach((line,idx)=>{
+  ctx.fillStyle=sectionGroups()[idx].color;ctx.beginPath();ctx.arc(52,shotY-8+idx*34,9,0,7);ctx.fill();
+  ctx.fillStyle='#374151';ctx.fillText(line.slice(0,40),72,shotY+idx*34);});
+ if(groupLines.length>3)ctx.fillText('…另有 '+(groupLines.length-3)+' 個地段，詳見系統清單',72,shotY+3*34);
+ const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ ctx.font='24px sans-serif';ctx.fillStyle='#5a6b63';
+ ctx.fillText('資料來源：'+(mapBaseState.source||'尚無政府地籍輪廓')+'・查詢日期 '+ds,40,145+imgH+188);
+ ctx.font='22px sans-serif';
+ ctx.fillText('比例尺依 TWD97 座標實際比例計算；正式位置以政府套繪圖與地籍圖為準',40,145+imgH+224);
+ const a=document.createElement('a');
+ a.download='土地圈選截圖-'+ds.replace(/-/g,'')+'-共'+t.total+'筆.png';
+ a.href=out.toDataURL('image/png');a.click();
+}
+function renderChecklist(){
+ const z=zoneSummary(), t=parcelTotals();
+ const lots=groupedLotsText();
+ const firstP=parcels[0]; const locText=firstP?sectionGroups().map(g=>g.label).join('；'):'尚未選地'; const pendingInc=parcels.filter(x=>x.include&&x.pending&&!x.govZone);
+ const refNote=z.ref.length?'<br>只看資訊（不計入）：'+z.ref.map(x=>x.id+' 地號・'+x.zone+'・'+(x.groupAreaId?'個別面積待謄本確認':x.ping.toFixed(2)+' 坪')).join('；'):'';
+ const mixedWarn=z.mixed?'<div class="warnbox">⚠️ 分區不一樣，容積率、建蔽率不一樣。合併開發時評估表依分區分開算再合計；加權平均容積率 '+(z.weightedFar?z.weightedFar.toFixed(1):'—')+'% 只作摘要，不直接乘總面積當正式結果。</div>':'';
+ const publicSummary=parcels.length?'<br>🏛️ 公共設施用地別：'+parcels.map(x=>x.id+' 地號 '+publicFacilityText(x)).join('；'):'';
+ const items=[
+  ["1 地在哪裡",firstP?"ok":"wait",firstP?"查到了":"還要再查",(sectionGroups().length>1?"跨 "+sectionGroups().length+" 個地段：":"")+locText+(pendingInc.length?"（部分分區待政府查詢）":"（示範）")],
+  ["2 地段地號","ok","查到了",lots],
+  ["3 總共有幾筆地","ok","查到了","共 "+t.total+" 筆、跨 "+t.sections+" 個地段：算進分析 "+t.inc+" 筆、只看資訊 "+t.ref+" 筆。系統依地籍輪廓判讀："+adjacencyText(adjacencyGroups(parcels.filter(x=>x.include)))],
+  ["4 地上有沒有登記的建物","pay","免費先套繪／精確要謄本","①先免費看：政府地籍套繪圖層疊上去，初步看地上狀況。②查謄本：看有沒有登記的建物資訊。③沒登記的地上物查不到，要到現場看現況。面積等精確資訊，付費申請謄本與地籍圖最準確。","免費套繪先看",[["去政府網站查：地籍圖資網路便民服務（免費套繪）","https://easymap.moi.gov.tw"],["全國土地使用分區圖台","https://ngis.nlma.gov.tw/",1],["全國地政電子謄本（付費申請）","https://ep.land.nat.gov.tw/",1]],"查什麼：把地籍圖和政府圖層套在一起，免費初步看地上有沒有建物。先準備第 1 步選的地段、地號。"],
+  ["5 這個縣市資料齊不齊",parcels.length&&parcels.every(x=>x.county==='臺北市')?"ok":"wait",parcels.length&&parcels.every(x=>x.county==='臺北市')?"查到了":"還要再查",parcels.length&&parcels.every(x=>x.county==='臺北市')?"臺北市查詢系統較完整（示範）":"跨縣市／地段時，各縣市系統完整度不同，逐地段用政府連結查（示範）"],
+  ["6 土地有多大",!t.inc||areaUnknown(parcels.filter(x=>x.include))?"wait":"ok",!t.inc?"未加總":areaUnknown(parcels.filter(x=>x.include))?"面積待補":"查到了",!t.inc?"尚未勾選算進分析，未加總；勾選後才依已選筆數加總。":(neihuAllIn(parcels.filter(x=>x.include))?"基地共計 491 平方公尺（148.5275 坪），552、566、553 個別面積待謄本確認；":neihuPartialIn(parcels.filter(x=>x.include))?"內湖三筆只選了 "+neihuIncludedCount(parcels.filter(x=>x.include))+" 筆，個別面積待謄本確認，總面積待補（不以 0 計算）；三筆全選算進分析後才加總；":"")+"算進分析總面積 "+areaText(parcels.filter(x=>x.include))+(t.inc>1?"（"+t.inc+" 筆）":"（單筆）")+(pendingInc.length?"；面積待填的地請填面積或申請謄本確認":"")],
+  ["7 這塊地能做什麼用（住宅／商業等）",parcels.some(x=>publicFacilityInfo(x))?"wait":z.mixed?"wait":"ok",parcels.some(x=>publicFacilityInfo(x))?"疑似公設保留地":z.mixed?"分區不同":"查到了",(z.inc.length?zoneLines(z):"尚未選地")+publicSummary+refNote],
+  ["8 能蓋多少、房子能占多大",z.mixed?"wait":"ok",z.mixed?"分開算":"查到了",z.mixed?"依分區不同：<br>"+zoneLines(z)+"<br>加權平均容積率 "+z.weightedFar.toFixed(1)+"%、建蔽率 "+z.weightedBcr.toFixed(1)+"%（示範值，只作摘要；評估表分區計算後合計）":(z.inc.length?zoneLines(z):"尚未選地")],
+  ["9 非都市區的用地種類",pendingInc.length?"wait":"ok",pendingInc.length?"還要再查":"查到了",pendingInc.length?"分區待政府查詢，先確認是不是都市計畫區（示範）":"都市計畫區，不適用非都市用地別（示範）"],
+  ["10 是不是重劃區","wait","還要再查","要查都市計畫圖確認是不是重劃區、劃定中還是已完成（示範）","點連結查",[["去政府網站查：各縣市都市計畫查詢","https://ngis.nlma.gov.tw/TCDPageD2.aspx"]],"查什麼：這塊地在不在重劃區範圍。先準備第 1 步選的地段、地號。"],
+  ["11 適用哪一套規定","wait","還要再查","找最新計畫土管或通盤檢討書（示範）","點連結查",[["去政府網站查：臺北市土地使用分區查詢","https://zone.udd.gov.taipei/"],["各縣市都市計畫查詢","https://ngis.nlma.gov.tw/TCDPageD2.aspx",1],["全國土地使用分區查詢","https://ngis.nlma.gov.tw/",1]],"查什麼：適用哪一份土地管制規則。先準備地段、地號。"],
+  ["12 地夠不夠大、能不能開發","wait","還要再查",(t.inc?"總面積 "+areaText(parcels.filter(x=>x.include)):"尚未勾選算進分析，未加總")+"，是否達最小開發面積要對土管（示範）","點連結查",[["去政府網站查：各縣市都市計畫查詢","https://ngis.nlma.gov.tw/TCDPageD2.aspx"]],"查什麼：土管裡的最小開發面積規定，再跟上面總面積比。先準備地段、地號。"],
+  ["13 有沒有路可以進出","wait","還要再查",(t.inc>1?"多筆要逐筆確認是否每筆都臨路":"單筆確認是否臨路")+"（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看地籍與周邊）","https://easymap.moi.gov.tw",1]],"查什麼：地旁邊有沒有計畫道路、路開通了沒。先準備地段、地號。"],
+  ["14 路有多寬","wait","還要再查","路寬影響能蓋多少，要對土管（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看地籍與周邊）","https://easymap.moi.gov.tw",1]],"查什麼：臨接道路的寬度（路越寬，通常能蓋越多）。先準備地段、地號。"],
+  ["15 旁邊的地能不能一起買","wait","還要再查","看周邊未開發土地合併機會（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看周邊地號）","https://easymap.moi.gov.tw",1]],"查什麼：旁邊土地的分區和範圍，看能不能一起合併開發。先準備地段、地號。"],
+  ["16 能不能拿到政府獎勵容積","wait","還要再查","查土管獎勵措施（示範）","點連結查",[["去政府網站查：各縣市都市計畫查詢","https://ngis.nlma.gov.tw/TCDPageD2.aspx"]],"查什麼：土管裡有沒有獎勵容積、這塊地符不符合。先準備地段、地號。"],
+  ["17 有哪些獎勵可以選","wait","還要再查","依分區與條件逐項確認（示範）","點連結查",[["去政府網站查：各縣市都市計畫查詢","https://ngis.nlma.gov.tw/TCDPageD2.aspx"],["臺北市都發局便民服務","https://udd.gov.taipei/QA/article/aasvm2e",1]],"查什麼：可以選的獎勵項目有哪些。先準備地段、地號。"]];
+ document.getElementById('checklist').innerHTML=mixedWarn+items.map(c=>{
+  const gov=c[5]?(userMode==='beginner'
+    ?c[5].slice(0,1).map(l=>'<a class="govbtn" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>').join('')
+    :'<small><span class="method">查詢方式：'+c[4]+'</span></small>'
+    +'<small>點過去照這個輸入：'+lastQueryText+'；已選：'+lots+'</small>'
+    +c[5].map(l=>'<a class="govbtn'+(l[2]?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>').join('')
+    +'<small>'+c[6]+'</small>'):'';
+  return '<div class="chk"><span>'+c[0]+'<small>'+c[3]+'</small>'+gov+'</span><span class="badge '+c[1]+'">'+c[2]+'</span></div>';}).join('');
+ const zn=document.getElementById('zoneNote');
+ if(z.mixed){zn.style.display='block';zn.innerHTML='⚠️ 目前範圍分區不同（'+Object.keys(z.by).map(x=>(ZONE_INFO[x]||{}).label||x).join('＋')+'）。合併在一起開發，評估表會依分區分開算再加起來，不用單一加權容積率乘總面積。加權平均 '+(z.weightedFar?z.weightedFar.toFixed(1):'—')+'% 只作摘要參考。';}
+ else if(z.inc.length){zn.style.display='block';zn.innerHTML='目前範圍是單一分區：'+Object.keys(z.by)[0]+'，容積率用該分區示範值計算。';}
+ else zn.style.display='none';
+}
+let currentStep='step1';
+let userMode='beginner';
+/* 初始畫面固定小白版；專業版由使用者點旁邊按鈕展開 */
+function setUserMode(m,targetStep){
+ userMode=(m==='pro')?'pro':'beginner';
+ document.body.dataset.userMode=userMode;
+ try{localStorage.setItem('landUserMode.v1',userMode);}catch(e){}
+ document.getElementById('userModeBeginner').classList.toggle('on',userMode==='beginner');
+ document.getElementById('userModePro').classList.toggle('on',userMode==='pro');
+ document.getElementById('modeIntro').textContent=userMode==='pro'
+  ?'專業人士完整分析：查土地 → 看條件 → 算坪效與地下車位 → 比方案 → 存檔報告，詳細資訊一次整合。'
+  :'新手小白先初步查詢：查土地、看位置／面積／分區／公設、地圖套繪與白話檢核。需要坪效、利潤、方案與存檔，再點旁邊「專業版」展開。';
+ document.getElementById('modeNote').innerHTML=userMode==='pro'
+  ?'🏗️ <b>專業版：</b>完整坪效分析、地下室與車位、方案比較、存檔與報告都已開啟；已查土地與參數保留。'
+  :'🌱 <b>小白版：</b>先查土地、看條件就好；坪效利潤、方案比較與存檔進階功能先隱藏，資料不會消失，點旁邊「專業版」就展開。';
+ document.querySelectorAll('[data-progress]').forEach(el=>{
+  const n=el.dataset.progress;
+  el.textContent='步驟 '+n+'/'+(userMode==='pro'?'5':'2');});
+ if(typeof renderChecklist==='function')renderChecklist();
+ if(targetStep)goStep(targetStep);
+ else if(userMode==='beginner'&&['step3','step4','step5'].includes(currentStep))goStep('step2');
+ else if(userMode==='pro'){/* 專業版：下方坪效/方案/存檔長內容直接展開，停留在目前位置 */}
+ else goStep(currentStep);
+}
+function goStep(id){
+ if(userMode==='beginner'&&['step3','step4','step5'].includes(id))id='step2';
+ currentStep=id;
+ document.querySelectorAll('.step').forEach(x=>x.classList.toggle('active',x.id===id));
+ document.querySelectorAll('#stepNav button').forEach(b=>b.classList.toggle('on',b.dataset.step===id));
+ if(userMode==='pro'){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+ else window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='step1'&&typeof renderMap==='function')setTimeout(renderMap,50);}
+let mode='arch';
+const $=id=>parseFloat(document.getElementById(id).value)||0;
+const fmt=v=>Math.round(v).toLocaleString();
+function setMode(m){mode=m;
+  document.getElementById('modeArch').classList.toggle('on',m==='arch');
+  document.getElementById('modeDev').classList.toggle('on',m==='dev');
+  document.getElementById('devInputs').style.display=m==='dev'?'block':'none';
+  document.getElementById('basementMoney').style.display=m==='dev'?'block':'none';
+  document.querySelectorAll('.devOnly').forEach(el=>el.style.display=m==='dev'?'block':'none');
+  document.getElementById('cmpHint').textContent=m==='dev'
+    ?'同一個基地，改獎勵、公設比和售價，馬上比銷售坪效與利潤。'
+    :'同一個基地，改獎勵，馬上比建築坪效與建築面積（不含公設比與利潤）。';
+  calc();}
+function clearAllProject(){
+ parcels=[];lastQueryResults=[];lastQueryText='';lastQueryOverflow=false;lastQueryBlankUnknown=false;
+ queryLoading=false;queryMessage='🧹 已清除全部，現在是空白新專案：選好行政區、地段、小段，填地號按「查詢」。存檔清單保留，要用舊專案到第 5 步按開啟。';
+ confirmed=false;manualOverride=false;currentProjectId=null;
+ NEIHU.forEach(x=>x.include=false);
+ Object.values(PARCEL_REGISTRY).forEach(x=>{if(x)x.include=false;});
+ try{localStorage.removeItem(LAST_KEY);}catch(e){}
+ document.getElementById('fLot').value='';document.getElementById('qSearch').value='';
+ document.getElementById('projectName').value='';
+ ['caseNeihu','caseA','caseB'].forEach(id=>document.getElementById(id).classList.remove('on'));
+ document.getElementById('caseCompare').style.display='none';
+ const vals={inArea:'',inFar:225,inBonus:0,inTransfer:0,inBcr:45,inMech:15,inLift:0,inBaseFloors:0,inBaseFloorPing:0,inParkingPrice:0,inBaseBuild:0,aBonus:0,bBonus:20};
+ for(const k in vals)document.getElementById(k).value=vals[k];
+ const btn=document.getElementById('queryBtn');if(btn){btn.disabled=false;btn.textContent='🔍 查詢';}
+ renderQuery();renderParcels();calc();renderSaveList();goStep('step1');
+ goStep('step1');
+}
+function loadCase(c){
+  document.getElementById('caseNeihu').classList.toggle('on',c==='neihu');
+  document.getElementById('caseA').classList.toggle('on',c==='shilin');
+  document.getElementById('caseB').classList.toggle('on',c==='bali');
+  if(c==='neihu'){manualOverride=false;confirmed=false;currentProjectId=null;queryLoading=false;
+    document.getElementById('caseCompare').style.display='block';
+    queryMessage='✅ 已載入內湖範例：臺北市內湖區西湖段一小段 552、566、553 地號，三筆已勾選。要查自己的地，按「清除全部／新專案」或直接改查詢條件。';
+    parcels=NEIHU.map(x=>{x.include=true;return x;});lastQueryResults=NEIHU.slice();
+    lastQueryText='臺北市內湖區 西湖段一小段 552,566,553 地號';
+    setFormLocation('臺北市','內湖區','西湖段','一小段');document.getElementById('fLot').value='552,566,553';
+    const v={inArea:148.5275,inFar:225,inBonus:0,inTransfer:0,inBcr:45,inMech:15,inLift:0,inPublic:27,inBaseFloors:2,inBaseFloorPing:113.44,inParkingPing:12.5,inParkingPrice:0,inBaseBuild:0};
+    for(const k in v)document.getElementById(k).value=v[k];
+    document.getElementById('aBonus').value=0;document.getElementById('bBonus').value=20;
+    document.getElementById('projectName').value='內湖西湖段552、566、553';
+    renderQuery();renderParcels();calc();goStep('step1');return;}
+  document.getElementById('caseCompare').style.display='none';
+  const v=c==='shilin'?{inArea:117.67,inFar:225,inBonus:34.5,inTransfer:0,inBcr:45,inMech:15,inLift:0,inPublic:27,inPrice:110,inBuild:30,inLand:0}
+                      :{inArea:801.97,inFar:240,inBonus:12,inTransfer:30,inBcr:70,inMech:15,inLift:0,inPublic:27,inPrice:36,inBuild:15,inLand:49722};
+  manualOverride=true;
+  for(const k in v)document.getElementById(k).value=v[k];
+  document.getElementById('inBaseFloors').value=0;document.getElementById('inBaseFloorPing').value=0;
+  document.getElementById('inParkingPrice').value=0;document.getElementById('inBaseBuild').value=0;
+  document.getElementById('aPublic').value=v.inPublic;
+  document.getElementById('bPublic').value=v.inPublic;
+  calc();}
+function zoneRows(){
+  const inc=parcels.filter(x=>x.include);
+  let rows;
+  if(manualOverride){
+    rows=[{zone:'範例／手動輸入（單一分區）',n:'—',ping:$('inArea'),far:$('inFar'),bcr:$('inBcr')}];
+  }else if(!inc.length){
+    rows=[];
+  }else{
+    const by={};const crossCounty=new Set(inc.map(x=>x.county)).size>1;
+    const adj=adjacencyGroups(inc);
+    const splitByGroup=crossCounty||adj.length>1||adj.some(g=>g.unknown);
+    const groupNo={};adj.forEach(g=>g.items.forEach(it=>groupNo[it.x.uid]=g.no));
+    inc.forEach(x=>{const k=splitByGroup?('第'+groupNo[x.uid]+'組｜'+x.county+'｜'+x.zone):x.zone;
+     by[k]=by[k]||{zone:k,zoneName:x.zone,n:0,ping:0};by[k].n++;by[k].ping+=x.ping||0;});
+    if(neihuAllIn(inc)){const rk=Object.keys(by).find(k=>by[k].zoneName==='第三種住宅區');if(rk)by[rk].ping+=NEIHU_GROUP_PING;}
+    rows=Object.values(by).map(r=>{const info=ZONE_INFO[r.zoneName]||ZONE_INFO[r.zoneName.replace(/\(特\)|（特）/g,'')]||{far:0,bcr:0};return{...r,far:info.far,bcr:info.bcr};});
+  }
+  rows.forEach(r=>{r.base=r.ping*r.far/100;r.footprint=r.ping*r.bcr/100;r.buildable=r.far>0;});
+  const totalPing=rows.reduce((a,r)=>a+r.ping,0);
+  const buildPing=rows.filter(r=>r.buildable).reduce((a,r)=>a+r.ping,0);
+  const base=rows.reduce((a,r)=>a+r.base,0);
+  const footprint=rows.reduce((a,r)=>a+r.footprint,0);
+  return{rows,totalPing,buildPing,base,footprint,
+    weightedFar:buildPing?base/buildPing*100:0,
+    weightedBcr:buildPing?footprint/buildPing*100:0,
+    mixed:rows.length>1};
+}
+function renderZoneTable(z){
+  const el=document.getElementById('zoneTable');if(!el)return;
+  const incNow=parcels.filter(x=>x.include);const rows=z.rows.map(r=>{const unknownPing=!manualOverride&&!r.ping&&areaUnknown(incNow);return '<tr'+(r.buildable?'':' class="nobuild"')+'><td>'+r.zone+(r.buildable?'':(r.zone.includes('待政府查詢')?'<br>分區待政府查詢，查到前不計入可建容積':'<br>不能蓋房子，要另外處理，不計入可建容積'))+'</td><td>'+r.n+'</td><td>'+(unknownPing?'待補':r.ping.toFixed(2))+'</td><td>'+r.far+'%</td><td>'+r.bcr+'%</td><td>'+(unknownPing?'待補':fmt(r.base))+'</td><td>'+(unknownPing?'待補':fmt(r.footprint))+'</td></tr>';}).join('');
+  const mc=mergeCheck();
+  el.innerHTML=mergeAlertsHTML()+'<h3 style="margin:16px 0 4px">評估表（依分區計算）</h3>'
+   +'<p class="hint" style="margin-bottom:4px">'+(z.mixed
+      ?'合併在一起開發，但每個分區的容積率、建蔽率不一樣，所以先分開算、再加起來。加權平均容積率 '+z.weightedFar.toFixed(1)+'% 只作摘要參考，不用它直接乘總面積。'
+      :'目前是單一分區，一列就算完。之後勾進不同分區的土地，這裡會自動分區列示再合計。')
+   +(sectionGroups().length>1?' 目前跨 '+sectionGroups().length+' 個地段。':'')
+   +(!manualOverride&&parcels.some(x=>x.include)?' 系統依地籍輪廓判讀：'+adjacencyText(adjacencyGroups(parcels.filter(x=>x.include)))+(adjacencyGroups(parcels.filter(x=>x.include)).length>1?'；不相連，評估表依組別分組列示、不合併總量。':'；相連，可合併計算。'):'')
+   +' 獎勵、容積移轉、專有與銷售面積以合計基準容積往下算；獎勵適用可能依分區不同，正式需逐分區確認。</p>'
+   +'<div class="ztablewrap"><table class="ztable"><thead><tr><th>分區</th><th>筆數</th><th>土地面積（坪）</th><th>容積率</th><th>建蔽率</th><th>基準容積（坪）</th><th>建築面積上限（坪）</th></tr></thead><tbody>'
+   +rows
+   +(!z.rows.length?'<tr class="total"><td colspan="7">尚未勾選算進分析，未加總；勾選後才依已選筆數計算。</td></tr>':mc.block?'<tr class="total"><td colspan="7">⛔ 不合計（'+mc.blockReason+'）：先處理上面提醒，補齊／分開後再算，避免錯誤數字。</td></tr>'
+   :'<tr class="total"><td>合計</td><td>'+(manualOverride?'—':parcels.filter(x=>x.include).length)+'</td><td>'+z.totalPing.toFixed(2)+'</td><td>加權 '+z.weightedFar.toFixed(1)+'%</td><td>加權 '+z.weightedBcr.toFixed(1)+'%</td><td>'+fmt(z.base)+'</td><td>'+fmt(z.footprint)+'</td></tr>')
+   +'</tbody></table></div>';
+}
+function volume(bonusPct){
+  const z=zoneRows();
+  const area=z.totalPing;
+  const base=z.base, allow=base*(1+bonusPct/100);
+  const mech=allow*$('inMech')/100, lift=allow*$('inLift')/100;
+  const ground=(allow+mech+lift)/0.95;      // F9 地上合計（含梯廳推估）
+  const balcony=ground*0.10;                 // F10 總陽台
+  const building=ground+balcony;             // 地上建築總樓地板（不含屋突、地下室）
+  return{area,base,allow,mech,ground,balcony,building,exempt:building-allow,footprint:z.footprint,zones:z};
+}
+function coefOf(publicPct){const pub=Math.min(Math.max(publicPct,0),95);return 1.17/(1-pub/100);} // 銷坪係數：專有1.17(陽台0.12+雨遮外皮0.05)除以(1-公設比)；27%→1.60
+function saleOf(v,publicPct){return v.allow*coefOf(publicPct);} // 銷售面積＝允建容積×銷坪係數
+function basement(){
+  const floors=Math.max(0,$('inBaseFloors')), floorPing=Math.max(0,$('inBaseFloorPing'));
+  const totalPing=floors*floorPing;
+  const perPing=$('inParkingPing');
+  const spaces=(totalPing>0&&perPing>0)?Math.floor(totalPing/perPing):0;
+  const price=Math.max(0,$('inParkingPrice')), build=Math.max(0,$('inBaseBuild'));
+  return{floors,floorPing,totalPing,totalSqm:totalPing*3.305785,perPing,spaces,price,build,
+    parkingRev:spaces*price, basementCost:totalPing*build};}
+function renderBasement(b){
+  const el=document.getElementById('basementSummary');if(!el)return;
+  let t='地下 '+b.floors+' 層 × 每層 '+b.floorPing.toFixed(2)+' 坪 ＝ 地下總面積約 '+b.totalPing.toFixed(1)+' 坪（約 '+fmt(b.totalSqm)+' 平方公尺）；'
+    +'以每車位含車道 '+b.perPing+' 坪假設估算，約 <b>'+b.spaces+' 位</b>車位（假設估算，非法定車位數）。'
+    +'法定停車需求依都市計畫土地管制規則／建築技術規則確認，實際車位數依建築師配置（車道、機電、避難空間扣除後）為準。';
+  if(mode==='dev'){
+    t+='<br>車位銷售收入：'+b.spaces+' 位 × '+b.price+' 萬／位 ＝ '+fmt(b.parkingRev)+' 萬；地下營造成本：'+b.totalPing.toFixed(1)+' 坪 × '+b.build+' 萬／坪 ＝ '+fmt(b.basementCost)+' 萬。';
+    if(b.spaces>0&&b.price<=0)t+='<br><span style="color:#b45309"><b>⚠️ 車位單價未填（0）：總銷未含車位收入，不完整。</b></span>';
+    if(b.totalPing>0&&b.build<=0)t+='<br><span style="color:#b45309"><b>⚠️ 地下營造成本未填（0）：總成本未含地下造價，不完整。</b></span>';
+  }
+  el.innerHTML=t;}
+function calc(){
+  const zr=zoneRows();renderZoneTable(zr);
+  const bs=basement();renderBasement(bs);
+  const mc=mergeCheck();
+  if(mc.block){document.getElementById('results').innerHTML='<div class="conclusion">⛔ 已停算（'+mc.blockReason+'）：不產生合併總量，避免錯誤數字。請照評估表上方提醒處理：跨縣市分開專案、土地不相連只留一組或分開專案、相連待判讀等政府地籍圖、待查分區先查、面積待填先填，處理好自動恢復計算。</div>';
+    document.getElementById('resA').innerHTML='<div>待處理提醒後再比方案</div>';document.getElementById('resB').innerHTML='<div>待處理提醒後再比方案</div>';return;}
+  if(!zr.totalPing){document.getElementById('results').innerHTML='<div class="conclusion">土地面積還沒填。回到第 1 步勾選土地，或在上面填面積，就會自動算出結果。</div>';return;}
+  const v=volume($('inBonus')+$('inTransfer'));
+  const floors=v.footprint?v.ground/v.footprint:0;
+  let html;
+  if(mode==='arch'){
+    const eff=v.area?v.building/v.area:0;
+    html='<div class="conclusion">這塊地約可蓋 '+fmt(v.building)+' 坪建築面積，每坪土地換 '+eff.toFixed(2)+' 坪。</div>'
+      +'<div class="card hero"><div class="v">'+eff.toFixed(2)+'</div><div class="k">坪效（1 坪地換幾坪房）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.building)+'</div><div class="k">建築面積（地上總樓地板，坪）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.allow)+'</div><div class="k">允建容積（坪）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.base)+'</div><div class="k">基準容積（坪）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.exempt)+'</div><div class="k">免計容積概估（機電・梯廳・陽台，坪）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.footprint)+'</div><div class="k">建築面積上限（坪）・規劃約 '+floors.toFixed(1)+' 層</div></div>'
+      +'<div class="card"><div class="v">'+fmt(bs.totalPing)+'</div><div class="k">地下總面積（坪，'+bs.floors+' 層×'+bs.floorPing.toFixed(2)+' 坪；建築師版不顯示金額）</div></div>'
+      +'<div class="card"><div class="v">約 '+bs.spaces+' 位</div><div class="k">車位數估算（每車位含車道 '+bs.perPing+' 坪假設；法定需求依土管／建築技術規則確認）</div></div>';
+  }else{
+    const pub=$('inPublic'), sale=saleOf(v,pub), eff=v.area?sale/v.area:0, coef=v.allow?sale/v.allow:0;
+    const houseRev=sale*$('inPrice'), rev=houseRev+bs.parkingRev;
+    const cost=sale*$('inBuild')+bs.basementCost+$('inLand')+rev*0.05, profit=rev-cost;
+    const incomplete=(bs.spaces>0&&bs.price<=0)||(bs.totalPing>0&&bs.build<=0);
+    html='<div class="conclusion">這塊地約可蓋 '+fmt(sale)+' 坪銷售面積，每坪土地換 '+eff.toFixed(2)+' 坪，利潤約 '+fmt(profit)+' 萬。'
+      +(bs.spaces>0&&bs.price<=0?' ⚠️ 總銷未含車位收入，不完整（車位單價待填）。':'')
+      +(bs.totalPing>0&&bs.build<=0?' ⚠️ 總成本未含地下造價，不完整（地下營造成本待填）。':'')+'</div>'
+      +(incomplete?'<div class="warnbox" style="background:#fffbeb;border-color:#f59e0b;color:#92400e">⚠️ <b>總銷檢核：不完整。</b>房屋銷售 '+fmt(houseRev)+' 萬＋車位銷售 '+fmt(bs.parkingRev)+' 萬（約 '+bs.spaces+' 位×'+bs.price+' 萬／位）＝總銷 '+fmt(rev)+' 萬。'
+        +(bs.price<=0?'車位單價未填，總銷未含車位收入；':'')+(bs.build<=0?'地下營造成本未填，成本未含地下造價；':'')
+        +'補齊地下規劃、車位數與單價後，總銷與利潤才完整。</div>':'')
+      +'<div class="card hero"><div class="v">'+eff.toFixed(2)+'</div><div class="k">坪效（1 坪地換幾坪房）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(sale)+'</div><div class="k">銷售面積（坪，公設比 '+pub+'%）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.building)+'</div><div class="k">建築面積（坪，換算基礎）</div></div>'
+      +'<div class="card"><div class="v">'+coef.toFixed(2)+'</div><div class="k">銷坪係數（1.17÷（1－公設比）；基礎 27% → 1.60）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(v.allow*1.17)+'</div><div class="k">專有面積（允建容積×1.17，坪）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(houseRev)+'</div><div class="k">房屋銷售收入（萬）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(bs.parkingRev)+'</div><div class="k">車位銷售收入（萬，約 '+bs.spaces+' 位×'+bs.price+' 萬／位'+(bs.price<=0?'，單價待填':'')+'）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(rev)+'</div><div class="k">總銷收入（萬，房屋＋車位'+(bs.spaces>0&&bs.price<=0?'；⚠️未含車位收入，不完整':'')+'）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(bs.totalPing)+'</div><div class="k">地下總面積（坪，'+bs.floors+' 層；約 '+bs.spaces+' 位車位，假設每位 '+bs.perPing+' 坪）</div></div>'
+      +'<div class="card"><div class="v">'+fmt(cost)+'</div><div class="k">總成本概估（萬，含地下造價 '+fmt(bs.basementCost)+' 萬'+(bs.totalPing>0&&bs.build<=0?'；⚠️地下造價待填':'')+'）</div></div>'
+      +'<div class="card hero"><div class="v">'+fmt(profit)+' 萬</div><div class="k">利潤概估・利潤率 '+(rev?(profit/rev*100).toFixed(1):0)+'%</div></div>';
+  }
+  document.getElementById('results').innerHTML=html;
+  compare();}
+function plan(bonusId,priceId,publicId){
+  const v=volume($(bonusId));
+  if(mode==='arch')return{eff:v.area?v.building/v.area:0,building:v.building,score:v.building};
+  const sale=saleOf(v,$(publicId)), bs=basement(), rev=sale*$(priceId)+bs.parkingRev;
+  const profit=rev-sale*$('inBuild')-bs.basementCost-$('inLand')-rev*0.05;
+  return{eff:v.area?sale/v.area:0,sale,profit,score:profit,coef:coefOf($(publicId))};}
+function compare(){
+  const A=plan('aBonus','aPrice','aPublic'),B=plan('bBonus','bPrice','bPublic');
+  const show=(el,p)=>document.getElementById(el).innerHTML=mode==='arch'
+    ?'<div class="v">建築坪效 '+p.eff.toFixed(2)+'</div><div>建築面積 '+fmt(p.building)+' 坪</div>'
+    :'<div class="v">銷售坪效 '+p.eff.toFixed(2)+'</div><div>銷售面積 '+fmt(p.sale)+' 坪・係數 '+p.coef.toFixed(2)+'</div><div>利潤概估 '+fmt(p.profit)+' 萬</div>';
+  show('resA',A);show('resB',B);
+  document.getElementById('planA').classList.toggle('win',A.score>=B.score);
+  document.getElementById('planB').classList.toggle('win',B.score>A.score);}
+
+// ===== 第5步：存檔保留（localStorage＋匯出/匯入JSON＋下載報告）=====
+const SAVE_KEY='landSystemProjects.v1', LAST_KEY='landSystemLastProjectId.v1';
+const SAVE_INPUT_IDS=['inArea','inFar','inBonus','inTransfer','inBcr','inMech','inLift','inPublic','inPrice','inBuild','inLand','inBaseFloors','inBaseFloorPing','inParkingPing','inParkingPrice','inBaseBuild','aBonus','aPublic','aPrice','bBonus','bPublic','bPrice'];
+let currentProjectId=null;
+function escHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cloneParcel(x){return{uid:x.uid,id:x.id,lot:x.lot,county:x.county||'',district:x.district||'',section:x.section||'',sub:x.sub||'',ping:x.ping||0,areaSqm:x.areaSqm||0,zone:x.zone||'',zoneNote:x.zoneNote||'',zoneShares:x.zoneShares||[],pending:!!x.pending,govZone:!!x.govZone,queryError:x.queryError||'',sectcode:x.sectcode||'',zonemap:x.zonemap||'',groupAreaId:x.groupAreaId||'',geometrySource:x.geometrySource||'',polygon:x.polygon||null,rawRing:x.rawRing||null,rawRings:x.rawRings||null,labelPt:x.labelPt||null,include:!!x.include,suggest:!!x.suggest};}
+function defaultProjectName(){
+ if(parcels.length){const g=sectionGroups()[0];const ids=parcels.map(x=>x.id).join('、');
+  return ((g?g.short:'')+ids).slice(0,40)||'土地專案';}
+ return '土地專案';}
+function collectProject(name){
+ const inputs={};SAVE_INPUT_IDS.forEach(id=>{const el=document.getElementById(id);inputs[id]=el?el.value:'';});
+ const t=parcelTotals();
+ return{app:'land-system-prototype',version:1,
+  id:currentProjectId||('p'+Date.now()),name:(name||'').trim()||defaultProjectName(),
+  savedAt:new Date().toISOString(),
+  parcels:parcels.map(cloneParcel),
+  queryResults:lastQueryResults.map(cloneParcel),lastQueryText:lastQueryText,
+  lastQueryOverflow:lastQueryOverflow,lastQueryBlankUnknown:lastQueryBlankUnknown,
+  form:{county:document.getElementById('fCounty').value,district:fieldVal('District'),section:fieldVal('Section'),sub:fieldVal('Sub'),
+   lot:document.getElementById('fLot').value,qSearch:document.getElementById('qSearch').value},
+  inputs:inputs,mode:mode,userMode:userMode,mapLayer:mapLayer,manualOverride:manualOverride,confirmed:confirmed,
+  summary:{total:t.total,inc:t.inc,ref:t.ref,ping:t.ping,areaText:t.inc?areaText(parcels.filter(x=>x.include)):'未加總'}};}
+function loadSaves(){try{const a=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function storeSaves(a){localStorage.setItem(SAVE_KEY,JSON.stringify(a));}
+function saveToast(msg){const el=document.getElementById('saveToast');if(!el)return;el.textContent=msg;el.style.display='block';
+ clearTimeout(saveToast._t);saveToast._t=setTimeout(()=>{el.style.display='none';},6000);}
+function cloudArchiveDemo(){saveToast('☁️ 雲端存檔示範：正式版租現成雲端儲存，存檔費和查詢當天權限分開算，價格待定案（示範：專案 30 元／月費 99 元）。現在先用本機存檔或匯出檔案，不真的收款、也不會上傳。');}
+function saveProject(){
+ const name=document.getElementById('projectName').value;
+ const proj=collectProject(name);
+ const saves=loadSaves();const i=saves.findIndex(x=>x.id===proj.id);
+ if(i>=0)saves[i]=proj;else saves.unshift(proj);
+ try{storeSaves(saves);localStorage.setItem(LAST_KEY,proj.id);}
+ catch(e){saveToast('⚠️ 存檔失敗：瀏覽器空間不足或不允許存檔。請改用「匯出檔案」保留。');return null;}
+ currentProjectId=proj.id;document.getElementById('projectName').value=proj.name;
+ renderSaveList();
+ saveToast('✅ 已存檔：「'+proj.name+'」（'+proj.summary.total+' 筆，算進分析 '+proj.summary.inc+' 筆，'+proj.summary.areaText+'）。下次開啟先是空白，要用再到存檔清單按開啟。');
+ return proj;}
+function renderSaveList(){
+ const el=document.getElementById('saveList');if(!el)return;
+ const saves=loadSaves();
+ if(!saves.length){el.innerHTML='<p class="hint">還沒有存檔。查好土地、算好坪效後，按上面「存檔」就會出現在這裡。</p>';return;}
+ el.innerHTML=saves.map(p=>{
+  const d=p.savedAt?new Date(p.savedAt).toLocaleString('zh-TW'):'';
+  const sm=p.summary||{};
+  return '<div class="saveitem"><b>'+escHtml(p.name||'未命名專案')+'</b>'
+   +'<small>'+escHtml(d)+'・共 '+(sm.total||0)+' 筆（算進分析 '+(sm.inc||0)+' 筆、只看 '+(sm.ref||0)+' 筆）・總面積 '+escHtml(sm.areaText||'—')+'</small>'
+   +'<div class="row"><button onclick="openProject(\''+p.id+'\')">開啟</button>'
+   +'<button onclick="duplicateProject(\''+p.id+'\')">複製</button>'
+   +'<button onclick="exportSavedProject(\''+p.id+'\')">匯出</button>'
+   +'<button class="del" onclick="deleteProject(\''+p.id+'\')">刪除</button></div></div>';}).join('');}
+function restoreParcel(o){
+ let x=PARCEL_REGISTRY[o.uid];
+ if(!x){x={uid:o.uid};PARCEL_REGISTRY[o.uid]=x;}
+ Object.assign(x,{id:o.id,lot:o.lot,county:o.county,district:o.district,section:o.section,sub:o.sub,
+  ping:o.ping||0,areaSqm:o.areaSqm||0,zone:o.zone,zoneNote:o.zoneNote||'',zoneShares:o.zoneShares||[],pending:!!o.pending,govZone:!!o.govZone,queryError:o.queryError||'',sectcode:o.sectcode||'',zonemap:o.zonemap||'',groupAreaId:o.groupAreaId||'',geometrySource:o.geometrySource||'',
+  polygon:o.polygon||null,rawRing:o.rawRing||null,labelPt:o.labelPt||null,include:!!o.include,suggest:!!o.suggest});
+ return x;}
+function applyProject(p){
+ if(!p||!Array.isArray(p.parcels))throw new Error('專案檔格式不對');
+ currentProjectId=p.id||null;
+ parcels=p.parcels.map(restoreParcel);
+ lastQueryResults=(Array.isArray(p.queryResults)?p.queryResults:p.parcels).map(restoreParcel);
+  queryLoading=false;queryMessage='✅ 已開啟存檔：「'+(p.name||'')+'」。要重來按第 1 步「清除全部／新專案」。';
+  document.getElementById('caseCompare').style.display=parcels.some(x=>x.groupAreaId)?'block':'none';
+ lastQueryText=p.lastQueryText||'';lastQueryOverflow=!!p.lastQueryOverflow;lastQueryBlankUnknown=!!p.lastQueryBlankUnknown;
+ manualOverride=!!p.manualOverride;confirmed=!!p.confirmed;
+ if(p.form){try{setFormLocation(p.form.county||'臺北市',p.form.district||'',p.form.section||'',p.form.sub||'');}catch(e){}
+  document.getElementById('fLot').value=p.form.lot||'';
+  document.getElementById('qSearch').value=p.form.qSearch||'';}
+ if(p.inputs)SAVE_INPUT_IDS.forEach(id=>{if(p.inputs[id]!==undefined)document.getElementById(id).value=p.inputs[id];});
+ document.getElementById('projectName').value=p.name||defaultProjectName();
+ if(p.mapLayer&&typeof setLayer==='function')setLayer(p.mapLayer);
+ renderQuery();renderParcels();
+ if(p.userMode)setUserMode(p.userMode,'step1');
+ setMode(p.mode==='dev'?'dev':'arch'); // 內含 calc()
+ renderSaveList();}
+function openProject(id){
+ const p=loadSaves().find(x=>x.id===id);if(!p)return;
+ try{applyProject(JSON.parse(JSON.stringify(p)));
+  localStorage.setItem(LAST_KEY,id);
+  saveToast('✅ 已開啟存檔：「'+(p.name||'')+'」。');
+  goStep('step1');}
+ catch(e){saveToast('⚠️ 開啟失敗：存檔資料有問題。');}}
+function deleteProject(id){
+ const saves=loadSaves();const p=saves.find(x=>x.id===id);
+ if(p&&!confirm('確定刪除存檔「'+(p.name||'')+'」嗎？刪掉就找不回來（匯出過的檔案不受影響）。'))return;
+ storeSaves(saves.filter(x=>x.id!==id));
+ if(localStorage.getItem(LAST_KEY)===id)localStorage.removeItem(LAST_KEY);
+ if(currentProjectId===id)currentProjectId=null;
+ renderSaveList();saveToast('已刪除存檔。');}
+function duplicateProject(id){
+ const saves=loadSaves();const p=saves.find(x=>x.id===id);if(!p)return;
+ const copy=JSON.parse(JSON.stringify(p));
+ copy.id='p'+Date.now();copy.name=(p.name||'土地專案')+'（複製）';copy.savedAt=new Date().toISOString();
+ saves.unshift(copy);storeSaves(saves);renderSaveList();
+ saveToast('✅ 已複製存檔：「'+copy.name+'」。');}
+function downloadBlob(content,filename,type){
+ const blob=content instanceof Blob?content:new Blob([content],{type:type||'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function safeFilename(n){return String(n||'土地專案').replace(/[\\/:*?"<>|]/g,'_').slice(0,60);}
+function exportProject(){
+ const proj=saveProject();if(!proj)return;
+ downloadBlob(JSON.stringify(proj,null,2),safeFilename(proj.name)+'-土地專案.json','application/json;charset=utf-8');
+ saveToast('✅ 已匯出專案檔：「'+proj.name+'」。換手機時用「匯入檔案」讀回來。');}
+function exportSavedProject(id){
+ const p=loadSaves().find(x=>x.id===id);if(!p)return;
+ downloadBlob(JSON.stringify(p,null,2),safeFilename(p.name)+'-土地專案.json','application/json;charset=utf-8');}
+function importProject(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{try{
+   const p=JSON.parse(reader.result);
+   if(!p||!Array.isArray(p.parcels))throw new Error('bad');
+   p.id='p'+Date.now();p.savedAt=new Date().toISOString();
+   const saves=loadSaves();saves.unshift(p);storeSaves(saves);
+   localStorage.setItem(LAST_KEY,p.id);
+   applyProject(JSON.parse(JSON.stringify(p)));
+   saveToast('✅ 已匯入並開啟：「'+(p.name||'土地專案')+'」，也已存進這台裝置。');
+   goStep('step1');
+  }catch(e){saveToast('⚠️ 匯入失敗：這不是正確的土地專案檔（JSON）。');}
+  input.value='';};
+ reader.onerror=()=>{saveToast('⚠️ 匯入失敗：檔案讀不到。');input.value='';};
+ reader.readAsText(f);}
+function stripTags(html){const d=document.createElement('div');d.innerHTML=html||'';return d.textContent.replace(/\n{3,}/g,'\n\n').trim();}
+function downloadReport(){
+ const proj=collectProject(document.getElementById('projectName').value);
+ const t=parcelTotals();const mc=mergeCheck();const bs=basement();
+ const dateStr=new Date().toLocaleString('zh-TW');
+ let mapImg='';try{mapImg=document.getElementById('mapCanvas').toDataURL('image/png');}catch(e){}
+ const rows=parcels.map((x,i)=>'<tr><td>第'+(i+1)+'筆</td><td>'+escHtml(sectionLabel(x))+' '+escHtml(x.id)+' 地號</td><td>'+escHtml(x.zone)+'</td><td>'+escHtml(publicFacilityText(x))+'</td><td>'
+  +(x.groupAreaId?'個別面積待謄本確認':(x.ping?x.ping.toFixed(2)+' 坪':'面積待填'))+'</td><td>'+(x.include?'算進分析':'只看資訊')+'</td></tr>').join('');
+ const alerts=mc.alerts.length?mc.alerts.map(a=>'<li>'+escHtml(a.text)+'</li>').join(''):'<li>無合併計算提醒。</li>';
+ const html='<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+  +'<title>'+escHtml(proj.name)+'－找地好靈通土地調查分析報告</title>'
+  +'<style>body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;max-width:820px;margin:0 auto;padding:20px;line-height:1.6;color:#1c2b26}h1{color:#14532d}h2{color:#14532d;border-bottom:2px solid #bbf7d0;padding-bottom:4px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dbe4df;padding:8px;text-align:left}th{background:#f0fdf4}pre{white-space:pre-wrap;font-family:inherit;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px}img{max-width:100%;border:2px solid #14532d;border-radius:12px}.note{color:#5a6b63;font-size:14px}</style></head><body>'
+  +'<h1>'+escHtml(proj.name)+'－找地好靈通土地調查分析報告</h1>'
+  +'<p class="note">產生日期：'+escHtml(dateStr)+'。本報告為前期調查試算，正式分區、面積與量體以政府核發證明、謄本與建築師核算為準。</p>'
+  +'<h2>標的</h2><p>共 '+t.total+' 筆（算進分析 '+t.inc+' 筆、只看資訊 '+t.ref+' 筆），跨 '+t.sections+' 個地段；加總面積 '+(t.inc?escHtml(areaText(parcels.filter(x=>x.include))):'未加總')+'。系統依地籍輪廓判讀：'+escHtml(adjacencyText(adjacencyGroups(parcels.filter(x=>x.include))))+'。</p>'
+  +'<table><thead><tr><th>編號</th><th>地段地號</th><th>分區</th><th>公共設施用地別</th><th>面積</th><th>用途</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +'<h2>套繪資訊</h2><p>圖層：'+escHtml(LAYER_NAMES[mapLayer]||mapLayer)+'。'
+  +(parcels.some(x=>x.groupAreaId)?'內湖標的底圖來源：使用者提供之政府分區套繪截圖（臺北市土地使用分區地圖，綠框斜線為 552／566／553，住3，旁西湖工商）；基地共計 491 平方公尺（148.5275 坪），個別面積待謄本確認。':'正式版接政府地籍／都市計畫圖層套繪。')
+  +'</p>'+(mapImg?'<img src="'+mapImg+'" alt="圈選範圍套繪圖">':'')
+  +'<h2>提醒</h2><ul>'+alerts+'</ul>'
+  +'<h2>17 項檢核</h2><pre>'+escHtml(stripTags(document.getElementById('checklist').innerHTML))+'</pre>'
+  +'<h2>坪效評估</h2><pre>'+escHtml(stripTags(document.getElementById('zoneTable').innerHTML))+'</pre>'
+  +'<pre>'+escHtml(stripTags(document.getElementById('results').innerHTML))+'</pre>'
+  +'<h2>地下室與車位</h2><p>地下 '+bs.floors+' 層 × 每層 '+bs.floorPing.toFixed(2)+' 坪 ＝ 地下總面積約 '+bs.totalPing.toFixed(1)+' 坪；以每車位含車道 '+bs.perPing+' 坪假設估算，約 '+bs.spaces+' 位車位（假設估算，非法定車位數，法定停車需求依都市計畫土地管制規則／建築技術規則確認）。'
+  +(mode==='dev'?'車位銷售收入 '+fmt(bs.parkingRev)+' 萬（'+bs.spaces+' 位 × '+bs.price+' 萬／位'+(bs.price<=0?'，⚠️單價待填，總銷未含車位收入、不完整':'')+'）；地下營造成本 '+fmt(bs.basementCost)+' 萬'+(bs.totalPing>0&&bs.build<=0?'（⚠️地下造價待填，總成本不完整）':'')+'。':'建築師版不顯示金額。')
+  +'</p><pre>'+escHtml(stripTags(document.getElementById('basementSummary').innerHTML))+'</pre>'
+  +'<h2>方案比較</h2><pre>方案 A：'+escHtml(stripTags(document.getElementById('resA').innerHTML))+'\n方案 B：'+escHtml(stripTags(document.getElementById('resB').innerHTML))+'</pre>'
+  +'<p class="note">資料來源：使用者查詢與提供資料、政府公開資訊連結查核；示範參數與假設已於各段標明。獎勵適用與上限、免計容積逐層檢核，實際以都市計畫土地管制規則與主管機關核定、建築師簽證與建照為準。</p>'
+  +'</body></html>';
+ downloadBlob(html,safeFilename(proj.name)+'-土地分析報告.html','text/html;charset=utf-8');
+ saveToast('✅ 報告已下載：「'+proj.name+'」，用瀏覽器打開就能看，也可傳給別人。');}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+['inArea','inFar','inBcr'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{manualOverride=true;calc();}));
+document.getElementById('today').textContent=new Date().toLocaleDateString('zh-TW');
+document.getElementById('qSearch').addEventListener('input',renderQuery);
+document.getElementById('foldMap').addEventListener('toggle',e=>{if(e.target.open)setTimeout(renderMap,50);});
+setFormLocation('臺北市','大安區','仁愛段','三小段');
+document.getElementById('fLot').value='';
+renderQuery();renderParcels();calc();renderSaveList();setUserMode(userMode,'step1');
+</script>
+</body>
+</html>
