@@ -1202,17 +1202,21 @@ function renderMap(){
   });
   const pts=rings.flat().map(tx);
   const cx=pts.reduce((a,pt)=>a+pt[0],0)/pts.length,cy=pts.reduce((a,pt)=>a+pt[1],0)/pts.length;
-  if(o){
-   const label='第'+o.no+'筆 '+x.id+' 地號';
-   ctx.font='bold 24px sans-serif';const tw=ctx.measureText(label).width+28;
-   const bx=Math.max(8,Math.min(W-tw-8,cx-tw/2)),by=Math.max(8,Math.min(H-50,cy-21));
-   ctx.fillStyle=o.include?'#16a34a':'#57534e';
-   ctx.beginPath();ctx.roundRect(bx,by,tw,42,21);ctx.fill();
-   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(label,bx+tw/2,by+29);ctx.textAlign='left';
-  }else{
-   ctx.font='bold 20px sans-serif';ctx.textAlign='center';
-   ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(x.id,cx,cy);
-   ctx.fillStyle='#334155';ctx.fillText(x.id,cx,cy);ctx.textAlign='left';
+  {
+   const qIdx=lastQueryResults.findIndex(y=>y.uid===x.uid);
+   const no=o?o.no:(qIdx>=0?qIdx+1:1);
+   const sqm=x.areaSqm||x.manualSqm||(x.ping?x.ping/0.3025:0);
+   const lines=['第'+no+'筆 '+x.id+' 地號',(x.zone||'分區待查')+(sqm?'｜'+sqm.toFixed(2)+'㎡':'')+(x.ping?'（'+x.ping.toFixed(2)+'坪）':'')];
+   ctx.font='bold 23px sans-serif';
+   const tw=Math.max(...lines.map(t=>ctx.measureText(t).width))+32,th=72;
+   const bx=Math.max(8,Math.min(W-tw-8,cx-tw/2)),by=Math.max(8,Math.min(H-th-8,cy-th/2));
+   ctx.fillStyle=o&&!o.include?'rgba(87,83,78,.95)':'rgba(22,101,52,.95)';
+   ctx.strokeStyle='#fff';ctx.lineWidth=3;
+   ctx.beginPath();ctx.roundRect(bx,by,tw,th,14);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#fff';ctx.textAlign='center';
+   ctx.fillText(lines[0],bx+tw/2,by+29);
+   ctx.font='bold 20px sans-serif';ctx.fillText(lines[1],bx+tw/2,by+58);
+   ctx.textAlign='left';
   }
  });
  ctx.font='bold 23px sans-serif';
@@ -1244,7 +1248,7 @@ function downloadShot(){
  ctx.fillText(t.inc?'已選算進分析 '+t.inc+' 筆，加總面積 '+areaText(parcels.filter(x=>x.include)):'尚未勾選算進分析，未加總',40,145+imgH+48);
  let shotY=145+imgH+82;
  if(neihuAllIn(parcels.filter(x=>x.include))){ctx.font='26px sans-serif';ctx.fillStyle='#14532d';
-  ctx.fillText('標的：內湖區西湖段一小段 552、566、553 地號・住3・基地 491 平方公尺（148.5275 坪）',40,shotY);shotY+=34;}
+  ctx.fillText('標的：士林區三玉段五小段 276 地號・住3・381.05 平方公尺（115.27 坪）',40,shotY);shotY+=34;}
  ctx.font='26px sans-serif';ctx.fillStyle='#374151';
  const groupLines=sectionGroups().map(g=>g.label+'：'+g.items.map(it=>'第'+(it.index+1)+'筆 '+it.x.id+'地號'+(it.x.include?'':'（只看）')).join('、'));
  if(!groupLines.length)ctx.fillText('尚未選地',40,shotY);
