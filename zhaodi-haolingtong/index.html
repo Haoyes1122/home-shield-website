@@ -150,14 +150,14 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <header>
 <div class="brand"><svg class="brandLogo" aria-label="找地好靈通標誌" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc"> <defs> <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#0b2e3d"/> <stop offset="1" stop-color="#0f766e"/> </linearGradient> <linearGradient id="logoPin" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#f2d67c"/> <stop offset="1" stop-color="#c9a227"/> </linearGradient> </defs> <rect width="64" height="64" rx="14" fill="url(#logoBg)"/> <!-- 土地格線 --> <path d="M5 43 L20 38 L31 42 L45 37 M10 58 L17 40 L15 25 M31 58 L31 42 L36 29 M5 30 L15 25 L27 29 L43 23" fill="none" stroke="#e8c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".28"/> <!-- 定位標記 --> <path d="M25 5.5c6.6 0 11.8 5.1 11.8 11.5 0 8.4-11.8 20-11.8 20S13.2 25.4 13.2 17C13.2 10.6 18.4 5.5 25 5.5Z" fill="url(#logoPin)" stroke="#fff3c4" stroke-width="1.6" stroke-linejoin="round"/> <circle cx="25" cy="17" r="4.8" fill="#0b2e3d"/> <circle cx="25" cy="17" r="2" fill="#ffffff"/> <!-- 點選波紋 --> <path d="M31.5 31.5a7 7 0 0 1 5 5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".95"/> <path d="M34.5 27.5a11.5 11.5 0 0 1 7.5 8" fill="none" stroke="#e8c766" stroke-width="2.2" stroke-linecap="round" opacity=".9"/> <!-- 手指點選：食指朝上點向定位標記，握拳與手腕在右下 --> <path d="M42.2 27.2c2.9 0 4.9 2.2 4.9 5.2v8.7c1.7-1.3 4.4-.7 5.6 1.3 1.6-1.1 4-.4 4.9 1.6 1.5-.6 3.5.4 4 2.2l1.4 17.8H37.2l-1.7-11.2c-.4-2.9.7-5.6 2.9-7.2V32.4c0-3 1.7-5.2 3.8-5.2Z" fill="#f4c7a1" stroke="#0b2e3d" stroke-width="2.2" stroke-linejoin="round"/> <!-- 拇指 --> <path d="M38.4 45.6c-3.8-.8-6.4 1-6.8 3.7-.4 3 2 5.4 5.8 6.1l2.3.4-1.3-10.2Z" fill="#f4c7a1" stroke="#0b2e3d" stroke-width="2.2" stroke-linejoin="round"/> <!-- 指甲與關節線，小尺寸仍保留手指辨識 --> <ellipse cx="42.4" cy="32.2" rx="2.5" ry="3.3" fill="#fff7ed" opacity=".92"/> <path d="M39.2 39.2h6.4M47.2 43.5v6.2M53 45.2v5.8" fill="none" stroke="#b7794c" stroke-width="1.7" stroke-linecap="round"/> </svg><div class="brandText"><h1>找地好靈通</h1><p class="subtitle">土地整合查詢與坪效分析</p></div></div>
 <p class="trustLine">政府資訊整合，平台輕鬆搞定，讓你省時不費力，簡單看得懂！</p>
-<p id="modeIntro">新手小白先初步查詢：查土地、看位置／面積／分區／公設、地圖套繪與白話檢核。需要坪效、利潤、方案與存檔，再點旁邊「專業版」展開。</p>
+<p id="modeIntro">新手小白先初步查詢：查土地、看位置／面積／分區／公設、地圖套繪與白話檢核。想留著慢慢看，小白版裡就有存檔連結（只存小白資訊）；需要坪效、利潤、方案分析，再點旁邊「專業版」展開（專業存檔會連同小白資訊一起存）。</p>
 </header>
 <main>
 <div class="modeSwitch" role="group" aria-label="使用模式">
-<button id="userModeBeginner" class="on" onclick="setUserMode('beginner')"><b>🌱 小白版</b><small>初步查詢<br>位置・面積・分區・公設・地圖</small></button>
-<button id="userModePro" onclick="setUserMode('pro')"><b>🏗️ 專業版</b><small>完整分析<br>坪效・地下車位・方案・存檔報告</small></button>
+<button id="userModeBeginner" class="on" onclick="setUserMode('beginner')"><b>🌱 小白版</b><small>初步查詢<br>位置・面積・分區・公設・地圖・存資訊</small></button>
+<button id="userModePro" onclick="setUserMode('pro')"><b>🏗️ 專業版</b><small>完整分析<br>坪效・地下車位・方案・完整存檔</small></button>
 </div>
-<div class="modeNote" id="modeNote">🌱 <b>小白版：</b>先查土地、看條件就好；坪效利潤、方案比較與存檔進階功能先隱藏，資料不會消失，點旁邊「專業版」就展開。</div>
+<div class="modeNote" id="modeNote">🌱 <b>小白版：</b>先查土地、看條件就好；想留著就在小白版裡按存檔連結，只存位置／面積／分區／地圖／實價等資訊，不存坪效利潤。專業分析點旁邊「專業版」展開。</div>
 <div class="iconLegend" aria-label="圖示說明"><span class="gov">🏛️ 政府連結</span><span>點了去政府系統看／驗證</span><span class="ours">✨ 我們整合</span><span>找地好靈通幫你整理好的資料與分析</span></div>
 <nav class="stepnav" id="stepNav">
 <button data-step="step1" onclick="goStep('step1')"><small>步驟1</small>查土地</button>
@@ -171,6 +171,13 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <span class="progress" data-progress="1">步驟 1/2</span><h2><span class="no">1</span>查土地</h2>
 <p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時小白版先放入士林範例讓你看懂流程；要查自己的地，按「清除全部／新專案」或直接改查詢條件。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
 <div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
+<div class="beginner-only" id="beginnerSaveBox" style="background:#fffbeb;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0">
+<b>✨ 💾 想留著慢慢看？在小白版就能存</b>
+<p class="hint" style="margin:8px 0">小白存檔只存你看得懂的資訊：位置、面積、分區、公設、地圖標註、實價登錄比較與政府驗證連結。<b>不會存</b>坪效、利潤、地下車位、方案這些專業分析，對你沒用的不塞給你。存在這台裝置，不收費。</p>
+<button class="bigbtn on" style="width:100%" onclick="saveProject('beginner')">💾 存小白資訊（只存資訊）</button>
+<div class="toast" id="beginnerSaveToast"></div>
+<div id="beginnerSaveList" style="margin-top:10px"></div>
+</div>
 <details class="fold" open id="foldMap"><summary>✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）（點此收合／展開）</summary>
 <p class="hint">臺北市查詢地筆會用臺北市政府圖層即時套繪：都市計畫分區、建物街道或2025年正射影像，疊上政府地籍圖與勾選範圍。勾選後編號就是第1筆、第2筆；灰色虛線框＝只看資訊。政府圖層載入失敗時只顯示白底真實地籍輪廓，不用假底圖。截圖可以下載存手機或傳給別人看。</p>
 <div class="row">
@@ -252,6 +259,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <button class="nextbtn pro-only" onclick="goStep('step3')">下一步：算坪效 →</button>
 <button class="nextbtn beginner-only" onclick="setUserMode('pro','step3')">🏗️ 我要進階分析：點專業版展開坪效 →</button>
 <p class="note beginner-only">新手初步查詢到這裡就完成：位置、面積、分區、公設、地圖套繪與 17 項白話檢核都看得到。已查資料會保留。</p>
+<button class="bigbtn beginner-only" style="width:100%" onclick="saveProject('beginner')">💾 存小白資訊（只存資訊，不存專業分析）</button>
 </section>
 
 <section class="step pro-only" id="step3">
@@ -327,19 +335,19 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 </section>
 
 <section class="step pro-only" id="step5">
-<span class="progress" data-progress="5">步驟 5/5</span><h2><span class="no">5</span>存檔保留</h2>
-<p class="hint">查完記得存檔；下次開啟先是空白新專案，要用舊專案再到下面「我的存檔」按開啟，不會被上次存檔綁住。按第 1 步「清除全部／新專案」可清掉目前畫面與上次載入紀錄（存檔清單本身保留，要刪存檔在清單按刪除）。<b>存檔費用獨立計算</b>：查詢的當天權限是一筆，雲端存檔保留是另一筆，兩邊不綁。存在這台裝置、匯出檔案與下載報告不收費；要換手機，就用「匯出檔案」把專案檔傳過去，再「匯入檔案」讀回來。</p>
+<span class="progress" data-progress="5">步驟 5/5</span><h2><span class="no">5</span>專業存檔保留（連同小白資訊一起存）</h2>
+<p class="hint">專業版存檔是完整存檔：小白資訊（位置／面積／分區／地圖／實價）連同坪效、地下車位、方案分析一起存，開啟後兩邊都在。小白版自己的存檔只存資訊、不含專業分析，兩種存檔分開、不會互相覆蓋。查完記得存檔；下次開啟先是空白新專案，要用舊專案再到下面「我的存檔」按開啟，不會被上次存檔綁住。按第 1 步「清除全部／新專案」可清掉目前畫面與上次載入紀錄（存檔清單本身保留，要刪存檔在清單按刪除）。<b>存檔費用獨立計算</b>：查詢的當天權限是一筆，雲端存檔保留是另一筆，兩邊不綁。存在這台裝置、匯出檔案與下載報告不收費；要換手機，就用「匯出檔案」把專案檔傳過去，再「匯入檔案」讀回來。</p>
 <label>專案名稱<span class="plain">幫這塊地取個名字，之後比較好找</span></label>
 <input id="projectName" type="text" value="" placeholder="例如：大安仁愛段100">
 <div class="toast" id="saveToast"></div>
-<button class="nextbtn" onclick="saveProject()">💾 存檔（存在這台裝置）</button>
+<button class="nextbtn" onclick="saveProject('pro')">💾 專業完整存檔（連同小白資訊一起存）</button>
 <div class="row" style="margin-top:10px">
 <button class="bigbtn" onclick="exportProject()">⬇️ 匯出檔案</button>
 <button class="bigbtn" onclick="document.getElementById('importFile').click()">⬆️ 匯入檔案</button>
 </div>
 <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importProject(this)">
 <button class="bigbtn" onclick="downloadReport()">📄 下載報告（HTML）</button>
-<p class="note">匯出的是 JSON 專案檔（勾選地筆、算進／只看、坪效參數、地下車位、方案都包在裡面）；報告是給人看的 HTML，含標的、套繪資訊、17 項檢核、坪效、地下車位與提醒，可傳給別人或印出來。</p>
+<p class="note">匯出的是 JSON 專案檔（專業版匯出含小白資訊＋坪效參數、地下車位、方案；小白存檔匯出只有資訊）；報告是給人看的 HTML，含標的、套繪資訊、17 項檢核、坪效、地下車位與提醒，可傳給別人或印出來。</p>
 <div style="border:2px dashed #94a3b8;border-radius:12px;padding:14px;margin-top:14px;background:#f8fafc">
 <h3 style="margin:0 0 8px">☁️ 雲端存檔（獨立計費）</h3>
 <p class="note" style="margin:0 0 10px">雲端不用自己建，正式版租現成雲端儲存（例如 Cloudflare，量小幾乎不用錢、用戶多再小額擴充）。雲端存檔和查詢權限分開收：查完想長期保留、換裝置也能開，才付存檔費；不想留就不付。示範價格（待定案）：一個專案 30 元，或月費 99 元雲端保留。</p>
@@ -350,7 +358,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <p class="note" id="cloudPlanNote">先選方案再按雲端存檔。價格待定案；正式版 LINE 登入辨識帳號、LINE Pay 公司商家收款、電子發票，付款成功才上傳雲端。現在示範不登入、不收款、不上傳。</p>
 <button class="bigbtn" style="width:100%" onclick="cloudArchiveDemo()">☁️ 雲端存檔（示範，不真的收款）</button>
 </div>
-<h3 style="margin:16px 0 10px">我的存檔</h3>
+<h3 style="margin:16px 0 10px">我的存檔（🌱 小白資訊／🏗️ 專業完整）</h3>
 <div id="saveList"></div>
 <button class="prevbtn" onclick="goStep('step4')">← 上一步：比方案</button>
 </section>
@@ -1361,10 +1369,10 @@ function setUserMode(m,targetStep){
  document.getElementById('userModePro').classList.toggle('on',userMode==='pro');
  document.getElementById('modeIntro').textContent=userMode==='pro'
   ?'專業人士完整分析：查土地 → 看條件 → 算坪效與地下車位 → 比方案 → 存檔報告，詳細資訊一次整合。'
-  :'新手小白先初步查詢：查土地、看位置／面積／分區／公設、地圖套繪與白話檢核。需要坪效、利潤、方案與存檔，再點旁邊「專業版」展開。';
+  :'新手小白先初步查詢：查土地、看位置／面積／分區／公設、地圖套繪與白話檢核。想留著小白版裡就能存資訊；需要坪效、利潤、方案分析，再點旁邊「專業版」展開。';
  document.getElementById('modeNote').innerHTML=userMode==='pro'
-  ?'🏗️ <b>專業版：</b>完整坪效分析、地下室與車位、方案比較、存檔與報告都已開啟；已查土地與參數保留。'
-  :'🌱 <b>小白版：</b>先查土地、看條件就好；坪效利潤、方案比較與存檔進階功能先隱藏，資料不會消失，點旁邊「專業版」就展開。';
+  ?'🏗️ <b>專業版：</b>完整坪效分析、地下室與車位、方案比較都已開啟；專業存檔會連同小白資訊一起存。已查土地與參數保留。'
+  :'🌱 <b>小白版：</b>先查土地、看條件就好；小白版裡有存檔連結，只存資訊不存專業分析。坪效利潤、方案比較點旁邊「專業版」展開。';
  document.querySelectorAll('[data-progress]').forEach(el=>{
   const n=el.dataset.progress;
   el.textContent='步驟 '+n+'/'+(userMode==='pro'?'5':'2');});
@@ -1416,7 +1424,7 @@ function loadCase(c){
   document.getElementById('caseNeihu').classList.toggle('on',c==='neihu');
   document.getElementById('caseA').classList.toggle('on',c==='shilin');
   document.getElementById('caseB').classList.toggle('on',c==='bali');
-  if(c==='neihu'){manualOverride=false;confirmed=false;currentProjectId=null;queryLoading=false;
+  if(c==='neihu'){manualOverride=false;confirmed=false;currentProjectId=null;currentSaveScope=null;queryLoading=false;
     document.getElementById('caseCompare').style.display='block';
     queryMessage='✅ 已載入士林範例：臺北市士林區三玉段五小段 276 地號，第三種住宅區，381.05 平方公尺（115.27 坪），已勾選。要查自己的地，按「清除全部／新專案」或直接改查詢條件。';
     parcels=QUERY_DEMO.filter(x=>x.id==='276').map(x=>{x.include=true;return x;});lastQueryResults=parcels.slice();
@@ -1576,30 +1584,32 @@ function compare(){
 // ===== 第5步：存檔保留（localStorage＋匯出/匯入JSON＋下載報告）=====
 const SAVE_KEY='landSystemProjects.v1', LAST_KEY='landSystemLastProjectId.v1';
 const SAVE_INPUT_IDS=['inArea','inFar','inBonus','inTransfer','inBcr','inMech','inLift','inPublic','inPrice','inBuild','inLand','inBaseFloors','inBaseFloorPing','inParkingPing','inParkingPrice','inBaseBuild','aBonus','aPublic','aPrice','bBonus','bPublic','bPrice'];
-let currentProjectId=null;
+let currentProjectId=null;let currentSaveScope=null;
 function escHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function cloneParcel(x){return{uid:x.uid,id:x.id,lot:x.lot,county:x.county||'',district:x.district||'',section:x.section||'',sub:x.sub||'',ping:x.ping||0,areaSqm:x.areaSqm||0,manualSqm:x.manualSqm||0,zone:x.zone||'',zoneNote:x.zoneNote||'',zoneShares:x.zoneShares||[],pending:!!x.pending,govZone:!!x.govZone,queryError:x.queryError||'',sectcode:x.sectcode||'',zonemap:x.zonemap||'',groupAreaId:x.groupAreaId||'',geometrySource:x.geometrySource||'',polygon:x.polygon||null,rawRing:x.rawRing||null,rawRings:x.rawRings||null,labelPt:x.labelPt||null,include:!!x.include,suggest:!!x.suggest};}
 function defaultProjectName(){
  if(parcels.length){const g=sectionGroups()[0];const ids=parcels.map(x=>x.id).join('、');
   return ((g?g.short:'')+ids).slice(0,40)||'土地專案';}
  return '土地專案';}
-function collectProject(name){
- const inputs={};SAVE_INPUT_IDS.forEach(id=>{const el=document.getElementById(id);inputs[id]=el?el.value:'';});
+function collectProject(name,scope){
+ scope=(scope==='beginner')?'beginner':'pro';
+ const inputs={};if(scope==='pro')SAVE_INPUT_IDS.forEach(id=>{const el=document.getElementById(id);inputs[id]=el?el.value:'';});
  const t=parcelTotals();
- return{app:'land-system-prototype',version:1,
-  id:currentProjectId||('p'+Date.now()),name:(name||'').trim()||defaultProjectName(),
+ return{app:'land-system-prototype',version:2,saveScope:scope,
+  id:(currentProjectId&&currentSaveScope===scope)?currentProjectId:('p'+Date.now()+scope),
+  name:(name||'').trim()||(defaultProjectName()+(scope==='beginner'?'（小白資訊）':'')),
   savedAt:new Date().toISOString(),
   parcels:parcels.map(cloneParcel),
   queryResults:lastQueryResults.map(cloneParcel),lastQueryText:lastQueryText,
   lastQueryOverflow:lastQueryOverflow,lastQueryBlankUnknown:lastQueryBlankUnknown,
   form:{county:document.getElementById('fCounty').value,district:fieldVal('District'),section:fieldVal('Section'),sub:fieldVal('Sub'),
    lot:document.getElementById('fLot').value,qSearch:document.getElementById('qSearch').value},
-  inputs:inputs,realPriceRows:realPriceRows,mode:mode,userMode:userMode,mapLayer:mapLayer,manualOverride:manualOverride,confirmed:confirmed,
+  inputs:inputs,realPriceRows:realPriceRows,mode:scope==='pro'?mode:null,userMode:scope==='beginner'?'beginner':'pro',mapLayer:mapLayer,manualOverride:scope==='pro'?manualOverride:false,confirmed:scope==='pro'?confirmed:false,
   summary:{total:t.total,inc:t.inc,ref:t.ref,ping:t.ping,areaText:t.inc?areaText(parcels.filter(x=>x.include)):'未加總'}};}
 function loadSaves(){try{const a=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
 function storeSaves(a){localStorage.setItem(SAVE_KEY,JSON.stringify(a));}
-function saveToast(msg){const el=document.getElementById('saveToast');if(!el)return;el.textContent=msg;el.style.display='block';
- clearTimeout(saveToast._t);saveToast._t=setTimeout(()=>{el.style.display='none';},6000);}
+function saveToast(msg){['saveToast','beginnerSaveToast'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=msg;el.style.display='block';}});
+ clearTimeout(saveToast._t);saveToast._t=setTimeout(()=>{['saveToast','beginnerSaveToast'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});},6000);}
 let cloudPlan='project';
 function selectCloudPlan(plan){cloudPlan=plan==='month'?'month':'project';
  document.getElementById('cloudPlanProject').classList.toggle('on',cloudPlan==='project');
@@ -1607,27 +1617,43 @@ function selectCloudPlan(plan){cloudPlan=plan==='month'?'month':'project';
  document.getElementById('cloudPlanNote').textContent=cloudPlan==='month'
   ?'已選月費 99 元（示範，待定案）：正式版一個月內雲端保留多個專案、換裝置登入開啟。現在不收款、不上傳。'
   :'已選單專案 30 元（示範，待定案）：正式版只保留這一個專案到雲端、換裝置登入開啟。現在不收款、不上傳。';}
-function cloudArchiveDemo(){const proj=saveProject();if(!proj)return;
+function cloudArchiveDemo(){const proj=saveProject('pro');if(!proj)return;
  saveToast('☁️ 雲端存檔示範：已先存在這台裝置「'+proj.name+'」，方案 '+(cloudPlan==='month'?'月費 99 元':'單專案 30 元')+'（示範，待定案）。正式版流程：LINE 登入 → LINE Pay 公司商家付款 → 電子發票 → 上傳雲端。現在不登入、不真的收款、也不會上傳；換裝置請先用匯出檔案。');}
-function saveProject(){
+function saveProject(scope){
+ scope=(scope==='beginner'||(!scope&&userMode==='beginner'))?'beginner':'pro';
  const name=document.getElementById('projectName').value;
- const proj=collectProject(name);
+ const proj=collectProject(name,scope);
  const saves=loadSaves();const i=saves.findIndex(x=>x.id===proj.id);
  if(i>=0)saves[i]=proj;else saves.unshift(proj);
  try{storeSaves(saves);localStorage.setItem(LAST_KEY,proj.id);}
  catch(e){saveToast('⚠️ 存檔失敗：瀏覽器空間不足或不允許存檔。請改用「匯出檔案」保留。');return null;}
- currentProjectId=proj.id;document.getElementById('projectName').value=proj.name;
+ currentProjectId=proj.id;currentSaveScope=scope;document.getElementById('projectName').value=proj.name;
  renderSaveList();
- saveToast('✅ 已存檔：「'+proj.name+'」（'+proj.summary.total+' 筆，算進分析 '+proj.summary.inc+' 筆，'+proj.summary.areaText+'）。下次開啟先是空白，要用再到存檔清單按開啟。');
+ saveToast(scope==='beginner'?('✅ 已存小白資訊：「'+proj.name+'」（'+proj.summary.total+' 筆，'+proj.summary.areaText+'）。只存位置／面積／分區／地圖／實價，不含坪效利潤等專業分析。下次在小白版存檔清單按開啟。'):('✅ 已專業完整存檔：「'+proj.name+'」（'+proj.summary.total+' 筆，算進分析 '+proj.summary.inc+' 筆，'+proj.summary.areaText+'）。小白資訊連同坪效／車位／方案一起存。下次開啟先是空白，要用再到存檔清單按開啟。'));
  return proj;}
+function saveScopeOf(p){return p&&p.saveScope==='beginner'?'beginner':'pro';}
+function saveScopeLabel(p){return saveScopeOf(p)==='beginner'?'🌱 小白資訊（只存資訊）':'🏗️ 專業完整（連同小白資訊）';}
+function renderBeginnerSaveList(){
+ const el=document.getElementById('beginnerSaveList');if(!el)return;
+ const saves=loadSaves().filter(p=>saveScopeOf(p)==='beginner');
+ if(!saves.length){el.innerHTML='<p class="hint" style="margin:6px 0">還沒有小白存檔。查好後按上面「存小白資訊」就會出現在這裡。</p>';return;}
+ el.innerHTML='<b>我的小白存檔</b>'+saves.map(p=>{
+  const d=p.savedAt?new Date(p.savedAt).toLocaleString('zh-TW'):'';
+  const sm=p.summary||{};
+  return '<div class="saveitem"><b>'+escHtml(p.name||'未命名')+'</b>'
+   +'<small>'+escHtml(d)+'・共 '+(sm.total||0)+' 筆・總面積 '+escHtml(sm.areaText||'—')+'・只存資訊</small>'
+   +'<div class="row"><button onclick="openProject(\''+p.id+'\')">開啟</button>'
+   +'<button onclick="exportSavedProject(\''+p.id+'\')">匯出</button>'
+   +'<button class="del" onclick="deleteProject(\''+p.id+'\')">刪除</button></div></div>';}).join('');}
 function renderSaveList(){
+ renderBeginnerSaveList();
  const el=document.getElementById('saveList');if(!el)return;
  const saves=loadSaves();
- if(!saves.length){el.innerHTML='<p class="hint">還沒有存檔。查好土地、算好坪效後，按上面「存檔」就會出現在這裡。</p>';return;}
+ if(!saves.length){el.innerHTML='<p class="hint">還沒有存檔。查好土地、算好坪效後，按上面「專業完整存檔」就會出現在這裡；小白資訊存檔在小白版裡。</p>';return;}
  el.innerHTML=saves.map(p=>{
   const d=p.savedAt?new Date(p.savedAt).toLocaleString('zh-TW'):'';
   const sm=p.summary||{};
-  return '<div class="saveitem"><b>'+escHtml(p.name||'未命名專案')+'</b>'
+  return '<div class="saveitem"><b>'+escHtml(p.name||'未命名專案')+'</b> <span class="pendingtag">'+saveScopeLabel(p)+'</span>'
    +'<small>'+escHtml(d)+'・共 '+(sm.total||0)+' 筆（算進分析 '+(sm.inc||0)+' 筆、只看 '+(sm.ref||0)+' 筆）・總面積 '+escHtml(sm.areaText||'—')+'</small>'
    +'<div class="row"><button onclick="openProject(\''+p.id+'\')">開啟</button>'
    +'<button onclick="duplicateProject(\''+p.id+'\')">複製</button>'
@@ -1642,7 +1668,7 @@ function restoreParcel(o){
  return x;}
 function applyProject(p){
  if(!p||!Array.isArray(p.parcels))throw new Error('專案檔格式不對');
- currentProjectId=p.id||null;
+ currentProjectId=p.id||null;currentSaveScope=saveScopeOf(p);
  parcels=p.parcels.map(restoreParcel);
  lastQueryResults=(Array.isArray(p.queryResults)?p.queryResults:p.parcels).map(restoreParcel);
   queryLoading=false;queryMessage='✅ 已開啟存檔：「'+(p.name||'')+'」。要重來按第 1 步「清除全部／新專案」。';
@@ -1652,18 +1678,19 @@ function applyProject(p){
  if(p.form){try{setFormLocation(p.form.county||'臺北市',p.form.district||'',p.form.section||'',p.form.sub||'');}catch(e){}
   document.getElementById('fLot').value=p.form.lot||'';
   document.getElementById('qSearch').value=p.form.qSearch||'';}
- if(p.inputs)SAVE_INPUT_IDS.forEach(id=>{if(p.inputs[id]!==undefined)document.getElementById(id).value=p.inputs[id];});
+ if(saveScopeOf(p)==='beginner'){SAVE_INPUT_IDS.forEach(id=>{const el=document.getElementById(id);if(el)el.value=el.defaultValue;});}
+ else if(p.inputs)SAVE_INPUT_IDS.forEach(id=>{if(p.inputs[id]!==undefined)document.getElementById(id).value=p.inputs[id];});
  document.getElementById('projectName').value=p.name||defaultProjectName();
  if(p.mapLayer&&typeof setLayer==='function')setLayer(p.mapLayer);
  renderQuery();renderParcels();
- if(p.userMode)setUserMode(p.userMode,'step1');
- setMode(p.mode==='dev'?'dev':'arch'); // 內含 calc()
+ setUserMode(saveScopeOf(p)==='beginner'?'beginner':(p.userMode||'pro'),'step1');
+ setMode(saveScopeOf(p)==='beginner'?'arch':(p.mode==='dev'?'dev':'arch')); // 內含 calc()
  renderSaveList();}
 function openProject(id){
  const p=loadSaves().find(x=>x.id===id);if(!p)return;
  try{applyProject(JSON.parse(JSON.stringify(p)));
   localStorage.setItem(LAST_KEY,id);
-  saveToast('✅ 已開啟存檔：「'+(p.name||'')+'」。');
+  saveToast('✅ 已開啟'+(saveScopeOf(p)==='beginner'?'小白資訊存檔（只含資訊）':'專業完整存檔（連同小白資訊）')+'：「'+(p.name||'')+'」。');
   goStep('step1');}
  catch(e){saveToast('⚠️ 開啟失敗：存檔資料有問題。');}}
 function deleteProject(id){
@@ -1671,7 +1698,7 @@ function deleteProject(id){
  if(p&&!confirm('確定刪除存檔「'+(p.name||'')+'」嗎？刪掉就找不回來（匯出過的檔案不受影響）。'))return;
  storeSaves(saves.filter(x=>x.id!==id));
  if(localStorage.getItem(LAST_KEY)===id)localStorage.removeItem(LAST_KEY);
- if(currentProjectId===id)currentProjectId=null;
+ if(currentProjectId===id){currentProjectId=null;currentSaveScope=null;}
  renderSaveList();saveToast('已刪除存檔。');}
 function duplicateProject(id){
  const saves=loadSaves();const p=saves.find(x=>x.id===id);if(!p)return;
@@ -1686,12 +1713,12 @@ function downloadBlob(content,filename,type){
  setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 function safeFilename(n){return String(n||'土地專案').replace(/[\\/:*?"<>|]/g,'_').slice(0,60);}
 function exportProject(){
- const proj=saveProject();if(!proj)return;
- downloadBlob(JSON.stringify(proj,null,2),safeFilename(proj.name)+'-土地專案.json','application/json;charset=utf-8');
+ const proj=saveProject(userMode==='beginner'?'beginner':'pro');if(!proj)return;
+ downloadBlob(JSON.stringify(proj,null,2),safeFilename(proj.name)+(proj.saveScope==='beginner'?'-小白資訊.json':'-土地專案.json'),'application/json;charset=utf-8');
  saveToast('✅ 已匯出專案檔：「'+proj.name+'」。換手機時用「匯入檔案」讀回來。');}
 function exportSavedProject(id){
  const p=loadSaves().find(x=>x.id===id);if(!p)return;
- downloadBlob(JSON.stringify(p,null,2),safeFilename(p.name)+'-土地專案.json','application/json;charset=utf-8');}
+ downloadBlob(JSON.stringify(p,null,2),safeFilename(p.name)+(saveScopeOf(p)==='beginner'?'-小白資訊.json':'-土地專案.json'),'application/json;charset=utf-8');}
 function importProject(input){
  const f=input.files&&input.files[0];if(!f)return;
  const reader=new FileReader();
@@ -1710,7 +1737,7 @@ function importProject(input){
  reader.readAsText(f);}
 function stripTags(html){const d=document.createElement('div');d.innerHTML=html||'';return d.textContent.replace(/\n{3,}/g,'\n\n').trim();}
 function downloadReport(){
- const proj=collectProject(document.getElementById('projectName').value);
+ const proj=collectProject(document.getElementById('projectName').value,'pro');
  const t=parcelTotals();const mc=mergeCheck();const bs=basement();
  const dateStr=new Date().toLocaleString('zh-TW');
  let mapImg='';try{mapImg=document.getElementById('mapCanvas').toDataURL('image/png');}catch(e){}
