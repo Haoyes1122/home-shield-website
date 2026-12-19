@@ -167,7 +167,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 
 <section class="step active" id="step1">
 <span class="progress" data-progress="1">步驟 1/2</span><h2><span class="no">1</span>查土地</h2>
-<p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時是空白新專案，不會預先載入任何標的；想看範例再按「載入內湖範例」。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
+<p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時是空白新專案，不會預先載入任何標的；想看範例再按「載入士林範例」。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
 <details class="fold" open id="foldQuery"><summary>🔍 查詢土地（點此收合／展開）</summary>
 <div class="quota" id="quotaBar"></div>
 <div class="qform">
@@ -178,11 +178,11 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <label>縣市</label><select id="fCounty" onchange="onCountyChange()"></select>
 <p class="note" id="countyCoverageNote">全國縣市都可選：臺北市即時政府圖層查詢；新北市整合城鄉平台＋地政連結；其他縣市先列地筆並附全國政府查詢連結，逐縣市串接中，不假造分區面積。</p></div>
 <div><label>行政區<span class="plain">選縣市後自動更新</span></label><select id="fDistrictSel" onchange="onDistrictChange()"></select>
-<input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 內湖區" style="display:none;margin-top:8px"></div>
+<input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 士林區" style="display:none;margin-top:8px"></div>
 </div>
 <div class="row">
 <div><label>地段<span class="plain">選行政區後自動更新</span></label><select id="fSectionSel" onchange="onSectionChange()"></select>
-<input id="fSectionCustom" type="text" value="" placeholder="自行輸入地段，例如 西湖段" style="display:none;margin-top:8px"></div>
+<input id="fSectionCustom" type="text" value="" placeholder="自行輸入地段，例如 三玉段" style="display:none;margin-top:8px"></div>
 <div><label>小段<span class="plain">沒有小段就選「無小段」</span></label><select id="fSubSel" onchange="onSubChange()"></select>
 <input id="fSubCustom" type="text" value="" placeholder="自行輸入小段，例如 一小段" style="display:none;margin-top:8px"></div>
 </div>
@@ -191,10 +191,10 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <input id="fLot" type="text" inputmode="numeric" value="" placeholder="例如 100">
 <button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">🔍 查詢</button>
 <div class="row" style="margin-top:10px">
-<button class="bigbtn" onclick="loadCase('neihu')">載入內湖範例</button>
+<button class="bigbtn" onclick="loadCase('neihu')">載入士林範例</button>
 <button class="bigbtn" style="border-color:#dc2626;color:#dc2626" onclick="clearAllProject()">🧹 清除全部／新專案</button>
 </div>
-<p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。內湖 552、566、553 只是範例，按「載入內湖範例」才會出現。</p>
+<p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。士林三玉段五小段 276 只是範例，按「載入士林範例」才會出現。</p>
 <div class="qcond" id="queryCondition">目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。</div>
 </div></details>
 <details class="fold" open id="foldList"><summary>📋 查詢清單與你選的地（點此收合／展開）</summary>
@@ -256,7 +256,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <p class="hint">數字都先填好了，直接往下看結果就好。想換案例就點下面按鈕。建築師版只看能蓋多少，建商版看能賣多少、賺多少。</p>
 <div class="warnbox" id="zoneNote" style="display:none"></div>
 <div class="row">
-<button class="bigbtn" id="caseNeihu" onclick="loadCase('neihu')">載入內湖範例</button>
+<button class="bigbtn" id="caseNeihu" onclick="loadCase('neihu')">載入士林範例</button>
 <button class="bigbtn" id="caseA" onclick="loadCase('shilin')">次要範例：士林</button>
 <button class="bigbtn" id="caseB" onclick="loadCase('bali')">次要範例：八里</button>
 </div>
@@ -294,12 +294,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div id="basementSummary" class="note"></div>
 </div>
 <div class="warnbox" id="caseCompare" style="display:none;background:#eff6ff;border-color:#93c5fd;color:#1e3a5f">
-<b>內湖西湖段標的估算對照（使用者提供）</b><br>
-基地共計 491 平方公尺（148.5275 坪），分區第三種住宅區（住3）；552、566、553 個別面積待謄本確認。<br>
-地上（含陽台、屋頂突出物）估建 1,645 平方公尺（497.61 坪），約為基地面積的 3.35 倍（僅估算比值對照，不反推容積率定案）。<br>
-地下每層估 375 平方公尺（113.44 坪），約為基地面積的 76.4%；挖兩層共 750 平方公尺（226.8 坪）。<br>
-⚠️ 原資料未提供地下室規劃及車位分析：地下量體只有每層面積估算，車位數、法定停車需求與車位收入都還沒算；若資料裡有總銷金額，須補車位收入與地下成本後才完整，不能直接當完整總銷。<br>
-正式量體依都市計畫土地管制規則與建築師核算為準；下方坪效以基地總面積 148.5275 坪與住3示範參數試算，獎勵預設 0%，可自行調整比較。
+<b>士林三玉段五小段 276 地號範例</b><br>面積 381.05 平方公尺（115.27 坪），分區第三種住宅區（住3）。<br>正式量體依都市計畫土地管制規則與建築師核算為準；下方坪效以 115.27 坪與住3示範參數試算，獎勵預設 0%，可自行調整比較。
 </div>
 <div id="zoneTable"></div>
 <div class="cards" id="results"></div>
@@ -378,7 +373,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 </div></div>
 </main>
 <footer>
-資料來源：臺北市政府都市發展局地籍圖與都市計畫使用分區圖層即時查詢（面積待謄本確認）；內湖範例估算（使用者提供，僅載入範例時使用）、士林／八里基地分析表案例值（次要範例），報告須標資料來源與查詢日期：<span id="today"></span>。分區與容許使用以政府核發證明為準。
+資料來源：臺北市政府都市發展局地籍圖與都市計畫使用分區圖層即時查詢（面積待謄本確認）；士林範例（381.05㎡，僅載入範例時使用）、八里基地分析表案例值（次要範例），報告須標資料來源與查詢日期：<span id="today"></span>。分區與容許使用以政府核發證明為準。
 </footer>
 
 <script>
@@ -386,7 +381,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 const QUERY_DEMO=[
  {id:'274',lot:'士林區三玉段五小段 274 地號（示範）',ping:61.40,zone:'第三種住宅區',suggest:false},
  {id:'275',lot:'士林區三玉段五小段 275 地號（示範）',ping:38.50,zone:'第三種住宅區',suggest:false},
- {id:'276',lot:'士林區三玉段五小段 276 地號',ping:117.67,zone:'第三種住宅區',suggest:true},
+ {id:'276',lot:'士林區三玉段五小段 276 地號',ping:115.27,zone:'第三種住宅區',suggest:true},
  {id:'277',lot:'士林區三玉段五小段 277 地號（示範）',ping:45.20,zone:'第三種住宅區',suggest:true},
  {id:'278',lot:'士林區三玉段五小段 278 地號（示範）',ping:52.30,zone:'第三種住宅區',suggest:true},
  {id:'279',lot:'士林區三玉段五小段 279 地號（示範）',ping:29.85,zone:'第三種住宅區',suggest:false},
@@ -879,7 +874,7 @@ function renderQuery(){
     +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">看政府套繪圖 ↗</a>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a><br><a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務查面積／公告現值 ↗</a>'):'')
     +'</span></div>';}).join('')
    ||(lastQueryResults.length?'<p class="hint">清單裡找不到這個地號，換個數字試試，或把找地號框清空看全部查詢結果。</p>'
-     :'<p class="hint">還沒有查詢結果。選好行政區、地段、小段，填地號按「查詢」，查到的地就會出現在這裡；想看範例按「載入內湖範例」。</p>');
+     :'<p class="hint">還沒有查詢結果。選好行政區、地段、小段，填地號按「查詢」，查到的地就會出現在這裡；想看範例按「載入士林範例」。</p>');
  }
  const t=parcelTotals();renderQuota();
  document.getElementById('qCount').textContent=queryLoading?'查詢中…':'查詢結果 '+lastQueryResults.length+' 筆'+(list.length!==lastQueryResults.length?'（篩選後顯示 '+list.length+' 筆）':'')+'，已勾選 '+t.total+' 筆（跨 '+t.sections+' 個地段），算進分析 '+t.inc+' 筆，'+(t.inc?'加總面積 '+areaText(parcels.filter(x=>x.include)):'尚未勾選算進分析，未加總');
@@ -1398,17 +1393,17 @@ function loadCase(c){
   document.getElementById('caseB').classList.toggle('on',c==='bali');
   if(c==='neihu'){manualOverride=false;confirmed=false;currentProjectId=null;queryLoading=false;
     document.getElementById('caseCompare').style.display='block';
-    queryMessage='✅ 已載入內湖範例：臺北市內湖區西湖段一小段 552、566、553 地號，三筆已勾選。要查自己的地，按「清除全部／新專案」或直接改查詢條件。';
-    parcels=NEIHU.map(x=>{x.include=true;return x;});lastQueryResults=NEIHU.slice();
-    lastQueryText='臺北市內湖區 西湖段一小段 552,566,553 地號';
-    setFormLocation('臺北市','內湖區','西湖段','一小段');document.getElementById('fLot').value='552,566,553';
-    const v={inArea:148.5275,inFar:225,inBonus:0,inTransfer:0,inBcr:45,inMech:15,inLift:0,inPublic:27,inBaseFloors:2,inBaseFloorPing:113.44,inParkingPing:12.5,inParkingPrice:0,inBaseBuild:0};
+    queryMessage='✅ 已載入士林範例：臺北市士林區三玉段五小段 276 地號，第三種住宅區，381.05 平方公尺（115.27 坪），已勾選。要查自己的地，按「清除全部／新專案」或直接改查詢條件。';
+    parcels=QUERY_DEMO.filter(x=>x.id==='276').map(x=>{x.include=true;return x;});lastQueryResults=parcels.slice();
+    lastQueryText='臺北市士林區 三玉段五小段 276 地號';
+    setFormLocation('臺北市','士林區','三玉段','五小段');document.getElementById('fLot').value='276';
+    const v={inArea:115.27,inFar:225,inBonus:0,inTransfer:0,inBcr:45,inMech:15,inLift:0,inPublic:27,inBaseFloors:0,inBaseFloorPing:0,inParkingPing:12.5,inParkingPrice:0,inBaseBuild:0};
     for(const k in v)document.getElementById(k).value=v[k];
     document.getElementById('aBonus').value=0;document.getElementById('bBonus').value=20;
-    document.getElementById('projectName').value='內湖西湖段552、566、553';
+    document.getElementById('projectName').value='士林三玉段五小段276';
     renderQuery();renderParcels();calc();goStep('step1');return;}
   document.getElementById('caseCompare').style.display='none';
-  const v=c==='shilin'?{inArea:117.67,inFar:225,inBonus:34.5,inTransfer:0,inBcr:45,inMech:15,inLift:0,inPublic:27,inPrice:110,inBuild:30,inLand:0}
+  const v=c==='shilin'?{inArea:115.27,inFar:225,inBonus:34.5,inTransfer:0,inBcr:45,inMech:15,inLift:0,inPublic:27,inPrice:110,inBuild:30,inLand:0}
                       :{inArea:801.97,inFar:240,inBonus:12,inTransfer:30,inBcr:70,inMech:15,inLift:0,inPublic:27,inPrice:36,inBuild:15,inLand:49722};
   manualOverride=true;
   for(const k in v)document.getElementById(k).value=v[k];
