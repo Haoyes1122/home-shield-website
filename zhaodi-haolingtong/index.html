@@ -169,6 +169,17 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <span class="progress" data-progress="1">步驟 1/2</span><h2><span class="no">1</span>查土地</h2>
 <p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時小白版先放入士林範例讓你看懂流程；要查自己的地，按「清除全部／新專案」或直接改查詢條件。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
 <div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
+<details class="fold" open id="foldMap"><summary>🗺️ 實際位置地圖：已標註地號（點此收合／展開）</summary>
+<p class="hint">臺北市查詢地筆會用臺北市政府圖層即時套繪：都市計畫分區、建物街道或2025年正射影像，疊上政府地籍圖與勾選範圍。勾選後編號就是第1筆、第2筆；灰色虛線框＝只看資訊。政府圖層載入失敗時只顯示白底真實地籍輪廓，不用假底圖。截圖可以下載存手機或傳給別人看。</p>
+<div class="row">
+<button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
+<button class="bigbtn" id="layerStreet" onclick="setLayer('street')">建物街道套繪</button>
+<button class="bigbtn" id="layerSat" onclick="setLayer('sat')">衛星地形套繪</button>
+</div>
+<canvas id="mapCanvas" width="1000" height="680"></canvas>
+<div class="mapsectionlegend" id="mapSectionLegend"></div>
+<div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
+<button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
 <details class="fold" open id="foldQuery"><summary>🔍 查詢土地（點此收合／展開）</summary>
 <div class="quota" id="quotaBar"></div>
 <div class="qform">
@@ -210,17 +221,6 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <h3 style="margin:16px 0 10px">你選的地（第1筆、第2筆…）</h3>
 <div id="parcels"></div>
 <div class="confirmbar" id="confirmBar"></div></details>
-<details class="fold" id="foldMap"><summary>🗺️ 看地圖：圈選範圍（點此展開／收合）</summary>
-<p class="hint">臺北市查詢地筆會用臺北市政府圖層即時套繪：都市計畫分區、建物街道或2025年正射影像，疊上政府地籍圖與勾選範圍。勾選後編號就是第1筆、第2筆；灰色虛線框＝只看資訊。政府圖層載入失敗時只顯示白底真實地籍輪廓，不用假底圖。截圖可以下載存手機或傳給別人看。</p>
-<div class="row">
-<button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
-<button class="bigbtn" id="layerStreet" onclick="setLayer('street')">建物街道套繪</button>
-<button class="bigbtn" id="layerSat" onclick="setLayer('sat')">衛星地形套繪</button>
-</div>
-<canvas id="mapCanvas" width="1000" height="680"></canvas>
-<div class="mapsectionlegend" id="mapSectionLegend"></div>
-<div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
-<button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
 <button class="nextbtn" onclick="goStep('step2')">下一步：看這塊地的條件 →</button>
 </section>
 
@@ -232,7 +232,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <p class="hint">進階版看兩件事：<b>同地號最新一次成交</b>，和<b>同地段周邊成交比較</b>。正式版每月 1、11、21 日下載內政部實價登錄批次資料自建索引（不爬查詢網站）；現在原型先給官方入口＋手動比較表，你查到的成交填進來，系統自動算單價／坪與中位數。持分移轉、特殊交易、小面積畸零地單價容易失真，勾「特殊／持分」就不列入中位數。</p>
 <div id="realPriceTarget" class="qcond"></div>
 <a class="govbtn" href="https://plvr.land.moi.gov.tw/Index" target="_blank" rel="noopener">內政部不動產成交案件實際資訊（實價登錄）↗</a>
-<a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener">地籍圖資便民服務（面積／公告現值對照）↗</a>
+<a class="govbtn alt" href="https://easymap.moi.gov.tw" target="_blank" rel="noopener">地籍圖資便民服務（面積／公告現值對照）↗</a>
 <p class="note">查法：照上面已選縣市、行政區、地段、地號查同地號歷次成交，再查同地段最近土地成交。實價登錄有申報時間差，最新成交約一個多月前簽約，不是即時行情；查不到不代表沒成交。</p>
 <div class="row">
 <div><label>成交年月<span class="plain">例如 2026-08</span></label><input id="rpDate" type="text" placeholder="2026-08"></div>
@@ -796,7 +796,7 @@ function escAttr(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;'
 function areaCell(x){if(x.groupAreaId)return '個別面積待謄本確認（勾選算進分析後才加總）';if(x.areaSqm)return '面積 '+x.areaSqm.toFixed(2)+' 平方公尺（'+x.ping.toFixed(2)+' 坪，圖面計算，正式以謄本為準）';return x.pending?('面積 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="待填坪數" value="'+(x.ping||'')+'" onclick="event.preventDefault()" onchange="setArea(\''+escAttr(x.uid)+'\',this.value)"> 坪 <span class="pendingtag">面積待填</span> 或查到 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="平方公尺" value="'+(x.manualSqm||'')+'" onclick="event.preventDefault()" onchange="setAreaSqm(\''+escAttr(x.uid)+'\',this.value)"> 平方公尺填這，自動換坪'):('面積 '+x.ping.toFixed(2)+' 坪');}
 function setArea(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;x.ping=parseFloat(val)||0;confirmed=false;renderQuery();renderParcels();calc();}
 function setAreaSqm(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;const sqm=parseFloat(val)||0;x.manualSqm=sqm;x.ping=sqm?+(sqm*0.3025).toFixed(4):0;confirmed=false;renderQuery();renderParcels();calc();}
-const NTPC_AREA_LINKS=[['新北市地政資訊查詢（面積／地籍）','https://www.ntpc.gov.tw/ch/home.jsp?id=ba1637787d9aab8f'],['地籍圖資便民服務 easymap（面積／公告現值）','https://easymap.land.moi.gov.tw/Index'],['新北市公告土地現值查詢','https://i.land.ntpc.gov.tw/iland/index.php/land-value/search']];
+const NTPC_AREA_LINKS=[['新北市地政資訊查詢（面積／地籍）','https://www.ntpc.gov.tw/ch/home.jsp?id=ba1637787d9aab8f'],['地籍圖資便民服務 easymap（面積／公告現值）','https://easymap.moi.gov.tw'],['新北市公告土地現值查詢','https://i.land.ntpc.gov.tw/iland/index.php/land-value/search']];
 function ntpcAreaLinksHTML(x){return '<br><small>📐 面積查這裡（城鄉平台無面積，整合地政系統）：照 '+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+' 輸入，查到平方公尺填回上面面積欄，自動換坪加總。</small>'+NTPC_AREA_LINKS.map(l=>'<br><a class="govbtn alt" href="'+l[1]+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+l[0]+' ↗</a>').join('');}
 function qFiltered(){const q=document.getElementById('qSearch').value.trim();return lastQueryResults.filter(x=>!q||x.id.includes(q)||x.lot.includes(q));}
 
@@ -856,8 +856,8 @@ function renderBeginnerData(){
  el.innerHTML='<b>🌱 小白版：我們提供的資料（先看這裡）</b>'+list.map((x,i)=>{
   const sqm=x.areaSqm||x.manualSqm||(x.ping?x.ping/0.3025:0);
   return '<div style="margin-top:10px"><b>第'+(i+1)+'筆｜'+x.county+x.district+x.section+(x.sub||'')+' '+x.id+' 地號</b><br>📐 面積 '+(sqm?sqm.toFixed(2)+' 平方公尺':'待查')+(x.ping?'（'+x.ping.toFixed(2)+' 坪）':'')+'<br>🏷️ 分區：'+x.zone
-  +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener">去政府系統看／驗證這筆 ↗</a> <small>政府站只顯示範圍、可能未標地號；本平台下方地圖已標註第'+(i+1)+'筆 '+x.id+' 地號</small>':'')
-  +'<br><a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener">地籍圖資便民服務驗證面積／公告現值 ↗</a></div>';}).join('');
+  +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener">去政府系統看／驗證這筆 ↗</a> <small>政府站只顯示範圍、可能未標地號；本平台緊接下方實際位置地圖已標註第'+(i+1)+'筆 '+x.id+' 地號</small>':'')
+  +'<br><a class="govbtn alt" href="https://easymap.moi.gov.tw" target="_blank" rel="noopener">地籍圖資便民服務驗證面積／公告現值 ↗</a></div>';}).join('');
 }
 function renderQuery(){
  const list=qFiltered();
@@ -886,7 +886,7 @@ function renderQuery(){
     +'<span class="qmeta"><b>📍 位置：'+x.lot+'</b>'+(x.govZone?' <span class="pendingtag">政府圖層查詢</span>':x.pending?' <span class="pendingtag">待政府查詢</span>':'')+'<br>📐 '+areaCell(x)+'<br>🏷️ 分區：'+x.zone
     +(x.zoneNote?'<br>'+x.zoneNote:'')+publicFacilityHTML(x)
     +(x.queryError?'<br><span style="color:#b45309;font-weight:700">⚠️ '+x.queryError+'</span>':'')
-    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a><br><a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務查面積／公告現值 ↗</a>'):'')
+    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a><br><a class="govbtn alt" href="https://easymap.moi.gov.tw" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務查面積／公告現值 ↗</a>'):'')
     +'</span></div>';}).join('')
    ||(lastQueryResults.length?'<p class="hint">清單裡找不到這個地號，換個數字試試，或把找地號框清空看全部查詢結果。</p>'
      :'<p class="hint">還沒有查詢結果。選好行政區、地段、小段，填地號按「查詢」，查到的地就會出現在這裡；想看範例按「載入士林範例」。</p>');
