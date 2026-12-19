@@ -167,7 +167,8 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 
 <section class="step active" id="step1">
 <span class="progress" data-progress="1">步驟 1/2</span><h2><span class="no">1</span>查土地</h2>
-<p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時是空白新專案，不會預先載入任何標的；想看範例再按「載入士林範例」。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
+<p class="hint">先查土地：選縣市、行政區、地段、小段（連動下拉選就好），再填地號，按「查詢」，查到的地會出現在下面清單，勾選就好，面積會自動加總。開啟時小白版先放入士林範例讓你看懂流程；要查自己的地，按「清除全部／新專案」或直接改查詢條件。旁邊的地也可以勾起來看，不想算進去就改「只看資訊」。範圍跨不同地段也沒關係：先查一個地段勾好，再改查另一個地段繼續勾，已勾選的地會保留；要全部重來就按「清除全部／新專案」。土地有沒有相連不用自己確認，系統會依查詢到的地籍輪廓自動判讀：邊界相接算同一組，只碰到一個角不算相連。</p>
+<div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
 <details class="fold" open id="foldQuery"><summary>🔍 查詢土地（點此收合／展開）</summary>
 <div class="quota" id="quotaBar"></div>
 <div class="qform">
@@ -194,7 +195,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <button class="bigbtn" onclick="loadCase('neihu')">載入士林範例</button>
 <button class="bigbtn" style="border-color:#dc2626;color:#dc2626" onclick="clearAllProject()">🧹 清除全部／新專案</button>
 </div>
-<p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。士林三玉段五小段 276 只是範例，按「載入士林範例」才會出現。</p>
+<p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。士林三玉段五小段 276 是小白版預載範例，已用政府地籍輪廓套繪並在本平台標註地號；政府站連結保留對應查詢，政府站只顯示範圍、未標地號時，以本平台標註為準對照。</p>
 <div class="qcond" id="queryCondition">目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。</div>
 </div></details>
 <details class="fold" open id="foldList"><summary>📋 查詢清單與你選的地（點此收合／展開）</summary>
@@ -398,6 +399,10 @@ const DEMO_RECTS={'274':[70,80,180,150],'275':[250,80,170,150],'276':[420,70,230
 function rectPolygon(r){return [[r[0],r[1]],[r[0]+r[2],r[1]],[r[0]+r[2],r[1]+r[3]],[r[0],r[1]+r[3]]];}
 QUERY_DEMO.forEach(x=>{x.county='臺北市';x.district='士林區';x.section='三玉段';x.sub='五小段';x.uid='demo-'+x.id;x.pending=false;
  x.polygon=rectPolygon(DEMO_RECTS[x.id]);x.geometrySource='示範地籍輪廓';});
+// 士林276範例使用臺北市政府地籍圖圖層真實輪廓（SECTCODE AE0827），小白版開啟即真連線套繪標註
+Object.assign(QUERY_DEMO.find(x=>x.id==='276'),{rawRings:[[[303214.061,2777967.651],[303225.38,2777969.007],[303230.122,2777958.908],[303231.876,2777956.79],[303235.419,2777949.108],[303235.476,2777948.953],[303235.596,2777948.478],[303235.637,2777947.99],[303235.599,2777947.502],[303235.481,2777947.027],[303235.287,2777946.577],[303235.024,2777946.164],[303234.696,2777945.8],[303234.314,2777945.494],[303233.887,2777945.254],[303233.426,2777945.086],[303232.945,2777944.996],[303217.455,2777943.31],[303214.793,2777962.435],[303214.061,2777967.651]]],areaSqm:381.05,sectcode:'AE0827',govZone:true,
+ zonemap:'https://zonemap.udd.gov.taipei/ZoneMapOP/indexZoneMap_op.aspx?value=0827&value1=276&value2=0',
+ geometrySource:'臺北市政府地籍圖圖層'});
 // 內湖範例標的：內湖西湖段一小段 552、566、553（住3，三筆相連）；個別面積未提供不拆分，基地共計491㎡/148.5275坪
 const NEIHU_GROUP_PING=148.5275, NEIHU_GROUP_SQM=491;
 const NEIHU=[
@@ -520,7 +525,7 @@ async function queryTaipeiGov(district,section,sub,lots){
   const existing=PARCEL_REGISTRY[uid];
   const base={uid,id:lot,county:'臺北市',district,section,sub,pending:true,ping:existing?existing.ping||0:0,
    include:existing?!!existing.include:false,lot:district+section+sub+' '+lot+' 地號',sectcode:code,
-   zonemap:'https://zonemap.udd.gov.taipei/ZoneMapOP/indexZoneMap_op.aspx?value='+code+'&value1='+mother+'&value2='+child};
+   zonemap:'https://zonemap.udd.gov.taipei/ZoneMapOP/indexZoneMap_op.aspx?value='+code.replace(/^[A-Z]+/,'')+'&value1='+mother+'&value2='+child};
   try{
    const d=await tpFetch(TP_LAND,{where:"SECTCODE='"+code+"' AND LANDCODE='"+lot+"'",outFields:'TOWN,SECTCODE,LANDCODE',returnGeometry:'true',outSR:3826,f:'json'});
    if(d&&d.error)throw new Error(d.error.message||'政府圖層查詢失敗');
@@ -844,6 +849,16 @@ function finishPay(){quota.dayPass=true;saveQuota();document.getElementById('pay
  const act=pendingQuotaAction;pendingQuotaAction=null;if(act)act();
  renderQuota();renderQuery();renderParcels();calc();}
 
+function renderBeginnerData(){
+ const el=document.getElementById('beginnerData');if(!el)return;
+ const list=parcels.length?parcels:lastQueryResults;
+ if(!list.length){el.innerHTML='<b>🌱 小白版先看這裡</b><br>查詢後，我們提供的資料會直接顯示在這裡，並附政府連結讓你去看、去驗證。';return;}
+ el.innerHTML='<b>🌱 小白版：我們提供的資料（先看這裡）</b>'+list.map((x,i)=>{
+  const sqm=x.areaSqm||x.manualSqm||(x.ping?x.ping/0.3025:0);
+  return '<div style="margin-top:10px"><b>第'+(i+1)+'筆｜'+x.county+x.district+x.section+(x.sub||'')+' '+x.id+' 地號</b><br>📐 面積 '+(sqm?sqm.toFixed(2)+' 平方公尺':'待查')+(x.ping?'（'+x.ping.toFixed(2)+' 坪）':'')+'<br>🏷️ 分區：'+x.zone
+  +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener">去政府系統看／驗證這筆 ↗</a> <small>政府站只顯示範圍、可能未標地號；本平台下方地圖已標註第'+(i+1)+'筆 '+x.id+' 地號</small>':'')
+  +'<br><a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener">地籍圖資便民服務驗證面積／公告現值 ↗</a></div>';}).join('');
+}
 function renderQuery(){
  const list=qFiltered();
  const cond=document.getElementById('queryCondition');
@@ -871,12 +886,12 @@ function renderQuery(){
     +'<span class="qmeta"><b>📍 位置：'+x.lot+'</b>'+(x.govZone?' <span class="pendingtag">政府圖層查詢</span>':x.pending?' <span class="pendingtag">待政府查詢</span>':'')+'<br>📐 '+areaCell(x)+'<br>🏷️ 分區：'+x.zone
     +(x.zoneNote?'<br>'+x.zoneNote:'')+publicFacilityHTML(x)
     +(x.queryError?'<br><span style="color:#b45309;font-weight:700">⚠️ '+x.queryError+'</span>':'')
-    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">看政府套繪圖 ↗</a>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a><br><a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務查面積／公告現值 ↗</a>'):'')
+    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a><br><a class="govbtn alt" href="https://easymap.land.moi.gov.tw/Index" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務查面積／公告現值 ↗</a>'):'')
     +'</span></div>';}).join('')
    ||(lastQueryResults.length?'<p class="hint">清單裡找不到這個地號，換個數字試試，或把找地號框清空看全部查詢結果。</p>'
      :'<p class="hint">還沒有查詢結果。選好行政區、地段、小段，填地號按「查詢」，查到的地就會出現在這裡；想看範例按「載入士林範例」。</p>');
  }
- const t=parcelTotals();renderQuota();
+ const t=parcelTotals();renderQuota();renderBeginnerData();
  document.getElementById('qCount').textContent=queryLoading?'查詢中…':'查詢結果 '+lastQueryResults.length+' 筆'+(list.length!==lastQueryResults.length?'（篩選後顯示 '+list.length+' 筆）':'')+'，已勾選 '+t.total+' 筆（跨 '+t.sections+' 個地段），算進分析 '+t.inc+' 筆，'+(t.inc?'加總面積 '+areaText(parcels.filter(x=>x.include)):'尚未勾選算進分析，未加總');
 }
 
@@ -1228,7 +1243,7 @@ function renderMap(){
  const govLink=(parcels.find(x=>x.zonemap)||display.find(x=>x.zonemap)||{}).zonemap;
  if(legend)legend.innerHTML='底圖來源：'+MAP_SOURCES[mapLayer]
   +(entry.status==='loading'?'（載入中）':entry.status==='failed'?'（載入失敗，白底真輪廓）':entry.partial?'（部分標註圖層未載入）':'')
-  +(govLink?'　<a href="'+govLink+'" target="_blank" rel="noopener">看政府套繪圖 ↗</a>':'')
+  +(govLink?'　<a href="'+govLink+'" target="_blank" rel="noopener">去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':'')
   +(sectionGroups().length?'<br>地段顏色：'+sectionGroups().map(g=>'<span class="sectiondot" style="background:'+g.color+'"></span>'+g.label).join('　'):'')
   +(parcels.some(x=>x.include)?'<br>🔗 相連判讀：'+adjacencyText(adjacencyGroups(parcels.filter(x=>x.include))):'');
 }
@@ -1724,9 +1739,7 @@ document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
 document.getElementById('today').textContent=new Date().toLocaleDateString('zh-TW');
 document.getElementById('qSearch').addEventListener('input',renderQuery);
 document.getElementById('foldMap').addEventListener('toggle',e=>{if(e.target.open)setTimeout(renderMap,50);});
-setFormLocation('臺北市','大安區','仁愛段','三小段');
-document.getElementById('fLot').value='';
-renderQuery();renderParcels();calc();renderSaveList();selectCloudPlan('project');setUserMode(userMode,'step1');
+renderSaveList();selectCloudPlan('project');setUserMode('beginner','step1');loadCase('neihu');document.getElementById('foldMap').open=true;setTimeout(renderMap,80);
 </script>
 </body>
 </html>
