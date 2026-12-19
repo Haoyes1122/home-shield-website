@@ -232,7 +232,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <p class="hint">進階版看兩件事：<b>同地號最新一次成交</b>，和<b>同地段周邊成交比較</b>。正式版每月 1、11、21 日下載內政部實價登錄批次資料自建索引（不爬查詢網站）；現在原型先給官方入口＋手動比較表，你查到的成交填進來，系統自動算單價／坪與中位數。持分移轉、特殊交易、小面積畸零地單價容易失真，勾「特殊／持分」就不列入中位數。</p>
 <div id="realPriceTarget" class="qcond"></div>
 <a class="govbtn" href="https://plvr.land.moi.gov.tw/Index" target="_blank" rel="noopener">內政部不動產成交案件實際資訊（實價登錄）↗</a>
-<a class="govbtn alt" href="https://easymap.moi.gov.tw" target="_blank" rel="noopener">地籍圖資便民服務（面積／公告現值對照）↗</a>
+<a class="govbtn alt" href="https://easymap.moi.gov.tw/Z10Web/Index" target="_blank" rel="noopener">地籍圖資便民服務（面積／公告現值對照）↗</a>
 <p class="note">查法：照上面已選縣市、行政區、地段、地號查同地號歷次成交，再查同地段最近土地成交。實價登錄有申報時間差，最新成交約一個多月前簽約，不是即時行情；查不到不代表沒成交。</p>
 <div class="row">
 <div><label>成交年月<span class="plain">例如 2026-08</span></label><input id="rpDate" type="text" placeholder="2026-08"></div>
@@ -796,8 +796,9 @@ function escAttr(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;'
 function areaCell(x){if(x.groupAreaId)return '個別面積待謄本確認（勾選算進分析後才加總）';if(x.areaSqm)return '面積 '+x.areaSqm.toFixed(2)+' 平方公尺（'+x.ping.toFixed(2)+' 坪，圖面計算，正式以謄本為準）';return x.pending?('面積 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="待填坪數" value="'+(x.ping||'')+'" onclick="event.preventDefault()" onchange="setArea(\''+escAttr(x.uid)+'\',this.value)"> 坪 <span class="pendingtag">面積待填</span> 或查到 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="平方公尺" value="'+(x.manualSqm||'')+'" onclick="event.preventDefault()" onchange="setAreaSqm(\''+escAttr(x.uid)+'\',this.value)"> 平方公尺填這，自動換坪'):('面積 '+x.ping.toFixed(2)+' 坪');}
 function setArea(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;x.ping=parseFloat(val)||0;confirmed=false;renderQuery();renderParcels();calc();}
 function setAreaSqm(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;const sqm=parseFloat(val)||0;x.manualSqm=sqm;x.ping=sqm?+(sqm*0.3025).toFixed(4):0;confirmed=false;renderQuery();renderParcels();calc();}
-const NTPC_AREA_LINKS=[['新北市地政資訊查詢（面積／地籍）','https://www.ntpc.gov.tw/ch/home.jsp?id=ba1637787d9aab8f'],['地籍圖資便民服務 easymap（面積／公告現值）','https://easymap.moi.gov.tw'],['新北市公告土地現值查詢','https://i.land.ntpc.gov.tw/iland/index.php/land-value/search']];
-function ntpcAreaLinksHTML(x){return '<br><small>📐 面積查這裡（城鄉平台無面積，整合地政系統）：照 '+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+' 輸入，查到平方公尺填回上面面積欄，自動換坪加總。</small>'+NTPC_AREA_LINKS.map(l=>'<br><a class="govbtn alt" href="'+l[1]+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+l[0]+' ↗</a>').join('');}
+const NTPC_AREA_LINKS=[['新北市地政資訊查詢（面積／地籍）','https://www.ntpc.gov.tw/ch/home.jsp?id=ba1637787d9aab8f'],['地籍圖資便民服務 easymap（面積／公告現值）','https://easymap.moi.gov.tw/Z10Web/Index'],['新北市公告土地現值查詢','https://i.land.ntpc.gov.tw/iland/index.php/land-value/search']];
+function ntpcAreaLinksHTML(x){return '<br><small>📐 面積查這裡（城鄉平台無面積，整合地政系統）：照 '+(x.county||'新北市')+'→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+' 輸入，查到平方公尺填回上面面積欄，自動換坪加總。</small>'+NTPC_AREA_LINKS.map(l=>'<br><a class="govbtn alt" href="'+l[1]+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+l[0]+' ↗</a>').join('');}
+function easymapBtnHTML(x){return '<br><a class="govbtn alt" href="https://easymap.moi.gov.tw/Z10Web/Index" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務驗證面積／公告現值 ↗</a><br><small>此為政府入口網站，無法直接帶入地號；進去後照「'+(x.county||'')+' → '+(x.district||'')+' → '+(x.section||'')+(x.sub||'')+' → 地號 '+x.id+'」輸入查詢，驗證面積／公告現值。</small>';}
 function qFiltered(){const q=document.getElementById('qSearch').value.trim();return lastQueryResults.filter(x=>!q||x.id.includes(q)||x.lot.includes(q));}
 
 // ===== 額度模式：前5筆免費、後5筆看20秒廣告、再多付費開通當天不限（不用儲值，一天一用）=====
@@ -857,7 +858,7 @@ function renderBeginnerData(){
   const sqm=x.areaSqm||x.manualSqm||(x.ping?x.ping/0.3025:0);
   return '<div style="margin-top:10px"><b>第'+(i+1)+'筆｜'+x.county+x.district+x.section+(x.sub||'')+' '+x.id+' 地號</b><br>📐 面積 '+(sqm?sqm.toFixed(2)+' 平方公尺':'待查')+(x.ping?'（'+x.ping.toFixed(2)+' 坪）':'')+'<br>🏷️ 分區：'+x.zone
   +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener">去政府系統看／驗證這筆 ↗</a> <small>政府站只顯示範圍、可能未標地號；本平台緊接下方實際位置地圖已標註第'+(i+1)+'筆 '+x.id+' 地號</small>':'')
-  +'<br><a class="govbtn alt" href="https://easymap.moi.gov.tw" target="_blank" rel="noopener">地籍圖資便民服務驗證面積／公告現值 ↗</a></div>';}).join('');
+  +easymapBtnHTML(x)+'</div>';}).join('');
 }
 function renderQuery(){
  const list=qFiltered();
@@ -886,7 +887,8 @@ function renderQuery(){
     +'<span class="qmeta"><b>📍 位置：'+x.lot+'</b>'+(x.govZone?' <span class="pendingtag">政府圖層查詢</span>':x.pending?' <span class="pendingtag">待政府查詢</span>':'')+'<br>📐 '+areaCell(x)+'<br>🏷️ 分區：'+x.zone
     +(x.zoneNote?'<br>'+x.zoneNote:'')+publicFacilityHTML(x)
     +(x.queryError?'<br><span style="color:#b45309;font-weight:700">⚠️ '+x.queryError+'</span>':'')
-    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a><br><a class="govbtn alt" href="https://easymap.moi.gov.tw" target="_blank" rel="noopener" onclick="event.stopPropagation()">地籍圖資便民服務查面積／公告現值 ↗</a>'):'')
+    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">去全國政府網站查分區／計畫 ↗</a>'):'')
+    +((x.county==='新北市'&&x.pending)?'':easymapBtnHTML(x))
     +'</span></div>';}).join('')
    ||(lastQueryResults.length?'<p class="hint">清單裡找不到這個地號，換個數字試試，或把找地號框清空看全部查詢結果。</p>'
      :'<p class="hint">還沒有查詢結果。選好行政區、地段、小段，填地號按「查詢」，查到的地就會出現在這裡；想看範例按「載入士林範例」。</p>');
@@ -1317,7 +1319,7 @@ function renderChecklist(){
   ["1 地在哪裡",firstP?"ok":"wait",firstP?"查到了":"還要再查",(sectionGroups().length>1?"跨 "+sectionGroups().length+" 個地段：":"")+locText+(pendingInc.length?"（部分分區待政府查詢）":"（示範）")],
   ["2 地段地號","ok","查到了",lots],
   ["3 總共有幾筆地","ok","查到了","共 "+t.total+" 筆、跨 "+t.sections+" 個地段：算進分析 "+t.inc+" 筆、只看資訊 "+t.ref+" 筆。系統依地籍輪廓判讀："+adjacencyText(adjacencyGroups(parcels.filter(x=>x.include)))],
-  ["4 地上有沒有登記的建物","pay","免費先套繪／精確要謄本","①先免費看：政府地籍套繪圖層疊上去，初步看地上狀況。②查謄本：看有沒有登記的建物資訊。③沒登記的地上物查不到，要到現場看現況。面積等精確資訊，付費申請謄本與地籍圖最準確。","免費套繪先看",[["去政府網站查：地籍圖資網路便民服務（免費套繪）","https://easymap.moi.gov.tw"],["全國土地使用分區圖台","https://ngis.nlma.gov.tw/",1],["全國地政電子謄本（付費申請）","https://ep.land.nat.gov.tw/",1]],"查什麼：把地籍圖和政府圖層套在一起，免費初步看地上有沒有建物。先準備第 1 步選的地段、地號。"],
+  ["4 地上有沒有登記的建物","pay","免費先套繪／精確要謄本","①先免費看：政府地籍套繪圖層疊上去，初步看地上狀況。②查謄本：看有沒有登記的建物資訊。③沒登記的地上物查不到，要到現場看現況。面積等精確資訊，付費申請謄本與地籍圖最準確。","免費套繪先看",[["去政府網站查：地籍圖資網路便民服務（免費套繪）","https://easymap.moi.gov.tw/Z10Web/Index"],["全國土地使用分區圖台","https://ngis.nlma.gov.tw/",1],["全國地政電子謄本（付費申請）","https://ep.land.nat.gov.tw/",1]],"查什麼：把地籍圖和政府圖層套在一起，免費初步看地上有沒有建物。先準備第 1 步選的地段、地號。"],
   ["5 這個縣市資料齊不齊",(parcels.length&&parcels.every(x=>x.county==='臺北市'))||isNTPC?"ok":"wait",(parcels.length&&parcels.every(x=>x.county==='臺北市'))||isNTPC?"查到了":"還要再查",parcels.length&&parcels.every(x=>x.county==='臺北市')?"臺北市查詢系統較完整（示範）":isNTPC?"新北市城鄉資訊查詢平台相對完整：地段地號查分區、地籍＋分區套繪、土管要點與計畫書圖 PDF 都有；但一次查一筆、沒有面積（面積整合新北市地政資訊查詢／地籍圖資便民／公告現值查詢補齊，查到填回加總）、建蔽／容積不直接顯示數字，要對施行細則第38、39條附件表加細部計畫土管。":"跨縣市／地段時，各縣市系統完整度不同，逐地段用政府連結查（示範）"],
   ["6 土地有多大",!t.inc||areaUnknown(parcels.filter(x=>x.include))?"wait":"ok",!t.inc?"未加總":areaUnknown(parcels.filter(x=>x.include))?"面積待補":"查到了",!t.inc?"尚未勾選算進分析，未加總；勾選後才依已選筆數加總。":(neihuAllIn(parcels.filter(x=>x.include))?"基地共計 491 平方公尺（148.5275 坪），552、566、553 個別面積待謄本確認；":neihuPartialIn(parcels.filter(x=>x.include))?"內湖三筆只選了 "+neihuIncludedCount(parcels.filter(x=>x.include))+" 筆，個別面積待謄本確認，總面積待補（不以 0 計算）；三筆全選算進分析後才加總；":"")+"算進分析總面積 "+areaText(parcels.filter(x=>x.include))+(t.inc>1?"（"+t.inc+" 筆）":"（單筆）")+(pendingInc.length?"；面積待填的地請填面積或申請謄本確認":"")+(isNTPC?"；新北面積整合地政系統查：照已選行政區、地段、地號輸入，查到平方公尺填回第 1 步每筆面積欄，自動換坪加總":""),...(isNTPC?["點連結查面積",ntpcAreaCheckLinks,"查什麼：這筆地的面積（平方公尺）與公告現值。分區用城鄉平台、面積用地政系統，不要全靠一個網站；查到填回系統加總，精確以謄本為準。"]:[])],
   ["7 這塊地能做什麼用（住宅／商業等）",parcels.some(x=>publicFacilityInfo(x))?"wait":z.mixed?"wait":"ok",parcels.some(x=>publicFacilityInfo(x))?"疑似公設保留地":z.mixed?"分區不同":"查到了",(z.inc.length?zoneLines(z):"尚未選地")+publicSummary+refNote],
@@ -1326,9 +1328,9 @@ function renderChecklist(){
   ["10 是不是重劃區","wait","還要再查","要查都市計畫圖確認是不是重劃區、劃定中還是已完成（示範）","點連結查",cityPlanLinks,"查什麼：這塊地在不在重劃區範圍。先準備第 1 步選的地段、地號。"],
   ["11 適用哪一套規定","wait","還要再查","找最新計畫土管或通盤檢討書（示範）","點連結查",ruleLinks,"查什麼：適用哪一份土地管制規則。先準備地段、地號。"],
   ["12 地夠不夠大、能不能開發","wait","還要再查",(t.inc?"總面積 "+areaText(parcels.filter(x=>x.include)):"尚未勾選算進分析，未加總")+"，是否達最小開發面積要對土管（示範）","點連結查",cityPlanLinks,"查什麼：土管裡的最小開發面積規定，再跟上面總面積比。先準備地段、地號。"],
-  ["13 有沒有路可以進出","wait","還要再查",(t.inc>1?"多筆要逐筆確認是否每筆都臨路":"單筆確認是否臨路")+"（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看地籍與周邊）","https://easymap.moi.gov.tw",1]],"查什麼：地旁邊有沒有計畫道路、路開通了沒。先準備地段、地號。"],
-  ["14 路有多寬","wait","還要再查","路寬影響能蓋多少，要對土管（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看地籍與周邊）","https://easymap.moi.gov.tw",1]],"查什麼：臨接道路的寬度（路越寬，通常能蓋越多）。先準備地段、地號。"],
-  ["15 旁邊的地能不能一起買","wait","還要再查","看周邊未開發土地合併機會（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看周邊地號）","https://easymap.moi.gov.tw",1]],"查什麼：旁邊土地的分區和範圍，看能不能一起合併開發。先準備地段、地號。"],
+  ["13 有沒有路可以進出","wait","還要再查",(t.inc>1?"多筆要逐筆確認是否每筆都臨路":"單筆確認是否臨路")+"（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看地籍與周邊）","https://easymap.moi.gov.tw/Z10Web/Index",1]],"查什麼：地旁邊有沒有計畫道路、路開通了沒。先準備地段、地號。"],
+  ["14 路有多寬","wait","還要再查","路寬影響能蓋多少，要對土管（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看地籍與周邊）","https://easymap.moi.gov.tw/Z10Web/Index",1]],"查什麼：臨接道路的寬度（路越寬，通常能蓋越多）。先準備地段、地號。"],
+  ["15 旁邊的地能不能一起買","wait","還要再查","看周邊未開發土地合併機會（示範）","點連結查",[["去政府網站查：全國土地使用分區圖台","https://ngis.nlma.gov.tw/"],["地籍圖資網路便民服務（看周邊地號）","https://easymap.moi.gov.tw/Z10Web/Index",1]],"查什麼：旁邊土地的分區和範圍，看能不能一起合併開發。先準備地段、地號。"],
   ["16 能不能拿到政府獎勵容積","wait","還要再查","查土管獎勵措施（示範）","點連結查",cityPlanLinks,"查什麼：土管裡有沒有獎勵容積、這塊地符不符合。先準備地段、地號。"],
   ["17 有哪些獎勵可以選","wait","還要再查","依分區與條件逐項確認（示範）","點連結查",isNTPC?cityPlanLinks:[["去政府網站查：各縣市都市計畫查詢","https://ngis.nlma.gov.tw/TCDPageD2.aspx"],["臺北市都發局便民服務","https://udd.gov.taipei/QA/article/aasvm2e",1]],"查什麼：可以選的獎勵項目有哪些。先準備地段、地號。"]];
  document.getElementById('checklist').innerHTML=mixedWarn+items.map(c=>{
