@@ -2,17 +2,17 @@
 <title>找地好靈通｜土地整合查詢與坪效分析</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:#eef3f1;color:#12262f;font-size:17px}
-header{background:#082635;color:#fff;padding:14px 16px 10px;text-align:center}
+header{background:linear-gradient(135deg,#041824,#082635 55%,#0b4a5f);color:#fff;padding:22px 16px 16px;text-align:center;border-bottom:3px solid #b8912a;box-shadow:0 4px 18px rgba(8,38,53,.25)}
 header h1{margin:0;font-size:26px;letter-spacing:2px}header .slogan{color:#e8c96a;font-weight:700;margin-top:4px;font-size:15px}
 .legend{display:flex;gap:14px;justify-content:center;padding:8px;background:#fff;border-bottom:2px solid #b8912a;font-weight:700;font-size:15px;flex-wrap:wrap}
 .mode{display:flex;gap:10px;padding:12px 14px 0;max-width:760px;margin:auto}
 .mode button{flex:1;padding:12px;border:2px solid #0b6b5f;border-radius:14px;background:#fff;font-size:17px;font-weight:800;cursor:pointer}
-.mode button.on{background:#0b6b5f;color:#fff}
+.mode button.on{background:linear-gradient(135deg,#0b6b5f,#0e8574);color:#fff;box-shadow:0 6px 16px rgba(11,107,95,.3)}
 .steps{display:flex;gap:8px;padding:12px 14px;max-width:760px;margin:auto;position:sticky;top:0;background:#eef3f1;z-index:50}
 .steps button{flex:1;padding:12px 4px;border:2px solid #082635;border-radius:14px;background:#fff;font-size:16px;font-weight:800;cursor:pointer}
-.steps button.on{background:#082635;color:#fff}
+.steps button.on{background:linear-gradient(135deg,#082635,#0b4a5f);color:#fff;border-color:#b8912a;box-shadow:0 6px 16px rgba(8,38,53,.3)}
 main{max-width:760px;margin:auto;padding:0 14px 40px}
-section.step{display:none;background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 2px 10px rgba(8,38,53,.08)}
+section.step{display:none;background:linear-gradient(180deg,#ffffff,#fbfaf6);border:1px solid #e3d9bd;border-radius:20px;padding:20px 16px;box-shadow:0 10px 30px rgba(8,38,53,.12)}
 section.step.on{display:block}
 h2{margin:0 0 14px;color:#082635;font-size:21px}
 .field{margin-bottom:16px}.field label{display:block;font-weight:800;margin-bottom:6px}
@@ -20,9 +20,9 @@ h2{margin:0 0 14px;color:#082635;font-size:21px}
 .helpBtn{border:2px solid #b8912a;background:#fdf6e0;border-radius:999px;padding:3px 12px;font-weight:800;cursor:pointer;font-size:14px;margin-left:8px}
 .help{display:none;background:#fdf6e0;border:1px solid #b8912a;border-radius:12px;padding:12px;margin-top:8px;line-height:1.7}
 .help.on{display:block}
-.bigBtn{width:100%;padding:16px;font-size:19px;font-weight:900;border:0;border-radius:14px;background:#0b6b5f;color:#fff;cursor:pointer;margin-top:6px}
-.goldBtn{background:#b8912a}.navBtn{width:100%;padding:14px;font-size:17px;font-weight:800;border:2px solid #082635;border-radius:14px;background:#fff;cursor:pointer;margin-top:14px}
-.card{border:2px solid #0b6b5f;border-radius:14px;padding:14px;margin:12px 0;line-height:1.8}
+.bigBtn{width:100%;padding:16px;font-size:19px;font-weight:900;border:0;border-radius:14px;background:linear-gradient(135deg,#0b6b5f,#0e8574);color:#fff;cursor:pointer;margin-top:6px;box-shadow:0 6px 16px rgba(11,107,95,.28)}
+.goldBtn{background:linear-gradient(135deg,#8a6d14,#b8912a 55%,#d4af37);box-shadow:0 6px 16px rgba(184,145,42,.35)}.navBtn{width:100%;padding:14px;font-size:17px;font-weight:800;border:2px solid #082635;border-radius:14px;background:#fff;cursor:pointer;margin-top:14px}
+.card{border:1.5px solid #0b6b5f;border-left:6px solid #b8912a;border-radius:16px;padding:16px;margin:12px 0;line-height:1.8;background:#fff;box-shadow:0 6px 18px rgba(8,38,53,.09)}
 .card b.t{font-size:18px}.tag{background:#fdf6e0;border:1px solid #b8912a;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:700}
 .govBtn{display:block;width:100%;margin:8px 0;padding:12px 14px;border:2px solid #082635;border-radius:12px;color:#082635;text-decoration:none;font-weight:800;background:#fff;cursor:pointer;font-size:16px;text-align:center;line-height:1.5;word-break:keep-all}
 .card b.t{display:block;line-height:1.5;word-break:keep-all}
@@ -78,7 +78,7 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 <button class="govBtn" onclick="demo()">▶ 教學示範：士林三玉段五小段276</button></p>
 <div id="result"></div>
 <div id="mapArea"></div>
-<button class="bigBtn goldBtn" onclick="makeReport()">📄 產生完整查詢報告書</button>
+<button class="bigBtn goldBtn" onclick="makeReport()">📄 免費預覽查詢報告書</button><p class="small">免費：查詢＋報告書預覽。付費：完整報告書下載＋雲端存檔（示範價格，尚未真收款）。</p>
 <button class="navBtn" onclick="goStep(2)">下一步：看條件 →</button>
 </section>
 
@@ -118,9 +118,9 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 
 <section class="step" id="step3"><h2>👉 步驟3 存檔</h2>
 <p id="saveDesc">🌱 小白版存資訊：位置、面積、分區、地圖，存起來傳給家人看。</p>
-<button class="bigBtn" onclick="saveLocal()">💾 存到這支手機</button>
-<button class="bigBtn goldBtn" onclick="makeReport()">📄 下載完整查詢報告書</button>
-<p class="small">示範收費（未定案、不真收款）：查詢當天99元/天；雲端存檔單專案30元或月費99元，查詢與存檔分開計費。前5筆免費、後5筆看廣告。</p>
+<button class="bigBtn" onclick="saveLocal()">💾 免費暫存到這支手機</button>
+<button class="bigBtn goldBtn" onclick="payReport()">🔒 付費解鎖完整報告書下載</button>
+<p class="small">收費邏輯（示範、未真收款）：免費查詢與報告書預覽；付費才可下載完整報告書與雲端存檔。查詢當天99元/天、雲端存檔單專案30元或月費99元，查詢與存檔分開計費。前5筆免費、後5筆看廣告。</p>
 <div id="savedList"></div>
 <button class="navBtn" onclick="goStep(2)">← 上一步：看條件</button>
 </section>
@@ -302,13 +302,14 @@ pfOut.style.display='block';pfOut.innerHTML='👉 建築面積上限 <b>'+buildM
 function calcBs(){const ping=parseFloat(pfPing.value)||0,cov=(parseFloat(pfCov.value)||0)/100,floors=parseFloat(bsFloors.value)||0,per=parseFloat(bsPerCar.value)||12;
 const area=ping*cov*floors,cars=per?Math.floor(area/per):0;
 bsOut.style.display='block';bsOut.innerHTML='👉 地下室估算面積 <b>'+area.toFixed(1)+' 坪</b>（'+floors+'層）<br>車位估算 <b>約 '+cars+' 輛</b>（每車位含車道 '+per+' 坪）<br><span class="small">估算值，實際依開挖率、建築技術規則與土管確認。</span>';}
+function payReport(){alert('🔒 完整報告書下載是付費功能（示範，尚未真收款）\n免費可先預覽；付費後可下載完整報告書＋雲端存檔。\n示範價：查詢當天99元／雲端存檔單專案30元或月費99元。');}
 function makeReport(){if(isDemo){alert('這是教學範例，請先查自己的地再產生報告書');return;}if(!parcels.length){alert('先查一塊地，再產生報告書');goStep(1);return;}
 const total=parcels.reduce((s,p)=>s+(p.include===false?0:(p.ping||0)),0);
-const html='<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>找地好靈通查詢報告書</title><style>body{font-family:sans-serif;max-width:760px;margin:auto;padding:24px;color:#12262f}h1{color:#082635;border-bottom:3px solid #b8912a;padding-bottom:8px}.card{border:2px solid #0b6b5f;border-radius:12px;padding:14px;margin:12px 0;line-height:1.8}</style></head><body>'+
-'<h1>👉 找地好靈通 完整查詢報告書</h1><p>政府資訊整合，平台輕鬆搞定，讓你省時不費力，簡單看得懂！</p>'+
+const html='<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>找地好靈通查詢報告書</title><style>body{font-family:sans-serif;max-width:760px;margin:auto;padding:28px 20px;color:#12262f;background:linear-gradient(180deg,#f4f1e6,#fff)}h1{color:#fff;background:linear-gradient(135deg,#082635,#0b4a5f);border-bottom:4px solid #b8912a;padding:20px;border-radius:16px}.card{border:1.5px solid #0b6b5f;border-left:6px solid #b8912a;border-radius:16px;padding:16px;margin:12px 0;line-height:1.9;background:#fff;box-shadow:0 6px 18px rgba(8,38,53,.1)}</style></head><body>'+
+'<h1>👉 找地好靈通 查詢報告書（免費預覽）</h1><p>政府資訊整合，平台輕鬆搞定，讓你省時不費力，簡單看得懂！</p><p style="background:#fdf6e0;border:2px solid #b8912a;border-radius:12px;padding:12px"><b>🔒 這是免費預覽版。</b>完整報告書下載與雲端存檔為付費功能（示範，尚未真收款）。</p>'+
 parcels.map((p,i)=>'<div class="card"><b>第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>面積：'+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）':'待填')+'<br>分區：'+esc(p.zone)+'</div>').join('')+
 ((mode==='p'&&document.getElementById('pfOut').style.display!=='none')?'<div class="card"><b>專業版坪效分析</b><br>'+document.getElementById('pfOut').innerHTML+'</div>':'')+'<p><b>加總：'+total.toFixed(2)+' 坪</b></p><p>🏛️ 驗證來源：臺北市政府地籍/分區圖層、新北市城鄉資訊平台與地政資訊易找查、內政部實價登錄 lvr.land.moi.gov.tw</p>'+'<p>🏛️ 資料來源：政府公開資訊（臺北市政府地籍/分區圖層、新北市政府開放資料），正式以謄本與分區證明為準。</p></body></html>';
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='找地好靈通查詢報告書.html';a.click();}
+const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();}else alert('請允許開啟新視窗看預覽');}
 function saveLocal(){if(isDemo){alert('這是教學範例，請先查自己的地再存檔');return;}if(!parcels.length){alert('先查一塊地再存檔');return;}
 const key=mode==='p'?'zhaodi-pro':'zhaodi-beginner';const arr=JSON.parse(localStorage.getItem(key)||'[]');
 arr.push({t:new Date().toLocaleString('zh-TW'),parcels:parcels.map(p=>({county:p.county,district:p.district,section:p.section,sub:p.sub,lot:p.lot,ping:p.ping,zone:p.zone}))});
