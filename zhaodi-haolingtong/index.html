@@ -146,6 +146,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 .iconLegend{display:flex;flex-wrap:wrap;gap:8px 18px;background:#fff;border:2px solid #cfe3dc;border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:800;line-height:1.6}.iconLegend .gov{color:#0b4f6c}.iconLegend .ours{color:#0f766e}
 .nextbtn,.bigbtn{text-align:center;line-height:1.45;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .bigbtn small,.nextbtn small{display:block;font-size:13px;font-weight:700;opacity:.82;margin-top:3px;line-height:1.45}
+.help{display:inline-block;vertical-align:middle;margin:4px 0}.help>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px}.help>summary::-webkit-details-marker{display:none}.help[open]{display:block;background:#fffaf0;border:2px dashed #c79a2e;border-radius:14px;padding:10px 14px;line-height:1.75;font-size:15px}.help[open]>summary{margin-bottom:6px}
 .guideBox{background:#fffaf0;border:2px dashed #c79a2e;border-radius:15px;padding:14px 16px;margin:12px 0;line-height:1.8;font-size:15.5px}
 .guideBox b{color:var(--navy)}
 .guideBox ol{margin:6px 0 0 1.35em}
@@ -180,7 +181,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <button id="userModePro" onclick="setUserMode('pro')"><b>🏗️ 專業版</b><small>再做分析<br>坪效・地下車位・方案・存分析</small></button>
 </div>
 <div class="modeNote" id="modeNote">🌱 <b>小白版：</b>查土地 → 看條件 → 存檔。</div>
-<div class="iconLegend" aria-label="圖示說明"><span class="gov">🏛️ 政府連結</span><span>點了去政府系統看／驗證</span><span class="ours">✨ 我們整合</span><span>找地好靈通幫你整理好的資料與分析</span></div>
+<div class="iconLegend" aria-label="圖示說明"><span class="gov">🏛️ 政府連結</span><span class="ours">✨ 我們整合</span><details class="help"><summary>？</summary>🏛️ 點了去政府系統驗證；✨ 我們幫你整理好的資料。</details></div>
 <nav class="stepnav" id="stepNav">
 <button data-step="step1" onclick="goStep('step1')"><small>步驟1</small>查土地</button>
 <button data-step="step2" onclick="goStep('step2')"><small>步驟2</small>看條件</button>
@@ -192,32 +193,6 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 
 <section class="step active" id="step1">
 <span class="progress" data-progress="1">步驟 1/3</span><h2><span class="no">1</span>查土地</h2>
-<p class="hint">先查土地：選縣市、行政區、地段、小段，再填地號按「查詢」。查到的地勾選就好，面積自動加總；相不相連系統會判讀，不用自己確認。</p>
-<div class="guideBox beginner-only">✨ 選縣市、行政區、地段，填地號按「查詢」就好，查完自動勾選加總。</div>
-<div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
-<details class="fold" id="foldMap"><summary>✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）（點此收合／展開）</summary>
-<p class="hint">臺北市地筆的政府圖層套繪與標註，點開看。</p>
-<div class="row">
-<button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
-<button class="bigbtn" id="layerStreet" onclick="setLayer('street')">建物街道套繪</button>
-<button class="bigbtn" id="layerSat" onclick="setLayer('sat')">衛星地形套繪</button>
-</div>
-<canvas id="mapCanvas" width="1000" height="680"></canvas>
-<div class="mapsectionlegend" id="mapSectionLegend"></div>
-<div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
-<button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
-<details class="fold" id="foldNtpcMap"><summary>✨ 🗺️ 新北市分區地圖：三種套繪＋點選查分區（我們整合）（點此收合／展開）</summary>
-<p class="hint">拖曳找到那塊地、點下去查分區，再按下方按鈕填入。判讀僅供參考，正式以分區證明為準。</p>
-<div class="row">
-<button class="bigbtn on" id="ntpcLayerurban" onclick="setNtpcLayer('urban')">都市計畫套繪</button>
-<button class="bigbtn" id="ntpcLayerstreet" onclick="setNtpcLayer('street')">建物街道套繪</button>
-<button class="bigbtn" id="ntpcLayersat" onclick="setNtpcLayer('sat')">衛星地形套繪</button>
-</div>
-<div class="row" style="margin-top:8px"><button class="bigbtn" onclick="ntpcZoom(1)">＋ 放大</button><button class="bigbtn" onclick="ntpcZoom(-1)">－ 縮小</button></div>
-<canvas id="ntpcCanvas" width="1000" height="680" style="width:100%;height:auto;border:2px solid var(--navy);border-radius:17px;background:#eef4ee;display:block;touch-action:none"></canvas>
-<div class="mapsectionlegend" id="ntpcZoneInfo">✨ 先在上方選新北市行政區、地段、地號查詢，地圖會移到該行政區附近；拖曳找到那塊地，點下去查分區。</div>
-<button class="nextbtn" style="margin-top:8px" onclick="ntpcAssignZone()">✅ 把點選分區填入查詢清單那一筆</button>
-</details>
 <details class="fold" open id="foldQuery"><summary>✨ 🔍 查詢土地（點此收合／展開）</summary>
 <div class="quota" id="quotaBar"></div>
 <div class="qform">
@@ -226,7 +201,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <option value="six" selected>六都</option><option value="north">北部</option><option value="central">中部</option><option value="south">南部</option><option value="east">東部</option><option value="islands">離島／外島</option><option value="all">全國（分組顯示）</option>
 </select>
 <label>縣市</label><select id="fCounty" onchange="onCountyChange()"></select>
-<p class="note" id="countyCoverageNote">全國縣市都可選：臺北市即時政府圖層查詢；新北市全地段選單＋分區地圖點選＋城鄉平台與地政連結；其他縣市先列地筆並附全國政府查詢連結，逐縣市串接中，不假造分區面積。</p></div>
+<details class="help"><summary>？ 說明</summary><p class="note" id="countyCoverageNote">全國縣市都可選：臺北市即時政府圖層查詢；新北市全地段選單＋分區地圖點選＋城鄉平台與地政連結；其他縣市先列地筆並附全國政府查詢連結，逐縣市串接中，不假造分區面積。</p></details></div>
 <div><label>行政區<span class="plain">選縣市後自動更新</span></label><select id="fDistrictSel" onchange="onDistrictChange()"></select>
 <input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 士林區" style="display:none;margin-top:8px"></div>
 </div>
@@ -236,7 +211,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div><label>小段<span class="plain">沒有小段就選「無小段」</span></label><select id="fSubSel" onchange="onSubChange()"></select>
 <input id="fSubCustom" type="text" value="" placeholder="自行輸入小段，例如 一小段" style="display:none;margin-top:8px"></div>
 </div>
-<p class="note">行政區、地段、小段是連動下拉選單，像臺北市政府查詢系統一樣選就好，不用自己打；清單裡沒有的，選「✏️ 自行輸入」自己填。原型先放主要行政區與示範地段，正式版接政府地段代碼資料庫完整連動。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">行政區、地段、小段是連動下拉選單，像臺北市政府查詢系統一樣選就好，不用自己打；清單裡沒有的，選「✏️ 自行輸入」自己填。原型先放主要行政區與示範地段，正式版接政府地段代碼資料庫完整連動。</p></details>
 <label>地號<span class="plain">一筆就打一筆（例如 100）；多筆用逗號分開；連續多筆打範圍（例如 100-120）</span></label>
 <input id="fLot" type="text" inputmode="numeric" value="" placeholder="例如 100">
 <button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">🔍 查詢</button>
@@ -244,7 +219,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <button class="bigbtn" onclick="loadCase('neihu')">載入士林範例</button>
 <button class="bigbtn" style="border-color:#dc2626;color:#dc2626" onclick="clearAllProject()">🧹 清除全部／新專案</button>
 </div>
-<p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。士林三玉段五小段 276 是小白版預載範例，已用政府地籍輪廓套繪並在本平台標註地號；政府站連結保留對應查詢，政府站只顯示範圍、未標地號時，以本平台標註為準對照。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單；政府圖層沒有登記面積，面積請自己填或申請謄本確認。查詢失敗也會把地筆列出來並附政府連結，不會空白。士林三玉段五小段 276 是小白版預載範例，已用政府地籍輪廓套繪並在本平台標註地號；政府站連結保留對應查詢，政府站只顯示範圍、未標地號時，以本平台標註為準對照。</p></details>
 <div class="qcond" id="queryCondition">目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。</div>
 </div></details>
 <details class="fold" open id="foldList"><summary>✨ 📋 查詢清單與你選的地（點此收合／展開）</summary>
@@ -259,19 +234,43 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <h3 style="margin:16px 0 10px">你選的地（第1筆、第2筆…）</h3>
 <div id="parcels"></div>
 <div class="confirmbar" id="confirmBar"></div></details>
+<div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
+<details class="fold" id="foldMap"><summary>✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）（點此收合／展開）</summary>
+<details class="help"><summary>？ 說明</summary><p class="hint">臺北市地筆的政府圖層套繪與標註，點開看。</p></details>
+<div class="row">
+<button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
+<button class="bigbtn" id="layerStreet" onclick="setLayer('street')">建物街道套繪</button>
+<button class="bigbtn" id="layerSat" onclick="setLayer('sat')">衛星地形套繪</button>
+</div>
+<canvas id="mapCanvas" width="1000" height="680"></canvas>
+<div class="mapsectionlegend" id="mapSectionLegend"></div>
+<div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
+<button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
+<details class="fold" id="foldNtpcMap"><summary>✨ 🗺️ 新北市分區地圖：三種套繪＋點選查分區（我們整合）（點此收合／展開）</summary>
+<details class="help"><summary>？ 說明</summary><p class="hint">拖曳找到那塊地、點下去查分區，再按下方按鈕填入。判讀僅供參考，正式以分區證明為準。</p></details>
+<div class="row">
+<button class="bigbtn on" id="ntpcLayerurban" onclick="setNtpcLayer('urban')">都市計畫套繪</button>
+<button class="bigbtn" id="ntpcLayerstreet" onclick="setNtpcLayer('street')">建物街道套繪</button>
+<button class="bigbtn" id="ntpcLayersat" onclick="setNtpcLayer('sat')">衛星地形套繪</button>
+</div>
+<div class="row" style="margin-top:8px"><button class="bigbtn" onclick="ntpcZoom(1)">＋ 放大</button><button class="bigbtn" onclick="ntpcZoom(-1)">－ 縮小</button></div>
+<canvas id="ntpcCanvas" width="1000" height="680" style="width:100%;height:auto;border:2px solid var(--navy);border-radius:17px;background:#eef4ee;display:block;touch-action:none"></canvas>
+<div class="mapsectionlegend" id="ntpcZoneInfo">✨ 先在上方選新北市行政區、地段、地號查詢，地圖會移到該行政區附近；拖曳找到那塊地，點下去查分區。</div>
+<button class="nextbtn" style="margin-top:8px" onclick="ntpcAssignZone()">✅ 把點選分區填入查詢清單那一筆</button>
+</details>
 <button class="nextbtn" onclick="goStep('step2')">下一步：看這塊地的條件 →</button>
 </section>
 
 <section class="step" id="step2">
 <span class="progress" data-progress="2">步驟 2/3</span><h2><span class="no">2</span>看條件</h2>
-<p class="hint">依第 1 步選的地即時歸納：一筆看單筆結果，多筆看歸納結果。分區不同（例如住宅區和商業區）條件不一樣，會分開列。綠色＝查到了，黃色＝還要再查（每項有政府網站按鈕，點了新分頁開啟，照地段地號查），紅色＝免費先套繪、精確要謄本。內容為示範值，正式以政府查詢為準。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint">依第 1 步選的地即時歸納：一筆看單筆結果，多筆看歸納結果。分區不同（例如住宅區和商業區）條件不一樣，會分開列。綠色＝查到了，黃色＝還要再查（每項有政府網站按鈕，點了新分頁開啟，照地段地號查），紅色＝免費先套繪、精確要謄本。內容為示範值，正式以政府查詢為準。</p></details>
 <div id="checklist"></div>
 <details class="fold" id="foldRealPrice"><summary>✨ 💰 實價登錄比較（我們整合，點此展開）</summary>
-<p class="hint">進階版看兩件事：<b>同地號最新一次成交</b>，和<b>同地段周邊成交比較</b>。正式版每月 1、11、21 日下載內政部實價登錄批次資料自建索引（不爬查詢網站）；現在原型先給官方入口＋手動比較表，你查到的成交填進來，系統自動算單價／坪與中位數。持分移轉、特殊交易、小面積畸零地單價容易失真，勾「特殊／持分」就不列入中位數。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint">進階版看兩件事：<b>同地號最新一次成交</b>，和<b>同地段周邊成交比較</b>。正式版每月 1、11、21 日下載內政部實價登錄批次資料自建索引（不爬查詢網站）；現在原型先給官方入口＋手動比較表，你查到的成交填進來，系統自動算單價／坪與中位數。持分移轉、特殊交易、小面積畸零地單價容易失真，勾「特殊／持分」就不列入中位數。</p></details>
 <div id="realPriceTarget" class="qcond"></div>
 <a class="govbtn" href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener">🏛️ 👉 內政部實價登錄查詢（小白查這裡）↗</a><div style="margin-top:10px;padding:12px 14px;background:#fff8e6;border:2px dashed #d9a441;border-radius:13px;line-height:1.75"><b>✨ 🧭 我帶你查（以士林三玉段五小段276為例）</b><br>① 點上方按鈕進「內政部不動產交易實價查詢」<br>② 交易類別選「<b>土地</b>」（查土地成交；房屋選建物）<br>③ 縣市選「<b>臺北市</b>」→ 行政區「<b>士林區</b>」<br>④ 地段選「<b>三玉段五小段</b>」，地號輸入「<b>276</b>」查同地號；查不到就把地號清空，只查三玉段五小段看周邊成交<br>⑤ 按「<b>查詢</b>」→ 看成交日期、總價、面積；把查到的填回下方比較表，系統自動算萬／坪<br><small>⚠️ 不要用 plvr 資料供應系統，那是登入下載批次資料給業者用的，小白查不到；本平台正式版才會用它每月建索引。</small></div>
 <a class="govbtn alt" href="https://easymap.moi.gov.tw/Z10Web/Normal" target="_blank" rel="noopener">🏛️ 地籍圖資便民服務（面積／公告現值對照）↗</a>
-<p class="note">查法：照上面已選縣市、行政區、地段、地號查同地號歷次成交，再查同地段最近土地成交。實價登錄有申報時間差，最新成交約一個多月前簽約，不是即時行情；查不到不代表沒成交。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">查法：照上面已選縣市、行政區、地段、地號查同地號歷次成交，再查同地段最近土地成交。實價登錄有申報時間差，最新成交約一個多月前簽約，不是即時行情；查不到不代表沒成交。</p></details>
 <div class="row">
 <div><label>成交年月<span class="plain">例如 2026-08</span></label><input id="rpDate" type="text" placeholder="2026-08"></div>
 <div><label>地號／位置</label><input id="rpLot" type="text" placeholder="例如 134 地號"></div>
@@ -293,8 +292,8 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 
 <section class="step beginner-only" id="stepSave">
 <span class="progress" data-progress="3">步驟 3/3</span><h2><span class="no">3</span>存檔保留（小白版內容）</h2>
-<div class="whereBox"><b>✨ 📂 存檔會放在哪裡？照這樣找</b><ol><li>幫專案取名字，按下方「存檔」。</li><li>存檔先存在<b>這台手機／電腦</b>，本頁下方「我的存檔」清單立刻出現。</li><li>下次回來先是空白新專案；要看舊的，回到這個存檔步驟，在清單按「開啟」。</li><li>換手機／電腦不會自動跟過去：用「匯出檔案」把檔案傳過去再「匯入檔案」，或用下方雲端存檔。</li><li>清除瀏覽器資料可能讓本機存檔消失；重要的請匯出或雲端保留。</li></ol><p style="margin-top:8px">小白版存<b>資訊</b>：位置、面積、分區、公設、三種套繪圖、實價比較、政府驗證連結。專業版操作完全相同，只是內容多分析。兩邊分開編號、不互相覆蓋。</p></div>
-<div class="feeBox"><b>💰 費用分開算，先講清楚</b><table><tr><th>查詢</th><td>前 5 筆免費；第 6–10 筆看 20 秒廣告；再多開通當天不限，示範 <b>99 元／天</b>。</td></tr><tr><th>存檔</th><td>存在這台裝置、匯出檔案、下載報告：<b>免費</b>。雲端保留另外收，示範 <b>單專案 30 元</b>或<b>月費 99 元</b>。</td></tr></table><p style="margin-top:8px">兩個 99 不一樣：一個是查詢當天權限，一個是雲端存檔月費，不綁在一起。價格待定案，現在示範不收款。</p></div>
+<details class="help"><summary>？ 存檔放哪裡</summary><div class="whereBox"><b>✨ 📂 存檔會放在哪裡？照這樣找</b><ol><li>幫專案取名字，按下方「存檔」。</li><li>存檔先存在<b>這台手機／電腦</b>，本頁下方「我的存檔」清單立刻出現。</li><li>下次回來先是空白新專案；要看舊的，回到這個存檔步驟，在清單按「開啟」。</li><li>換手機／電腦不會自動跟過去：用「匯出檔案」把檔案傳過去再「匯入檔案」，或用下方雲端存檔。</li><li>清除瀏覽器資料可能讓本機存檔消失；重要的請匯出或雲端保留。</li></ol><p style="margin-top:8px">小白版存<b>資訊</b>：位置、面積、分區、公設、三種套繪圖、實價比較、政府驗證連結。專業版操作完全相同，只是內容多分析。兩邊分開編號、不互相覆蓋。</p></div></details>
+<details class="help"><summary>？ 費用說明</summary><div class="feeBox"><b>💰 費用分開算，先講清楚</b><table><tr><th>查詢</th><td>前 5 筆免費；第 6–10 筆看 20 秒廣告；再多開通當天不限，示範 <b>99 元／天</b>。</td></tr><tr><th>存檔</th><td>存在這台裝置、匯出檔案、下載報告：<b>免費</b>。雲端保留另外收，示範 <b>單專案 30 元</b>或<b>月費 99 元</b>。</td></tr></table><p style="margin-top:8px">兩個 99 不一樣：一個是查詢當天權限，一個是雲端存檔月費，不綁在一起。價格待定案，現在示範不收款。</p></div></details>
 <label>專案名稱<span class="plain">幫這塊地取個名字，之後比較好找</span></label>
 <input id="beginnerProjectName" type="text" value="" placeholder="例如：大安仁愛段100">
 <div class="toast" id="beginnerSaveToast2"></div>
@@ -305,20 +304,20 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 </div>
 <input id="beginnerImportFile" type="file" accept=".json,application/json" style="display:none" onchange="importProject(this)">
 <button class="bigbtn" onclick="downloadReport('beginner')">📄 下載報告<small>給人看，可傳 LINE／印出來</small></button>
-<p class="note"><b>匯出／匯入</b>是把專案檔帶著走（換手機、傳給別人再打開）；<b>下載報告</b>是給人看的頁面，可傳 LINE 或印出來，不用再匯入。兩邊存檔方式相同，差別只在內容。</p>
+<details class="help"><summary>？ 說明</summary><p class="note"><b>匯出／匯入</b>是把專案檔帶著走（換手機、傳給別人再打開）；<b>下載報告</b>是給人看的頁面，可傳 LINE 或印出來，不用再匯入。兩邊存檔方式相同，差別只在內容。</p></details>
 <div style="border:2px dashed #94a3b8;border-radius:12px;padding:14px;margin-top:14px;background:#f8fafc">
 <h3 style="margin:0 0 8px">☁️ 雲端存檔（獨立計費）</h3>
-<p class="note" style="margin:0 0 10px">雲端存檔是把專案放在網路上，換手機登入也能開。一個專案檔案很小，可保留多個專案；正式版容量與保留期限會在付款前寫清楚。雲端和查詢分開收費：想長期保留才付，不想留就不付。示範價格（待定案）：單專案 30 元，或月費 99 元。</p>
+<details class="help"><summary>？ 說明</summary><p class="note" style="margin:0 0 10px">雲端存檔是把專案放在網路上，換手機登入也能開。一個專案檔案很小，可保留多個專案；正式版容量與保留期限會在付款前寫清楚。雲端和查詢分開收費：想長期保留才付，不想留就不付。示範價格（待定案）：單專案 30 元，或月費 99 元。</p></details>
 <div class="row">
 <button class="bigbtn" id="beginnerCloudPlanProject" onclick="selectCloudPlan('project')">單專案 30 元（示範）</button>
 <button class="bigbtn" id="beginnerCloudPlanMonth" onclick="selectCloudPlan('month')">月費 99 元（示範）</button>
 </div>
-<p class="note" id="beginnerCloudPlanNote">先選方案，再按雲端存檔。正式版流程：LINE 登入 → LINE Pay 公司商家付款 → 電子發票 → 上傳雲端。現在示範不登入、不收款、不上傳，只先存在這台裝置。</p>
+<details class="help"><summary>？ 說明</summary><p class="note" id="beginnerCloudPlanNote">先選方案，再按雲端存檔。正式版流程：LINE 登入 → LINE Pay 公司商家付款 → 電子發票 → 上傳雲端。現在示範不登入、不收款、不上傳，只先存在這台裝置。</p></details>
 <button class="bigbtn" style="width:100%" onclick="cloudArchiveDemo('beginner')">☁️ 雲端存檔（示範）<small>現在不收款、不上傳</small></button>
 </div>
 <details class="fold tmExample" data-example="beginner" ontoggle="fillTmExample(this)" style="margin-top:10px;background:#fff;border:2px solid #0f766e;border-radius:14px;padding:10px">
 <summary style="cursor:pointer;font-weight:800;color:#0f766e">👀 先看範例：天母案例小白存檔長這樣（點開看）</summary>
-<p class="hint" style="margin:8px 0">✨ 我們整合範例：臺北市士林區天母段一小段 2 地號，686.63㎡（207.71坪），第三種住宅區。小白版存檔內容為資訊：位置、面積、分區、實價登錄入口與三種套繪標註圖，不含坪效利潤；存檔方式與專業版相同。點圖片可放大。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint" style="margin:8px 0">✨ 我們整合範例：臺北市士林區天母段一小段 2 地號，686.63㎡（207.71坪），第三種住宅區。小白版存檔內容為資訊：位置、面積、分區、實價登錄入口與三種套繪標註圖，不含坪效利潤；存檔方式與專業版相同。點圖片可放大。</p></details>
 <div class="tmExampleBody"></div>
 </details>
 <h3 style="margin:16px 0 10px">我的存檔（🌱 小白版內容／🏗️ 專業版內容）</h3>
@@ -328,7 +327,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 
 <section class="step pro-only" id="step3">
 <span class="progress" data-progress="3">步驟 3/5</span><h2><span class="no">3</span>算坪效</h2>
-<p class="hint">數字都先填好了，直接往下看結果就好。想換案例就點下面按鈕。建築師版只看能蓋多少，建商版看能賣多少、賺多少。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint">數字都先填好了，直接往下看結果就好。想換案例就點下面按鈕。建築師版只看能蓋多少，建商版看能賣多少、賺多少。</p></details>
 <div class="warnbox" id="zoneNote" style="display:none"></div>
 <div class="row">
 <button class="bigbtn" id="caseNeihu" onclick="loadCase('neihu')">載入士林範例</button>
@@ -351,14 +350,14 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 </details>
 <div id="devInputs" style="display:none">
 <label>公設比（%）<span class="plain">大廳、走廊、電梯等公共空間占的比例；比例越高，能賣的坪數越多。預設 27% 就好</span></label><input id="inPublic" type="number" inputmode="decimal" step="0.1" value="27">
-<p class="note">專有面積＝允建容積×1.17（陽台 0.12＋雨遮外皮 0.05）；銷坪係數＝1.17÷（1－公設比）；銷售面積＝允建容積×銷坪係數。公設比 20%→係數 1.46、27%→1.60、30%→1.67、32.5%→1.73，公設比越高銷售面積越多。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">專有面積＝允建容積×1.17（陽台 0.12＋雨遮外皮 0.05）；銷坪係數＝1.17÷（1－公設比）；銷售面積＝允建容積×銷坪係數。公設比 20%→係數 1.46、27%→1.60、30%→1.67、32.5%→1.73，公設比越高銷售面積越多。</p></details>
 <label>賣價（萬／坪）<span class="plain">一坪打算賣多少錢</span></label><input id="inPrice" type="number" inputmode="decimal" value="110">
 <label>蓋房成本（萬／坪）<span class="plain">蓋一坪大約花多少錢</span></label><input id="inBuild" type="number" inputmode="decimal" value="30">
 <label>買地成本（萬）<span class="plain">土地總共花多少錢；合建不用買地就填 0</span></label><input id="inLand" type="number" inputmode="decimal" value="0">
 </div>
 <div id="basementInputs" style="margin-top:14px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc">
 <h3 style="margin:0 0 4px">地下室與車位</h3>
-<p class="hint" style="margin:0 0 6px">沒有地下規劃和車位分析，總銷金額就不完整。下面先用假設估車位，正式規劃依法定停車需求（都市計畫土地管制規則／建築技術規則）與建築師配置確認。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint" style="margin:0 0 6px">沒有地下規劃和車位分析，總銷金額就不完整。下面先用假設估車位，正式規劃依法定停車需求（都市計畫土地管制規則／建築技術規則）與建築師配置確認。</p></details>
 <label>地下層數（層）<span class="plain">沒有地下規劃就填 0</span></label><input id="inBaseFloors" type="number" inputmode="decimal" step="1" value="0">
 <label>地下每層面積（坪）<span class="plain">依規劃填，沒有就填 0</span></label><input id="inBaseFloorPing" type="number" inputmode="decimal" step="0.01" value="0">
 <label>每車位占面積（坪／位，含車道）<span class="plain">假設值：12.5 坪／位（約 40 平方公尺），可依規劃調整；只是估算假設，不是法規數字</span></label><input id="inParkingPing" type="number" inputmode="decimal" step="0.1" value="12.5">
@@ -375,12 +374,12 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div class="cards" id="results"></div>
 <button class="prevbtn" onclick="goStep('step2')">← 上一步：看條件</button>
 <button class="nextbtn" onclick="goStep('step4')">下一步：比方案 →</button>
-<p class="note">這是粗估，僅供前期參考。獎勵適用與上限、免計容積逐層檢核，實際以都市計畫土地管制規則與主管機關核定、建築師簽證與建照為準。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">這是粗估，僅供前期參考。獎勵適用與上限、免計容積逐層檢核，實際以都市計畫土地管制規則與主管機關核定、建築師簽證與建照為準。</p></details>
 </section>
 
 <section class="step pro-only" id="step4">
 <span class="progress" data-progress="4">步驟 4/5</span><h2><span class="no">4</span>比方案</h2>
-<p class="hint" id="cmpHint">同一個基地（用上面第 3 步的面積與容積率），建築師版比建築坪效與建築面積。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint" id="cmpHint">同一個基地（用上面第 3 步的面積與容積率），建築師版比建築坪效與建築面積。</p></details>
 <div class="cmp">
 <div class="plan" id="planA"><h3>方案 A</h3>
 <label>獎勵＋移轉（%）<span class="plain">政府多給＋買來的容積</span></label><input id="aBonus" type="number" inputmode="decimal" value="0">
@@ -393,15 +392,15 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <label>賣價（萬／坪）</label><input id="bPrice" type="number" inputmode="decimal" value="105"></div>
 <div class="res" id="resB"></div></div>
 </div>
-<p class="note">建築師版只比建築面積與建築坪效；建商版才以銷坪係數＝1.17÷（1－公設比）換銷售面積並算利潤（基礎公設比 27% → 係數 1.60）（簡化概估：（房屋＋車位收入）−營建−地下造價−土地−廣告5%，車位單價／地下造價未填時總銷與成本不完整，完整版照基地分析表 F21–F33）。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">建築師版只比建築面積與建築坪效；建商版才以銷坪係數＝1.17÷（1－公設比）換銷售面積並算利潤（基礎公設比 27% → 係數 1.60）（簡化概估：（房屋＋車位收入）−營建−地下造價−土地−廣告5%，車位單價／地下造價未填時總銷與成本不完整，完整版照基地分析表 F21–F33）。</p></details>
 <button class="prevbtn" onclick="goStep('step3')">← 上一步：算坪效</button>
 <button class="nextbtn" onclick="goStep('step5')">下一步：存檔 →</button>
 </section>
 
 <section class="step pro-only" id="step5">
 <span class="progress" data-progress="5">步驟 5/5</span><h2><span class="no">5</span>存檔保留（專業版內容）</h2>
-<div class="whereBox"><b>✨ 📂 存檔會放在哪裡？照這樣找</b><ol><li>幫專案取名字，按下方「存檔」。</li><li>存檔先存在<b>這台手機／電腦</b>，本頁下方「我的存檔」清單立刻出現。</li><li>下次回來先是空白新專案；要看舊的，回到這個存檔步驟，在清單按「開啟」。</li><li>換手機／電腦不會自動跟過去：用「匯出檔案」把檔案傳過去再「匯入檔案」，或用下方雲端存檔。</li><li>清除瀏覽器資料可能讓本機存檔消失；重要的請匯出或雲端保留。</li></ol><p style="margin-top:8px">專業版存<b>資訊＋分析</b>：小白資訊全部，再加坪效、地下車位與方案。小白版操作完全相同，只是內容只有資訊。兩邊分開編號、不互相覆蓋。</p></div>
-<div class="feeBox"><b>💰 費用分開算，先講清楚</b><table><tr><th>查詢</th><td>前 5 筆免費；第 6–10 筆看 20 秒廣告；再多開通當天不限，示範 <b>99 元／天</b>。</td></tr><tr><th>存檔</th><td>存在這台裝置、匯出檔案、下載報告：<b>免費</b>。雲端保留另外收，示範 <b>單專案 30 元</b>或<b>月費 99 元</b>。</td></tr></table><p style="margin-top:8px">兩個 99 不一樣：一個是查詢當天權限，一個是雲端存檔月費，不綁在一起。價格待定案，現在示範不收款。</p></div>
+<details class="help"><summary>？ 存檔放哪裡</summary><div class="whereBox"><b>✨ 📂 存檔會放在哪裡？照這樣找</b><ol><li>幫專案取名字，按下方「存檔」。</li><li>存檔先存在<b>這台手機／電腦</b>，本頁下方「我的存檔」清單立刻出現。</li><li>下次回來先是空白新專案；要看舊的，回到這個存檔步驟，在清單按「開啟」。</li><li>換手機／電腦不會自動跟過去：用「匯出檔案」把檔案傳過去再「匯入檔案」，或用下方雲端存檔。</li><li>清除瀏覽器資料可能讓本機存檔消失；重要的請匯出或雲端保留。</li></ol><p style="margin-top:8px">專業版存<b>資訊＋分析</b>：小白資訊全部，再加坪效、地下車位與方案。小白版操作完全相同，只是內容只有資訊。兩邊分開編號、不互相覆蓋。</p></div></details>
+<details class="help"><summary>？ 費用說明</summary><div class="feeBox"><b>💰 費用分開算，先講清楚</b><table><tr><th>查詢</th><td>前 5 筆免費；第 6–10 筆看 20 秒廣告；再多開通當天不限，示範 <b>99 元／天</b>。</td></tr><tr><th>存檔</th><td>存在這台裝置、匯出檔案、下載報告：<b>免費</b>。雲端保留另外收，示範 <b>單專案 30 元</b>或<b>月費 99 元</b>。</td></tr></table><p style="margin-top:8px">兩個 99 不一樣：一個是查詢當天權限，一個是雲端存檔月費，不綁在一起。價格待定案，現在示範不收款。</p></div></details>
 <label>專案名稱<span class="plain">幫這塊地取個名字，之後比較好找</span></label>
 <input id="projectName" type="text" value="" placeholder="例如：大安仁愛段100">
 <div class="toast" id="saveToast"></div>
@@ -412,20 +411,20 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 </div>
 <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importProject(this)">
 <button class="bigbtn" onclick="downloadReport('pro')">📄 下載報告<small>給人看，可傳 LINE／印出來</small></button>
-<p class="note"><b>匯出／匯入</b>是把專案檔帶著走（換手機、傳給別人再打開）；<b>下載報告</b>是給人看的頁面，可傳 LINE 或印出來，不用再匯入。兩邊存檔方式相同，差別只在內容。</p>
+<details class="help"><summary>？ 說明</summary><p class="note"><b>匯出／匯入</b>是把專案檔帶著走（換手機、傳給別人再打開）；<b>下載報告</b>是給人看的頁面，可傳 LINE 或印出來，不用再匯入。兩邊存檔方式相同，差別只在內容。</p></details>
 <div style="border:2px dashed #94a3b8;border-radius:12px;padding:14px;margin-top:14px;background:#f8fafc">
 <h3 style="margin:0 0 8px">☁️ 雲端存檔（獨立計費）</h3>
-<p class="note" style="margin:0 0 10px">雲端存檔是把專案放在網路上，換手機登入也能開。一個專案檔案很小，可保留多個專案；正式版容量與保留期限會在付款前寫清楚。雲端和查詢分開收費：想長期保留才付，不想留就不付。示範價格（待定案）：單專案 30 元，或月費 99 元。</p>
+<details class="help"><summary>？ 說明</summary><p class="note" style="margin:0 0 10px">雲端存檔是把專案放在網路上，換手機登入也能開。一個專案檔案很小，可保留多個專案；正式版容量與保留期限會在付款前寫清楚。雲端和查詢分開收費：想長期保留才付，不想留就不付。示範價格（待定案）：單專案 30 元，或月費 99 元。</p></details>
 <div class="row">
 <button class="bigbtn" id="cloudPlanProject" onclick="selectCloudPlan('project')">單專案 30 元（示範）</button>
 <button class="bigbtn" id="cloudPlanMonth" onclick="selectCloudPlan('month')">月費 99 元（示範）</button>
 </div>
-<p class="note" id="cloudPlanNote">先選方案，再按雲端存檔。正式版流程：LINE 登入 → LINE Pay 公司商家付款 → 電子發票 → 上傳雲端。現在示範不登入、不收款、不上傳，只先存在這台裝置。</p>
+<details class="help"><summary>？ 說明</summary><p class="note" id="cloudPlanNote">先選方案，再按雲端存檔。正式版流程：LINE 登入 → LINE Pay 公司商家付款 → 電子發票 → 上傳雲端。現在示範不登入、不收款、不上傳，只先存在這台裝置。</p></details>
 <button class="bigbtn" style="width:100%" onclick="cloudArchiveDemo('pro')">☁️ 雲端存檔（示範）<small>現在不收款、不上傳</small></button>
 </div>
 <details class="fold tmExample" data-example="pro" ontoggle="fillTmExample(this)" style="margin-top:10px;background:#fff;border:2px solid #0f766e;border-radius:14px;padding:10px">
 <summary style="cursor:pointer;font-weight:800;color:#0f766e">👀 先看範例：天母案例專業存檔長這樣（點開看）</summary>
-<p class="hint" style="margin:8px 0">✨ 我們整合範例：臺北市士林區天母段一小段 2 地號，686.63㎡（207.71坪），第三種住宅區。專業版存檔內容為資訊加分析，含三種套繪標註圖與基地分析坪效表（照基地分析表欄位公式，單價未給標待填）；存檔方式與小白版相同。點圖片可放大。</p>
+<details class="help"><summary>？ 說明</summary><p class="hint" style="margin:8px 0">✨ 我們整合範例：臺北市士林區天母段一小段 2 地號，686.63㎡（207.71坪），第三種住宅區。專業版存檔內容為資訊加分析，含三種套繪標註圖與基地分析坪效表（照基地分析表欄位公式，單價未給標待填）；存檔方式與小白版相同。點圖片可放大。</p></details>
 <div class="tmExampleBody"></div>
 </details>
 <h3 style="margin:16px 0 10px">我的存檔（🌱 小白版內容／🏗️ 專業版內容）</h3>
@@ -446,9 +445,9 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div class="modal" id="payModal"><div class="modalbox">
 <h3>開通當天權限，不限筆數</h3>
 <p>免費 5 筆＋廣告 5 筆都用完了。付費開通<b>當天權限</b>，今天不限筆數，不用儲值、一天一用，隔天自動重置。</p>
-<p style="font-size:26px;font-weight:800;color:#14532d">查詢 99 元／天（示範金額）</p><p class="note">這是查詢當天權限，跟雲端存檔月費 99 元是兩筆、分開算；不開通也能用免費＋廣告額度。</p>
+<p style="font-size:26px;font-weight:800;color:#14532d">查詢 99 元／天（示範金額）</p><details class="help"><summary>？ 說明</summary><p class="note">這是查詢當天權限，跟雲端存檔月費 99 元是兩筆、分開算；不開通也能用免費＋廣告額度。</p></details>
 <button class="nextbtn" onclick="finishPay()">LINE Pay 商家付款（示範，不真的收款）</button>
-<p class="note">正式版：跳轉 LINE Pay 官方付款頁，本站不碰卡號；付款後自動開通至當天午夜並寄電子發票。公司資訊、統一編號、聯絡方式、退費規則將顯示於此（正式上線前填入）。當天權限只含查詢不限筆數；雲端存檔獨立計費，本機存檔、匯出與報告不收費。</p>
+<details class="help"><summary>？ 說明</summary><p class="note">正式版：跳轉 LINE Pay 官方付款頁，本站不碰卡號；付款後自動開通至當天午夜並寄電子發票。公司資訊、統一編號、聯絡方式、退費規則將顯示於此（正式上線前填入）。當天權限只含查詢不限筆數；雲端存檔獨立計費，本機存檔、匯出與報告不收費。</p></details>
 <button class="bigbtn" style="width:100%;margin-top:10px" onclick="previewAd()">📺 預覽廣告解鎖（20 秒示範）</button>
 <button class="bigbtn" style="width:100%;margin-top:10px" onclick="closeQuotaModal('payModal')">先不要，維持 10 筆</button>
 </div></div>
@@ -1009,8 +1008,8 @@ function setAreaSqm(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;const sqm
 const NTPC_AREA_LINKS=[['🏛️ 新北市地政資訊查詢（面積／地籍）','https://www.ntpc.gov.tw/ch/home.jsp?id=ba1637787d9aab8f'],['🏛️ 地籍圖資便民服務 easymap（面積／公告現值）','https://easymap.moi.gov.tw/Z10Web/Normal'],['🏛️ 新北市公告土地現值查詢','https://i.land.ntpc.gov.tw/iland/index.php/land-value/search']];
 function ntpcAreaLinksHTML(x){return '<br><small>📐 面積查這裡（城鄉平台無面積，整合地政系統）：照 '+(x.county||'新北市')+'→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+' 輸入，查到平方公尺填回上面面積欄，自動換坪加總。</small>'+NTPC_AREA_LINKS.map(l=>'<br><a class="govbtn alt" href="'+l[1]+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ '+l[0]+' ↗</a>').join('');}
 function golandURL(x){if(!x.sectcode||x.sectcode.length<6)return null;const m=String(x.id).split('-');const mother=(m[0]||'').padStart(4,'0'),child=(m[1]||'0').padStart(4,'0');return 'https://maps.nlsc.gov.tw/goland/'+x.sectcode[0]+'/'+x.sectcode.slice(2)+mother+child+'/EMAP_B/DMAPS';}
-function easymapBtnHTML(x){const g=golandURL(x);const place=(x.county||'')+(x.district||'')+(x.section||'')+(x.sub||'');const guide='<div style="margin-top:10px;padding:12px 14px;background:#fff8e6;border:2px dashed #d9a441;border-radius:13px;line-height:1.75" onclick="event.stopPropagation()"><b>✨ 🧭 我帶你一步一步查（點開後照做）</b><br><small>⚠️ 誠實說：點按鈕只會開啟政府系統，<b>不會自動查完</b>，要照下面按才會看到 '+x.id+' 地號位置。</small><br>① 點上方按鈕，進入「國土測繪圖資服務雲」地圖畫面<br>⚠️ <b>開啟後地圖會先定位你目前位置</b>（跳出定位允許可按「不允許／封鎖」關掉；已定位到自己附近也沒關係，<b>不要在那裡找</b>，下一步搜尋地段地號就會跳過去）<br>② 找右上角（手機版先點選單 ☰）→「<b>定位查詢</b>」<br>③ 選「<b>地號</b>」頁籤（地號定位）<br>④ 依序選：<b>'+(x.county||'')+' → '+(x.district||'')+' → '+(x.section||'')+(x.sub||'')+'</b><br>⑤ 地號欄輸入：<b style="font-size:18px">'+x.id+'</b>（一次查一筆）<br>⑥ 按「<b>定位</b>」→ 地圖會跳到這塊地並標示範圍<br>⑦ 對照本平台上方地圖的「'+x.id+' 地號」標註，位置一樣就查對了 ✅<br><small>找不到「定位查詢」？先把地圖放大一點，或點右上角圖示列逐個看；查無資料先確認縣市／地段沒選錯。</small></div>';const direct=g?'<br><a class="govbtn" href="'+g+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 👉 開啟國土測繪圖資服務雲，我帶你查這筆 ↗</a>'+guide:guide;return direct+'<br><a class="govbtn alt" href="https://easymap.moi.gov.tw/Z10Web/Normal" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 地籍圖資便民服務查詢頁（面積／公告現值）↗</a><br><small>此連結到查詢圖台頁（非入口），同樣不會自動查完；照「'+(x.county||'')+' → '+(x.district||'')+' → '+(x.section||'')+(x.sub||'')+' → 地號 '+x.id+'」選，驗證面積／公告現值。</small>';}
-function realPriceBtnHTML(x){return '<div style="margin-top:12px;padding-top:10px;border-top:2px solid #cfe3dc"><b>✨ 💰 這筆附近賣多少？實價登錄（我們整合帶你查）</b><br><a class="govbtn" href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 👉 內政部實價登錄查詢（小白查這裡）↗</a><div style="margin-top:10px;padding:12px 14px;background:#fff8e6;border:2px dashed #d9a441;border-radius:13px;line-height:1.75" onclick="event.stopPropagation()"><b>✨ 🧭 我帶你查 '+(x.section||'')+(x.sub||'')+' '+x.id+' 地號</b><br>① 點上方按鈕進「內政部不動產交易實價查詢」<br>② 交易類別選「<b>土地</b>」<br>③ 縣市選「<b>'+(x.county||'')+'</b>」→ 行政區「<b>'+(x.district||'')+'</b>」<br>④ 地段選「<b>'+(x.section||'')+(x.sub||'')+'</b>」，地號輸入「<b style="font-size:18px">'+x.id+'</b>」查同地號；查不到就清空地號，只查同地段看周邊成交<br>⑤ 按「<b>查詢</b>」→ 看成交日期、總價、面積；查到後到步驟2實價登錄比較表填入，自動算萬／坪<br><small>查不到不代表沒成交（申報有時間差）；持分／特殊交易單價易失真，不要直接當行情。</small></div></div>';}
+function easymapBtnHTML(x){const g=golandURL(x);const place=(x.county||'')+(x.district||'')+(x.section||'')+(x.sub||'');const guide='<details class="help" onclick="event.stopPropagation()"><summary>？ 🧭 帶你查這筆</summary><div><b>✨ 照這樣查</b><br><small>⚠️ 誠實說：點按鈕只會開啟政府系統，<b>不會自動查完</b>，要照下面按才會看到 '+x.id+' 地號位置。</small><br>① 點上方按鈕，進入「國土測繪圖資服務雲」地圖畫面<br>⚠️ <b>開啟後地圖會先定位你目前位置</b>（跳出定位允許可按「不允許／封鎖」關掉；已定位到自己附近也沒關係，<b>不要在那裡找</b>，下一步搜尋地段地號就會跳過去）<br>② 找右上角（手機版先點選單 ☰）→「<b>定位查詢</b>」<br>③ 選「<b>地號</b>」頁籤（地號定位）<br>④ 依序選：<b>'+(x.county||'')+' → '+(x.district||'')+' → '+(x.section||'')+(x.sub||'')+'</b><br>⑤ 地號欄輸入：<b style="font-size:18px">'+x.id+'</b>（一次查一筆）<br>⑥ 按「<b>定位</b>」→ 地圖會跳到這塊地並標示範圍<br>⑦ 對照本平台上方地圖的「'+x.id+' 地號」標註，位置一樣就查對了 ✅<br><small>找不到「定位查詢」？先把地圖放大一點，或點右上角圖示列逐個看；查無資料先確認縣市／地段沒選錯。</small></div></details>';const direct=g?'<br><a class="govbtn" href="'+g+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 👉 開啟國土測繪圖資服務雲，我帶你查這筆 ↗</a>'+guide:guide;return direct+'<br><a class="govbtn alt" href="https://easymap.moi.gov.tw/Z10Web/Normal" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 地籍圖資便民服務查詢頁（面積／公告現值）↗</a><br><small>此連結到查詢圖台頁（非入口），同樣不會自動查完；照「'+(x.county||'')+' → '+(x.district||'')+' → '+(x.section||'')+(x.sub||'')+' → 地號 '+x.id+'」選，驗證面積／公告現值。</small>';}
+function realPriceBtnHTML(x){return '<div style="margin-top:12px;padding-top:10px;border-top:2px solid #cfe3dc"><b>✨ 💰 這筆附近賣多少？實價登錄（我們整合帶你查）</b><br><a class="govbtn" href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 👉 內政部實價登錄查詢（小白查這裡）↗</a><div style="margin-top:10px;padding:12px 14px;background:#fff8e6;border:2px dashed #d9a441;border-radius:13px;line-height:1.75" onclick="event.stopPropagation()"><b>✨ 🧭 我帶你查 '+(x.section||'')+(x.sub||'')+' '+x.id+' 地號</b><br>① 點上方按鈕進「內政部不動產交易實價查詢」<br>② 交易類別選「<b>土地</b>」<br>③ 縣市選「<b>'+(x.county||'')+'</b>」→ 行政區「<b>'+(x.district||'')+'</b>」<br>④ 地段選「<b>'+(x.section||'')+(x.sub||'')+'</b>」，地號輸入「<b style="font-size:18px">'+x.id+'</b>」查同地號；查不到就清空地號，只查同地段看周邊成交<br>⑤ 按「<b>查詢</b>」→ 看成交日期、總價、面積；查到後到步驟2實價登錄比較表填入，自動算萬／坪<br><small>查不到不代表沒成交（申報有時間差）；持分／特殊交易單價易失真，不要直接當行情。</small></div></details></div>';}
 function qFiltered(){const q=document.getElementById('qSearch').value.trim();return lastQueryResults.filter(x=>!q||x.id.includes(q)||x.lot.includes(q));}
 
 // ===== 額度模式：前5筆免費、後5筆看20秒廣告、再多付費開通當天不限（不用儲值，一天一用）=====
