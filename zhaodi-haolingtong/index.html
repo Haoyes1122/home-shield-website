@@ -74,6 +74,12 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 .ntLegend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0;font-size:14px;font-weight:700}.ntLegend span{display:inline-flex;align-items:center;gap:5px}.ntLegend i{width:18px;height:18px;border:2px solid #082635;border-radius:4px;display:inline-block}.ntZoneResult{font-size:20px;line-height:1.5;background:#fdf6e0;border:2px solid #b8912a;border-radius:12px;padding:12px;margin:8px 0}.ntZoneResult b{font-size:27px;color:#082635}.ntChip{display:inline-block;width:22px;height:22px;border:2px solid #082635;border-radius:5px;vertical-align:-3px;margin-right:7px}#ntCanvas{width:100%;height:auto;border:2px solid #082635;border-radius:12px;touch-action:none;background:#eef3f0}.luzGuide{background:#eef6f3;border:2px solid #0b6b5f;border-radius:12px;padding:12px;margin-top:10px;line-height:1.8;text-align:left}.priceBox{background:#f7fbf9;border:1.5px solid #0b6b5f;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.85}
 .priceBox table{width:100%;border-collapse:collapse}.priceBox td{padding:3px 4px;vertical-align:top}.priceBox td:first-child{width:34%;font-weight:800;color:#082635;white-space:nowrap}
 .lvrRow{border-top:1px dashed #b9cdc6;padding:6px 0}
+.pickBox{background:#fff;border:3px solid #0b6b5f;border-radius:16px;padding:14px;margin:14px 0}
+.pickRow{display:flex;gap:12px;align-items:center;background:#f2f8f6;border:2px solid #b7d8d0;border-radius:14px;padding:12px;margin:10px 0;cursor:pointer;font-size:17px}
+.pickRow.off{opacity:.55;background:#f4f4f4}
+.pickRow input[type=checkbox]{width:30px;height:30px;flex:0 0 30px;accent-color:#0b6b5f}
+.pickNum{width:32px;height:32px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 32px}
+.pickBtns{display:flex;gap:8px;flex-wrap:wrap}.pickBtns button{flex:1;padding:12px;border-radius:12px;border:2px solid #0b6b5f;background:#fff;color:#0b6b5f;font-weight:900;font-size:16px}
 </style></head><body>
 <div class="promoOverlay" id="promoOverlay" role="dialog" aria-modal="true" aria-label="找地好靈通宣傳圖，按右上角叉叉關閉">
 <div class="promoCard"><button type="button" class="promoX" aria-label="關閉宣傳圖" onclick="closePromo()">✕</button>
@@ -328,9 +334,13 @@ renderResult();renderNtpcMap(d);}
 function queryOther(c,d,sec,lots,sub){parcels=lots.map(lot=>({county:c,district:d,section:sec,sub:sub||'無小段',lot,zone:'待查',areaSqm:0,ping:0}));renderResult();
 mapArea.innerHTML='<p><a class="govBtn" target="_blank" rel="noopener" href="https://luz.nlma.gov.tw/web/">🏛️ 全國土地使用分區查詢 ↗</a><a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統 ↗</a><a class="govBtn" target="_blank" rel="noopener" href="https://maps.nlsc.gov.tw/">🏛️ 國土測繪圖資服務雲 ↗</a></p>';}
 function clearDemo(){parcels=[];isDemo=false;result.innerHTML='';mapArea.innerHTML='';lotInput.value='';}
-function renderResult(){const total=parcels.reduce((s,p)=>s+(p.include===false?0:(p.ping||0)),0);
-result.innerHTML=(isDemo?'<p class="card">📢 這是教學範例，不是你的清單。看懂後改選自己的地再查詢。<button class="govBtn" onclick="clearDemo()">清除範例</button></p>':'')+'<p><b>👉 查詢結果 '+parcels.length+' 筆，加總 '+total.toFixed(2)+' 坪</b></p>'+parcels.map((p,i)=>
-'<div class="card"><label style="font-weight:800"><input type="checkbox" '+(p.include===false?'':'checked')+' onchange="toggleInc('+i+',this.checked)"> 算進加總</label><br><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>'+
+function selectedParcels(){return parcels.filter(p=>p.include!==false);}
+function selectedTotal(){return selectedParcels().reduce((s,p)=>s+(p.ping||0),0);}
+function pickPanel(){const sel=selectedParcels().length,total=selectedTotal();
+return '<div class="pickBox"><b style="font-size:19px">👉 多筆土地勾選（勾了就加總）</b><p class="small">勾選＝<b>納入分析</b>，會算進加總、坪效與報告書；取消勾選＝<b>僅查詢參考</b>，資料和地圖標註都保留，只是不算進加總。</p><p><b>已勾選 '+sel+' / '+parcels.length+' 筆，加總 '+total.toFixed(2)+' 坪</b></p><div class="pickBtns"><button onclick="setAllInc(true)">☑ 全部勾選</button><button onclick="setAllInc(false)">☐ 全部取消</button></div>'+parcels.map((p,i)=>'<label class="pickRow'+(p.include===false?' off':'')+'"><input type="checkbox" '+(p.include===false?'':'checked')+' onchange="toggleInc('+i+',this.checked)"><span class="pickNum" style="background:'+parcelColor(i)+'">'+(i+1)+'</span><span><b>第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>'+(p.ping?p.ping.toFixed(2)+' 坪':'面積待查')+'｜'+(p.include===false?'僅查詢參考（不加總）':'納入分析（已加總）')+'</span></label>').join('')+'</div>';}
+function renderResult(){const total=selectedTotal();
+result.innerHTML=(isDemo?'<p class="card">📢 這是教學範例，不是你的清單。看懂後改選自己的地再查詢。<button class="govBtn" onclick="clearDemo()">清除範例</button></p>':'')+'<p><b>👉 查詢結果 '+parcels.length+' 筆，已勾選 '+selectedParcels().length+' 筆，加總 '+total.toFixed(2)+' 坪</b></p>'+pickPanel()+parcels.map((p,i)=>
+'<div class="card"><label class="pickRow'+(p.include===false?' off':'')+'"><input type="checkbox" '+(p.include===false?'':'checked')+' onchange="toggleInc('+i+',this.checked)"><span class="pickNum" style="background:'+parcelColor(i)+'">'+(i+1)+'</span><span><b>'+(p.include===false?'僅查詢參考':'納入分析')+'</b>（勾選即加總）</span></label><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>'+
 (p.err?'⚠️ '+esc(p.err):'📐 面積 '+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）':areaGuide(p,i))+'<br>🏷️ 分區：'+esc(p.zone==='待查'?(p.county==='新北市'?'待查，請點下方地圖上的土地位置':'待查，請用下方政府連結查詢'):p.zone))+
 (p.parcelSrc?'<br><span class="small">👉 '+(p.exactArea?'面積已自動帶入，':'')+'來源：'+esc(p.parcelSrc)+'。正式以謄本與分區證明為準。</span>':'')+(p.baseArea&&!p.exactArea?'<br><span class="small">👉 執照基地面積參考約 '+p.baseArea.toLocaleString('zh-TW')+' 平方公尺（'+esc(p.lic)+'，基地可能含其他地號，不是這筆土地面積，不自動加總；這筆面積請用下方🏛️易找查驗證後填回）。</span>':'')+priceHtml(p)+govLinks(p)+'</div>').join('');}
 function areaGuide(p,i){if(p.county==='高雄市')return '<div class="areaGuide"><b>📢 高雄面積這樣查：</b>高雄現行公告現值沒有逐地號開放檔，面積不假造。按下方🏛️高雄地政／地籍圖資驗證，查到平方公尺填回自動換坪加總。<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div></div>';if(p.county!=='新北市')return '<span class="small">👉 面積整合查詢中，查到會自動帶入加總；若查無此地號，請用下方🏛️驗證後填回。</span><div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div>';
@@ -346,11 +356,13 @@ if(govMap[p.county])for(const g of govMap[p.county])h+='<br><button class="govBt
 h+='<br><a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統驗證 ↗</a>';
 h+=luzGuide(p);return h;}
 function copyOpen(txt,url){if(navigator.clipboard)navigator.clipboard.writeText(txt);window.open(url,'_blank');}
-function toggleInc(i,v){parcels[i].include=v;renderResult();}
+function refreshSelection(){renderResult();renderCond();if(parcels.some(p=>p.rings))renderTaipeiMap();else if(parcels.some(p=>p.county==='新北市'))renderNtpcMap(parcels[0].district);}
+function toggleInc(i,v){parcels[i].include=v;refreshSelection();}
+function setAllInc(v){parcels.forEach(p=>p.include=v);refreshSelection();}
 function fillArea(i,v){parcels[i].areaSqm=parseFloat(v)||0;parcels[i].ping=parcels[i].areaSqm*0.3025;renderResult();}
 const PARCEL_COLORS=['#e60023','#0066ff','#00a651','#ff7a00','#8e44ad','#00a8a8','#d81b60','#6d4c00','#3949ab','#00897b'];
 function parcelColor(i){return PARCEL_COLORS[i%PARCEL_COLORS.length];}
-function parcelLegend(){return '<div class="ntLegend">'+parcels.map((p,i)=>'<span><i style="background:'+parcelColor(i)+';border-radius:50%;color:#fff;text-align:center;font-style:normal;font-weight:900;line-height:14px">'+(i+1)+'</i>'+esc(p.section+p.lot+'地號')+(p.err?'（查無）':'')+'</span>').join('')+'</div>';}
+function parcelLegend(){return '<div class="ntLegend">'+parcels.map((p,i)=>'<span><i style="background:'+parcelColor(i)+';border-radius:50%;color:#fff;text-align:center;font-style:normal;font-weight:900;line-height:14px">'+(i+1)+'</i>'+esc(p.section+p.lot+'地號')+(p.err?'（查無）':(p.include===false?'（僅查詢）':'（納入）'))+'</span>').join('')+'</div>';}
 function renderTaipeiMap(){const list=parcels.map((p,i)=>({p,i})).filter(x=>x.p.rings);if(!list.length)return;
 let xs=[],ys=[];list.forEach(x=>x.p.rings.forEach(r=>r.forEach(q=>{xs.push(q[0]);ys.push(q[1]);})));
 const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
@@ -369,9 +381,9 @@ function tpMap(k,btn){window._tpLayer=k;document.querySelectorAll('.mapTabs butt
 const t=window._tp;document.getElementById('tpImg').src=t.layers[k]+'?bbox='+t.bbox+'&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image';
 const X=q=>((q[0]-(t.cx-t.ext))/(2*t.ext)*100),Y=q=>((t.cy+t.ext*0.7-q[1])/(1.4*t.ext)*70);
 document.getElementById('tpSvg').innerHTML=t.list.map(x=>{const col=parcelColor(x.i);
-const polys=x.p.rings.map(r=>'<polygon points="'+r.map(q=>X(q).toFixed(2)+','+Y(q).toFixed(2)).join(' ')+'" fill="'+col+'55" stroke="'+col+'" stroke-width="0.9"/>').join('');
+const off=x.p.include===false;const polys=x.p.rings.map(r=>'<polygon points="'+r.map(q=>X(q).toFixed(2)+','+Y(q).toFixed(2)).join(' ')+'" fill="'+(off?'#99999933':col+'55')+'" stroke="'+(off?'#888':col)+'" stroke-width="0.9" '+(off?'stroke-dasharray="1.4 1"':'')+'/>').join('');
 const pts=x.p.rings[0],mx=pts.reduce((s,q)=>s+X(q),0)/pts.length,my=pts.reduce((s,q)=>s+Y(q),0)/pts.length;
-return polys+'<circle cx="'+mx.toFixed(2)+'" cy="'+my.toFixed(2)+'" r="3.2" fill="'+col+'" stroke="#fff" stroke-width="0.7"/><text x="'+mx.toFixed(2)+'" y="'+(my+1.1).toFixed(2)+'" text-anchor="middle" font-size="3.4" font-weight="900" fill="#fff">'+(x.i+1)+'</text>';}).join('');}
+return polys+'<circle cx="'+mx.toFixed(2)+'" cy="'+my.toFixed(2)+'" r="3.2" fill="'+(off?'#888':col)+'" stroke="#fff" stroke-width="0.7"/><text x="'+mx.toFixed(2)+'" y="'+(my+1.1).toFixed(2)+'" text-anchor="middle" font-size="3.4" font-weight="900" fill="#fff">'+(x.i+1)+'</text>';}).join('');}
 const NT_CATS=[
 ['住宅','#ffc93c',/住宅|別墅/],['商業','#ff4d6d',/商業|市場/],['工業','#7b61ff',/工業|倉儲/],
 ['農業','#8ac926',/農業/],['公園綠地','#38b000',/公園|綠地|綠帶|兒童遊樂|廣場|遊憩|遊樂/],
@@ -408,14 +420,14 @@ function ntDrawMarker(ctx){const v=window._ntView;const list=parcels.map((p,i)=>
 const drawOne=(lng,lat,i,label)=>{const n=Math.pow(2,v.z);
 const mx=(lng+180)/360*n,my=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;
 const px=(mx-window._nt.tx0)*256-window._nt.ox,py=(my-window._nt.ty0)*256-window._nt.oy;
-const col=i>=0?parcelColor(i):'#e60023';
+const off=i>=0&&parcels[i]&&parcels[i].include===false;const col=off?'#888888':(i>=0?parcelColor(i):'#e60023');
 ctx.save();ctx.beginPath();ctx.arc(px,py,30,0,7);ctx.fillStyle=col+'38';ctx.fill();
 ctx.beginPath();ctx.arc(px,py,17,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();
 ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(i>=0?String(i+1):'•',px,py+7);ctx.textAlign='left';
 ctx.font='bold 22px sans-serif';const w=ctx.measureText(label).width+22;
 ctx.fillStyle='#082635';ctx.beginPath();ctx.roundRect(px+22,py-42,w,38,10);ctx.fill();
 ctx.fillStyle='#fff';ctx.fillText(label,px+33,py-15);ctx.restore();};
-if(list.length)list.forEach(x=>drawOne(x.p.lng,x.p.lat,x.i,'第'+(x.i+1)+'筆 '+x.p.lot+'地號'));
+if(list.length)list.forEach(x=>drawOne(x.p.lng,x.p.lat,x.i,'第'+(x.i+1)+'筆 '+x.p.lot+'地號'+(x.p.include===false?'（僅查詢）':'（納入）')));
 else if(v.marker)drawOne(v.marker[0],v.marker[1],-1,'📍 你的地');}
 async function drawNtpc(){const cv=document.getElementById('ntCanvas');if(!cv)return;const ctx=cv.getContext('2d');
 const lng=window._ntView.lng,lat=window._ntView.lat,z=window._ntView.z,n=Math.pow(2,z);
@@ -516,13 +528,13 @@ return h;}
 function demo(){window._fromDemo=true;isDemo=true;rangeSel.value='六都';fillCounties();countySel.value='臺北市';fillDistricts();distSel.value='士林區';fillSections();sectSel.value='三玉段';fillSubs();subSel.value='五小段';lotInput.value='276';doQuery();window._fromDemo=false;}
 function zoneGov(p){const luz=luzGuide(p);const zm={'桃園市':['🏛️ 桃園分區查詢驗證','https://landuse.tycg.gov.tw/Sys/QueryLandUse/QueryLandUse.aspx'],'臺中市':['🏛️ 臺中158PLUS分區驗證','https://lohas.taichung.gov.tw/webgis/'],'臺南市':['🏛️ 臺南分區（書圖）驗證','https://up.tainan.gov.tw/UPBUD_sys/Areas/Upbm/mapDefault'],'高雄市':['🏛️ 高雄分區查詢驗證','https://urban-web.kcg.gov.tw/KDA/web_page/UBA020200.jsp']};if(zm[p.county])return '<button class="govBtn" onclick="copyOpen(\''+esc(pTitle(p))+'\',\''+zm[p.county][1]+'\')">'+zm[p.county][0]+'（已複製地號）</button>'+luz;if(p.county==='新北市')return '<button class="govBtn" onclick="copyOpen(\''+esc(p.district+p.section+'地號'+p.lot)+'\',\'https://urban.planning.ntpc.gov.tw/ntpcURInfo/\')">🏛️ 新北市城鄉平台驗證分區</button>'+luz;if(p.county==='臺北市')return '<a class="govBtn" target="_blank" rel="noopener" href="https://zonemap.udd.gov.taipei/">🏛️ 臺北市分區套繪驗證 ↗</a>'+luz;return '<a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統查分區 ↗</a>'+luz;}
 function renderCond(){if(!parcels.length)return;
-condList.innerHTML=parcels.map(p=>{const pending=p.zone==='待查';return '<div class="card"><b class="t">📍 '+esc(pTitle(p))+'</b><div>📐 面積：'+(p.ping?(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（':'')+p.ping.toFixed(2)+' 坪'+(p.areaSqm?'）':''):'<span class="st todo">待填</span> 回步驟1填平方公尺換坪')+'</div><div>🏷️ 使用分區：'+(pending?'<span class="st todo">待查</span>':'<b>'+esc(p.zone)+'</b>')+'</div>'+(pending?'<div class="zonePending">📢 這一步沒有地圖，不用在這裡找。<br>請回步驟1，點地圖上你的土地位置，分區會自動填回這一筆；也可以用政府平台驗證。<button class="govBtn" onclick="goStep(1);setTimeout(()=>{const m=document.getElementById(\'mapArea\');if(m)m.scrollIntoView({behavior:\'smooth\',block:\'start\'})},80)">👉 回步驟1點地圖查分區</button>'+zoneGov(p)+'</div>':'')+'</div>';}).join('')+
+condList.innerHTML='<div class="pickBox"><b>👉 已勾選 '+selectedParcels().length+' / '+parcels.length+' 筆納入分析，加總 '+selectedTotal().toFixed(2)+' 坪</b><p class="small">取消勾選的是僅查詢參考，不算進加總與坪效；回步驟1勾選清單可改。</p></div>'+parcels.map((p,i)=>{const pending=p.zone==='待查';return '<div class="card"><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'｜'+(p.include===false?'僅查詢參考':'納入分析')+'</b><div>📐 面積：'+(p.ping?(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（':'')+p.ping.toFixed(2)+' 坪'+(p.areaSqm?'）':''):'<span class="st todo">待填</span> 回步驟1填平方公尺換坪')+'</div><div>🏷️ 使用分區：'+(pending?'<span class="st todo">待查</span>':'<b>'+esc(p.zone)+'</b>')+'</div>'+(pending?'<div class="zonePending">📢 這一步沒有地圖，不用在這裡找。<br>請回步驟1，點地圖上你的土地位置，分區會自動填回這一筆；也可以用政府平台驗證。<button class="govBtn" onclick="goStep(1);setTimeout(()=>{const m=document.getElementById(\'mapArea\');if(m)m.scrollIntoView({behavior:\'smooth\',block:\'start\'})},80)">👉 回步驟1點地圖查分區</button>'+zoneGov(p)+'</div>':'')+'</div>';}).join('')+
 '<h2 style="margin-top:18px">👉 檢核清單</h2><p class="small">每一項都寫清楚：已經知道什麼、還缺什麼、要去哪裡查。</p><ul class="check">'+parcels.map(p=>{const pending=p.zone==='待查';return '<li><b>土地位置</b><span class="st ok">已查到</span><br>'+esc(pTitle(p))+'</li><li><b>土地面積</b>'+(p.ping?'<span class="st ok">已填入</span><br>'+p.ping.toFixed(2)+' 坪':'<span class="st todo">待填</span><br>回步驟1，用政府易找查查到平方公尺後填回，系統自動換坪。')+'</li><li><b>使用分區</b>'+(pending?'<span class="st todo">待查</span><br>回步驟1點地圖，或用下方政府平台驗證。'+zoneGov(p):'<span class="st ok">已查到</span><br>'+esc(p.zone))+'</li>';}).join('')+
 '<li><b>可以蓋多少？</b><span class="st todo">待確認</span><br>「容積率」是整棟樓總共可以蓋的樓地板面積比例；「建蔽率」是房子在土地上可以占多大的比例。這兩個數字要依使用分區和當地土地使用管制規則確認，不能亂猜。<a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 政府地籍圖資系統查土地條件 ↗</a></li>'+
 '<li><b>有沒有臨路、路多寬？</b><span class="st todo">待看圖</span><br>回步驟1看三種套繪圖，確認土地旁邊是不是道路、道路大約多寬。</li>'+
 parcels.map(p=>'<li><b>公告現值與附近成交價</b>'+(p.value?'<span class="st ok">已整合</span>':'<span class="st todo">查詢中/待查</span>')+'<br>'+esc(pTitle(p))+'<br>'+priceText(p)+'<a class="govBtn" target="_blank" rel="noopener" href="https://lvr.land.moi.gov.tw/">🏛️ 實價登錄驗證 ↗</a></li>').join('')+
 '<li><b>地上建物、重劃與獎勵</b><span class="st todo">待文件確認</span><br>土地上有沒有建物、是否在重劃區、能不能申請容積獎勵，要申請謄本或向主管機關確認，平台不假造。</li></ul>';
-const total=parcels.reduce((s,p)=>s+(p.ping||0),0);if(total)pfPing.value=total.toFixed(2);}
+const total=selectedTotal();pfPing.value=total?total.toFixed(2):'';}
 function calcPf(){const ping=parseFloat(pfPing.value)||0,far=(parseFloat(pfFar.value)||0)/100,cov=(parseFloat(pfCov.value)||0)/100,bonus=(parseFloat(pfBonus.value)||0)/100,pub=(parseFloat(pfPub.value)||0)/100;
 const coef=1.17/(1-pub),buildMax=ping*cov;
 function plan(b){const vol=ping*far*(1+b);return{vol,ex:vol*1.17,sale:vol*coef,floors:buildMax?vol/buildMax:0};}
