@@ -545,7 +545,7 @@ function priceHtml(p){if(p.err)return '';
 if(!SIX_CITIES.includes(p.county))return '<div class="priceBox"><b>👉 公告現值與實價</b><br>此縣市下一階段開放整合。</div>';
 if(!p._priced)return '<div class="priceBox"><b>👉 公告現值與實價</b><br>整合查詢中…不用自己查，馬上呈現。</div>';
 const gov={'臺北市':'臺北地政雲','新北市':'新北易找查','桃園市':'桃園地政','臺中市':'臺中地政便民平台','臺南市':'臺南地政','高雄市':'高雄地政'}[p.county]||'政府管道';
-let h='<div class="priceBox"><b>👉 我們整合：地價與成交行情</b><table>';
+let h='<div class="priceBox"><details><summary style="cursor:pointer;font-weight:900">👉 地價與成交行情（點開看）'+(p.value?'｜公告現值 '+p.value.v.toLocaleString('zh-TW')+' 元/㎡':'')+'</summary><table>';
 h+='<tr><td>公告現值</td><td>'+(p.value?p.value.v.toLocaleString('zh-TW')+' 元/平方公尺（約'+(p.value.v*3.3058/10000).toFixed(1)+'萬/坪）'+(p.areaSqm?'<br>整筆現值約 '+fmtWan(p.value.v*p.areaSqm):''):(p.county==='高雄市'?'現行無逐地號開放檔，請🏛️高雄地政驗證（不假造）':'開放資料查無此地號，請🏛️驗證'))+'</td></tr>';
 h+='<tr><td>公告地價</td><td>'+(p.value&&p.value.pr?p.value.pr.toLocaleString('zh-TW')+' 元/平方公尺（約'+(p.value.pr*3.3058/10000).toFixed(1)+'萬/坪）':(p.county==='高雄市'?'現行無逐地號開放檔，請🏛️高雄地政驗證':'開放檔未提供，請🏛️驗證'))+'</td></tr>';
 h+='<tr><td>公私有</td><td>'+(p.own?esc(p.own):'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</td></tr>';
@@ -553,7 +553,7 @@ h+='<tr><td>三七五租約</td><td>'+(p.lease375?esc(p.lease375):'<span class="
 const pk=lvrPick(p);
 h+='<b>實價登錄（同地號）</b>'+(pk.same.length?pk.same.map(x=>'<div class="lvrRow">'+lvrLine(x)+'</div>').join(''):'<div class="lvrRow">近兩年批次查無同地號成交</div>');
 h+='<b>實價登錄（同地段最近）</b>'+(pk.near.length?pk.near.map(x=>'<div class="lvrRow">'+lvrLine(x)+'</div>').join(''):'<div class="lvrRow">近兩年批次查無同地段成交</div>');
-h+='<span class="small">👉 資料來源：115年公告現值（'+p.county+'政府開放資料'+(p.county==='高雄市'?'現行逐地號檔未開放，改🏛️驗證':'')+'）＋內政部實價登錄批次114S1–115S3，政府資料開放授權。持分/特殊交易已標示，勿直接平均；正式以謄本與政府查詢為準，🏛️連結在下方驗證。</span></div>';
+h+='<span class="small">👉 資料來源：115年公告現值（'+p.county+'政府開放資料'+(p.county==='高雄市'?'現行逐地號檔未開放，改🏛️驗證':'')+'）＋內政部實價登錄批次114S1–115S3，政府資料開放授權。持分/特殊交易已標示，勿直接平均；正式以謄本與政府查詢為準，🏛️連結在下方驗證。</span></details></div>';
 return h;}
 
 function demo(){window._fromDemo=true;isDemo=true;rangeSel.value='六都';fillCounties();countySel.value='臺北市';fillDistricts();distSel.value='士林區';fillSections();sectSel.value='三玉段';fillSubs();subSel.value='五小段';lotInput.value='276';doQuery();window._fromDemo=false;}
