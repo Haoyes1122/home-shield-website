@@ -287,10 +287,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 async function doQuery(){const c=countySel.value,d=distSel.value,sec=(sectText.style.display!=='none'&&sectText.value.trim())?sectText.value.trim():sectSel.value,sub=subSel.value;if(!window._fromDemo)isDemo=false;
 const lots=lotInput.value.split(/[,，\s]+/).filter(Boolean);
 if(!lots.length){alert('請先輸入地號');return;}
-result.innerHTML='<p>👉 查詢中…</p>';mapArea.innerHTML='';
+result.innerHTML='<p>👉 查詢中…</p>';mapArea.innerHTML='';result.scrollIntoView({behavior:'smooth',block:'start'});
 if(c==='臺北市')await queryTaipei(d,sec,sub==='無小段'?'':sub,lots);
 else if(c==='新北市')queryNtpc(d,sec,sub,lots);
-else queryOther(c,d,sec,lots);enrichPrices();}
+else queryOther(c,d,sec,lots);await enrichPrices();result.scrollIntoView({behavior:'smooth',block:'start'});}
 async function queryTaipei(d,sec,sub,lots){const row=TAIPEI_SECTIONS.find(s=>s[0]===d&&s[1]===sec&&(s[2]||'')===sub);
 if(!row){result.innerHTML='<p>找不到這個地段，請確認。</p>';return;}
 parcels=[];
