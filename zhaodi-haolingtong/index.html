@@ -178,7 +178,7 @@ body.mode-p .pickRow input[type=checkbox]{accent-color:#082635}
 <button class="govBtn" onclick="demo()">▶ 教學示範：士林三玉段五小段276</button></p>
 <div id="result"></div>
 <div id="mapArea"></div>
-<p class="small">📄 完整報告書<button class="helpBtn" onclick="tog('hReport')">📢 說明</button></p><div class="help" id="hReport"><div class="helpFlow"><span class="helpStep">🔍 先查詢了解</span><span class="helpArrow">➜</span><span class="helpStep">📄 整理詳細資訊</span><span class="helpArrow">➜</span><span class="helpStep">🗺️ 圖文全部給你</span></div><div class="helpNote">查詢是方便你先了解；完整報告書把你沒注意到的詳細資訊整理好全部給你看：封面、總覽、多筆勾選、三種套繪圖、逐筆行情、檢核與來源。先看範例，就知道花錢買到什麼。</div></div><button class="bigBtn goldBtn" onclick="makeReport()">📄 免費預覽查詢報告書</button><button class="bigBtn" id="exBtn" onclick="exampleReport(mode)">📋 看小白版完整報告書範例（範例）</button><p class="small">📢 範例只是讓你先看完整報告書長什麼樣子，標示「範例」，不會混進你的查詢清單、加總或存檔。</p><p class="small">免費：查詢＋報告書預覽。付費：完整報告書下載＋雲端存檔（示範價格，尚未真收款）。</p>
+<p class="small">📢 步驟1查詢到的只是其中一部分；到步驟2把條件看完（專業版含分析），完整報告書在步驟2最下面。</p>
 <button class="navBtn" onclick="goStep(2)">下一步：看條件 →</button>
 </section>
 
@@ -257,9 +257,9 @@ body.mode-p .pickRow input[type=checkbox]{accent-color:#082635}
 <li><b>16. 容積獎勵資格</b></li>
 <li><b>17. 可選獎勵措施</b></li></ul>
 <p class="small">能查的已整合在步驟1/2；謄本、地上物、獎勵資格須申請文件確認，不假造。</p></div>
-<div class="proSec"><h2>👉 專業5 存檔與報告書<button class="helpBtn" onclick="tog('hPro5')">📢 說明</button></h2><div class="help" id="hPro5"><div class="helpFlow"><span class="helpStep">📄 報告書</span><span class="helpArrow">➜</span><span class="helpStep">💾 存檔</span><span class="helpArrow">➜</span><span class="helpStep">📱 傳給別人看</span></div><div class="helpNote">專業版連同小白資訊一起存，含坪效、方案、地下車位。查了什麼，報告書就給什麼，含三種套繪圖。</div></div><p>專業版存檔連同小白資訊一起存，含坪效、方案、地下車位估算。請到步驟3存檔或下載報告書；報告書會帶入已計算的專業內容。</p>
-<button class="bigBtn" onclick="exampleReport('p')">📋 看專業版完整報告書範例（範例）</button><p class="small">📢 專業版範例含坪效、三方案、地下車位與檢核17項，與小白版資訊範例分開，不共用。</p><button class="navBtn" onclick="goStep(3)">到步驟3存檔 →</button></div>
+<div class="proSec"><h2>👉 專業5 存檔與報告書<button class="helpBtn" onclick="tog('hPro5')">📢 說明</button></h2><div class="help" id="hPro5"><div class="helpFlow"><span class="helpStep">📄 報告書</span><span class="helpArrow">➜</span><span class="helpStep">💾 存檔</span><span class="helpArrow">➜</span><span class="helpStep">📱 傳給別人看</span></div><div class="helpNote">專業版連同小白資訊一起存，含坪效、方案、地下車位。查了什麼，報告書就給什麼，含三種套繪圖。</div></div><p>專業版存檔連同小白資訊一起存，含坪效、方案、地下車位估算。分析都看完後，往下到步驟2最下面的「完整報告書」產生報告書（專業版範例也在那裡，依模式顯示），再到步驟3存檔；報告書會帶入已計算的專業內容。</p></div>
 </div>
+<h2 style="margin-top:24px">📄 完整報告書（步驟2看完才產生）<button class="helpBtn" onclick="tog('hReport')">📢 說明</button></h2><div class="help" id="hReport"><div class="helpFlow"><span class="helpStep">🔍 步驟1查詢</span><span class="helpArrow">➜</span><span class="helpStep">📋 步驟2看完條件</span><span class="helpArrow">➜</span><span class="helpStep">📄 完整報告書</span></div><div class="helpNote">步驟1查詢到的只是其中一部分，要把步驟2都呈現完才有所謂的完整報告書，所以完整報告書放在步驟2最下面。查詢是方便你先了解；完整報告書把你沒注意到的詳細資訊整理好全部給你看：封面、總覽、多筆勾選、三種套繪圖、逐筆行情、檢核與來源（專業版再含坪效、三方案、地下車位與檢核17項）。範例依現在模式顯示：小白版看資訊範例、專業版看分析範例，先看就知道花錢買到什麼。</div></div><button class="bigBtn goldBtn" onclick="makeReport()">📄 免費預覽查詢報告書</button><button class="bigBtn" id="exBtn" onclick="exampleReport(mode)">📋 看小白版完整報告書範例（範例）</button><p class="small">📢 範例只是讓你先看完整報告書長什麼樣子，標示「範例」，不會混進你的查詢清單、加總或存檔。</p><p class="small">免費：查詢＋報告書預覽。付費：完整報告書下載＋雲端存檔（示範價格，尚未真收款）。</p>
 <button class="navBtn" onclick="goStep(1)">← 上一步：查土地</button>
 <button class="navBtn" onclick="goStep(3)">下一步：存檔 →</button>
 </section>
