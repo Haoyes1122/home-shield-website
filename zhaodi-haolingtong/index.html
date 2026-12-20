@@ -140,7 +140,7 @@ details.fold>summary:after{content:"⌄";float:right;color:var(--gold-ink);font-
 .adbox{background:linear-gradient(135deg,#0b2e3d,#123f4f);color:#fff;border-radius:17px;padding:36px 16px;text-align:center;font-size:20px;margin:14px 0;border:1px solid rgba(232,199,102,.5)}
 body[data-user-mode="beginner"] .pro-only{display:none!important}
 body[data-user-mode="pro"] .beginner-only{display:none!important}
-body[data-user-mode="pro"] .step{display:block!important}
+body[data-user-mode="pro"] .step,body[data-user-mode="beginner"] .step{display:block!important}
 footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:var(--muted);line-height:1.7}
 @media(max-width:560px){body{font-size:16.5px}header{padding:24px 16px 20px}header h1{font-size:27px}.brand{gap:12px}.brandLogo{width:54px;height:54px;flex-basis:54px}header .subtitle{font-size:14px;letter-spacing:.08em}header .trustLine{font-size:15.5px;margin-top:12px}main{padding:12px 10px 52px}.step{padding:19px 14px;border-radius:19px}.modeSwitch button{padding:14px 6px}.modeSwitch button b{font-size:18px}.stepnav{top:6px;padding:6px}.stepnav button{font-size:14px;padding:10px 1px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card .v{font-size:23px}.cmp{grid-template-columns:1fr}.qrow{padding:14px 12px;gap:10px}.qrow .qmeta{font-size:15.5px}.nextbtn{font-size:18px;padding:16px}}
 .iconLegend{display:flex;flex-wrap:wrap;gap:8px 18px;background:#fff;border:2px solid #cfe3dc;border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:800;line-height:1.6}.iconLegend .gov{color:#0b4f6c}.iconLegend .ours{color:#0f766e}
@@ -160,6 +160,12 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 .promoCard{position:relative;width:min(86vw,calc(64dvh * 900 / 1413),420px);line-height:0}
 .promoCard img{display:block;width:100%;height:auto;border:2px solid rgba(184,145,42,.9);border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
 .promoCard .promoX{position:absolute;top:-58px;right:-14px;z-index:3;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.95);background:rgba(8,38,53,.96);color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.helpFig{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:2px solid #cfe3dc;border-radius:14px;padding:12px;margin:8px 0}
+.helpFig .hf{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px}
+.helpFig .hf b{font-size:30px;line-height:1}
+.helpFig .hf span{font-size:12px;font-weight:800;color:#33565f}
+.helpFig .arr{font-size:20px;color:#b8912a;font-weight:900}
+.helpFig .mock{flex:1;min-width:120px;border:2px solid #082635;border-radius:12px;padding:8px;background:linear-gradient(180deg,#eaf4f1,#fff);font-size:12px;font-weight:800;color:#082635;text-align:center}
 </style>
 </head>
 <body data-user-mode="beginner">
@@ -1591,8 +1597,7 @@ function goStep(id){
  currentStep=id;
  document.querySelectorAll('.step').forEach(x=>x.classList.toggle('active',x.id===id));
  document.querySelectorAll('#stepNav button').forEach(b=>b.classList.toggle('on',b.dataset.step===id));
- if(userMode==='pro'){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
- else window.scrollTo({top:0,behavior:'smooth'});
+ const el=document.getElementById(id);if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
  if(id==='step1'&&typeof renderMap==='function')setTimeout(renderMap,50);}
 let mode='arch';
 const $=id=>parseFloat(document.getElementById(id).value)||0;
@@ -2007,6 +2012,35 @@ function fillTmExample(d){if(!d.open)return;const body=d.querySelector('.tmExamp
   +cap('建物街道套繪')+img(TM_EXAMPLE_IMGS.street,'天母案例建物街道套繪')
   +cap('衛星地形套繪')+img(TM_EXAMPLE_IMGS.sat,'天母案例衛星地形套繪')
   +'<p class="note">底圖來源：臺北市政府都市計畫圖／電子地圖／2025年正射影像＋地籍圖，紅框為我們整合標註。面積為地籍輪廓幾何計算，正式以謄本為準。</p>';}
+
+function helpFigureHTML(txt){
+ const flows=[
+  [/存檔|雲端|匯出|匯入/,['💾','存檔','📂','清單開啟','☁️','換手機']],
+  [/費用|付款|LINE Pay|方案|99/,['👆','選方案','💳','付款','🧾','發票']],
+  [/實價|成交/,['🔢','地號','💰','成交價','📊','比較']],
+  [/地圖|套繪|拖曳|點選/,['🗺️','開地圖','👆','點那塊地','🏷️','看分區']],
+  [/坪效|容積|建築|地下|車位|獎勵|方案比較/,['📐','面積','🏗️','能蓋多少','🏠','銷售坪']],
+  [/政府|驗證|🏛️/,['🏛️','政府來源','👀','對照','✅','確認']],
+ ];
+ let f=['🏙️','選縣市','📍','選地段','🔢','填地號','🔍','查詢'];
+ for(const [re,arr] of flows){if(re.test(txt)){f=arr;break;}}
+ let h='<div class="helpFig" aria-hidden="true">';
+ for(let i=0;i<f.length;i+=2){if(i)h+='<div class="arr">➜</div>';h+='<div class="hf"><b>'+f[i]+'</b><span>'+f[i+1]+'</span></div>';}
+ h+='<div class="mock">📱 照圖示順序點<br>① ➜ ② ➜ ③</div></div>';
+ return h;
+}
+function enhanceHelpers(root){
+ (root||document).querySelectorAll('details.help').forEach(d=>{
+  if(d.querySelector('.helpFig'))return;
+  const sum=d.querySelector('summary');
+  const fig=document.createElement('div');fig.innerHTML=helpFigureHTML(d.textContent);
+  if(sum&&sum.nextSibling)d.insertBefore(fig.firstChild,sum.nextSibling);
+  else d.appendChild(fig.firstChild);
+ });
+}
+enhanceHelpers(document);setTimeout(()=>enhanceHelpers(document),300);setTimeout(()=>enhanceHelpers(document),1200);
+new MutationObserver(()=>enhanceHelpers(document)).observe(document.body,{childList:true,subtree:true});
 </script>
+<script>setTimeout(function(){if(window.enhanceHelpers)enhanceHelpers(document)},100);setTimeout(function(){if(window.enhanceHelpers)enhanceHelpers(document)},800);</script>
 </body>
 </html>
