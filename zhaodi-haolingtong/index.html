@@ -206,26 +206,24 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div><label>1. 範圍<span class="plain">先選範圍，縣市選單就不會太長</span></label><select id="fCountyRange" onchange="onCountyRangeChange()">
 <option value="six" selected>六都</option><option value="north">北部</option><option value="central">中部</option><option value="south">南部</option><option value="east">東部</option><option value="islands">離島／外島</option><option value="all">全國（分組顯示）</option>
 </select>
-<label>2. 縣市</label><select id="fCounty" onchange="onCountyChange()"><optgroup label="六都"><option value="臺北市">臺北市</option><option value="新北市">新北市</option><option value="桃園市">桃園市</option><option value="臺中市">臺中市</option><option value="臺南市">臺南市</option><option value="高雄市">高雄市</option></optgroup></select>
+<label>2. 縣市</label><details class="help"><summary>？ 1 教學</summary><p class="note">🗺️ 範圍 → 縣市清單縮短<br>① 土地在六都選「六都」→ ② 不確定選「全國」→ ③ 再到 2 選縣市</p></details><select id="fCounty" onchange="onCountyChange()"><optgroup label="六都"><option value="臺北市">臺北市</option><option value="新北市">新北市</option><option value="桃園市">桃園市</option><option value="臺中市">臺中市</option><option value="臺南市">臺南市</option><option value="高雄市">高雄市</option></optgroup></select><details class="help"><summary>？ 2 教學</summary><p class="note">🏙️ 縣市 → 行政區自動換<br>① 選土地所在縣市（例：新北市）→ ② 3 的行政區自動更新 → ③ 選錯縣市，地段會找不到</p></details>
 </div>
 <div><label>3. 行政區<span class="plain">選縣市後自動更新</span></label><select id="fDistrictSel" onchange="onDistrictChange()"></select>
-<input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 士林區" style="display:none;margin-top:8px"></div>
+<input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 士林區" style="display:none;margin-top:8px"><details class="help"><summary>？ 3 教學</summary><p class="note">🏘️ 行政區 → 地段自動換<br>① 選區／鄉／鎮（例：板橋區）→ ② 4 的地段自動更新 → ③ 清單沒有才自行輸入</p></details></div>
 </div>
 <div class="row">
 <div><label>4. 地段<span class="plain">選行政區後自動更新</span></label><select id="fSectionSel" onchange="onSectionChange()"></select>
-<input id="fSectionCustom" type="text" value="" placeholder="自行輸入地段，例如 三玉段" style="display:none;margin-top:8px"></div>
+<input id="fSectionCustom" type="text" value="" placeholder="自行輸入地段，例如 三玉段" style="display:none;margin-top:8px"><details class="help"><summary>？ 4 教學</summary><p class="note">📍 地段 → 小段自動換<br>① 照權狀／謄本選地段（例：江翠段）→ ② 5 的小段自動更新 → ③ 段名差一字就是別塊地</p></details></div>
 <div><label>5. 小段<span class="plain">沒有小段就選「無小段」</span></label><select id="fSubSel" onchange="onSubChange()"></select>
 <input id="fSubCustom" type="text" value="" placeholder="自行輸入小段，例如 一小段" style="display:none;margin-top:8px"><details class="help"><summary>？ 5 教學</summary><p class="note">① 👀 看地號前有沒有小段 → ② 有就選一小段等 → ③ 沒有選「無小段」</p></details></div>
 </div>
-<details class="help"><summary>？ 說明</summary><p class="note">① 行政區、地段、小段是連動下拉選單，像臺北市政府查詢系統一樣選就好，不用自己打。② 需要再點政府連結／下一步。</p></details>
 <label>6. 地號<span class="plain">一筆就打一筆（例如 100）；多筆用逗號分開；連續多筆打範圍（例如 100-120）</span></label>
 <input id="fLot" type="text" inputmode="numeric" value="" placeholder="例如 100"><details class="help"><summary>？ 6 教學</summary><p class="note">① 🔢 打地號數字 → ② 多筆用逗號 100,101 → ③ 連續打 100-120</p></details>
-<button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">7. 🔍 查詢</button>
+<button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">7. 🔍 查詢</button><details class="help"><summary>？ 7 教學</summary><p class="note">🔍 按查詢 → 結果進 1-2 清單<br>① 確認 1–6 無誤 → ② 按查詢 → ③ 在 1-2 勾選要算的地</p></details>
 <div class="row" style="margin-top:10px">
 <button class="bigbtn" onclick="loadCase('neihu')">載入士林範例</button>
 <button class="bigbtn" style="border-color:#dc2626;color:#dc2626" onclick="clearAllProject()">🧹 清除全部／新專案</button>
 </div>
-<details class="help"><summary>？ 說明</summary><p class="note">① 臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單。② 需要再點政府連結／下一步。</p></details>
 <div class="qcond" id="queryCondition">目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。</div>
 </div></details>
 <details class="fold" open id="foldList"><summary>1-2 ✨ 📋 查詢清單與你選的地</summary><details class="help"><summary>？ 1-2 教學</summary><p class="note">① ☑️ 勾選要算的地 → ② 📐 面積自動加總 → ③ 👀 不算的改只看資訊</p></details>
