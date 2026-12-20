@@ -385,7 +385,7 @@ const govMap={'桃園市':[['🏛️ 桃園分區查詢驗證','https://landuse.
 if(govMap[p.county])for(const g of govMap[p.county])h+='<br><button class="govBtn" onclick="copyOpen(\''+esc(pTitle(p))+'\',\''+g[1]+'\')">'+g[0]+'（已複製地號）</button>';
 h+='<br><a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統驗證 ↗</a>';
 h+=luzGuide(p);return h;}
-function copyOpen(txt,url){if(navigator.clipboard)navigator.clipboard.writeText(txt);window.open(url,'_blank');}
+function copyOpen(txt,url){let ok=false;try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand('copy');ta.remove();}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});alert((ok?'已複製：':'請手動複製：')+txt);window.open(url,'_blank');}
 function renderMaps(){const hasTp=parcels.some(p=>p.rings),nt=parcels.find(p=>p.county==='新北市');if(hasTp&&nt){renderTaipeiMap();const tpHtml=mapArea.innerHTML;renderNtpcMap(nt.district);mapArea.innerHTML=tpHtml+mapArea.innerHTML;drawNtpc();}else if(hasTp)renderTaipeiMap();else if(nt)renderNtpcMap(nt.district);}
 function refreshSelection(){renderResult();renderCond();renderMaps();}
 function toggleInc(i,v){parcels[i].include=v;refreshSelection();}
