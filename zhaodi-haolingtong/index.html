@@ -329,24 +329,30 @@ h+=luzGuide(p);return h;}
 function copyOpen(txt,url){if(navigator.clipboard)navigator.clipboard.writeText(txt);window.open(url,'_blank');}
 function toggleInc(i,v){parcels[i].include=v;renderResult();}
 function fillArea(i,v){parcels[i].areaSqm=parseFloat(v)||0;parcels[i].ping=parcels[i].areaSqm*0.3025;renderResult();}
-function renderTaipeiMap(){const p=parcels.find(x=>x.rings);if(!p)return;
-const pts=p.rings[0],xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+const PARCEL_COLORS=['#e60023','#0066ff','#00a651','#ff7a00','#8e44ad','#00a8a8','#d81b60','#6d4c00','#3949ab','#00897b'];
+function parcelColor(i){return PARCEL_COLORS[i%PARCEL_COLORS.length];}
+function parcelLegend(){return '<div class="ntLegend">'+parcels.map((p,i)=>'<span><i style="background:'+parcelColor(i)+';border-radius:50%;color:#fff;text-align:center;font-style:normal;font-weight:900;line-height:14px">'+(i+1)+'</i>'+esc(p.section+p.lot+'地號')+(p.err?'（查無）':'')+'</span>').join('')+'</div>';}
+function renderTaipeiMap(){const list=parcels.map((p,i)=>({p,i})).filter(x=>x.p.rings);if(!list.length)return;
+let xs=[],ys=[];list.forEach(x=>x.p.rings.forEach(r=>r.forEach(q=>{xs.push(q[0]);ys.push(q[1]);})));
 const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
-const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),ext=Math.max(w,h)*1.6+60;
+const w=Math.max(...xs)-Math.min(...xs),hh=Math.max(...ys)-Math.min(...ys),ext=Math.max(w/2,hh/1.4,25)*1.5+40;
 const bbox=[cx-ext,cy-ext*0.7,cx+ext,cy+ext*0.7].join(',');
 const layers={urban:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/UrbanPlan/MapServer/export',
 street:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/export',
 sat:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Aerial/Ortho_2025/MapServer/export'};
-window._tp={bbox,ext,cx,cy,pts,layers};
-mapArea.innerHTML='<div class="mapBox"><b>👉 三種套繪（紅框是你的地）</b><div class="mapTabs">'+
+window._tp={bbox,ext,cx,cy,list,layers};
+mapArea.innerHTML='<div class="mapBox"><b>👉 三種套繪（'+list.length+'筆全部標註，編號顏色對照下方）</b>'+parcelLegend()+'<div class="mapTabs">'+
 '<button class="on" onclick="tpMap(\'urban\',this)">都市計畫</button><button onclick="tpMap(\'street\',this)">建物街道</button><button onclick="tpMap(\'sat\',this)">衛星地形</button></div>'+
-'<div class="mapCtl"><button onclick="tpZoom(0.6)">＋ 放大</button><button onclick="tpZoom(1.6)">－ 縮小</button></div><div style="position:relative"><img id="tpImg" alt="套繪圖"><svg id="tpSvg" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none" viewBox="0 0 100 70"></svg></div></div>';
+'<div class="mapCtl"><button onclick="tpZoom(0.6)">＋ 放大</button><button onclick="tpZoom(1.6)">－ 縮小</button></div><div style="position:relative"><img id="tpImg" alt="套繪圖"><svg id="tpSvg" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none" viewBox="0 0 100 70"></svg></div><p class="small">📢 每一筆都有自己的顏色與編號，三種套繪切換都不會消失；編號與上方查詢結果第幾筆對照。</p></div>';
 tpMap('urban',document.querySelector('.mapTabs button'));}
 function tpZoom(f){window._tp.ext=Math.max(30,window._tp.ext*f);const t=window._tp;t.bbox=[t.cx-t.ext,t.cy-t.ext*0.7,t.cx+t.ext,t.cy+t.ext*0.7].join(',');tpMap(window._tpLayer||'urban',document.querySelector('.mapTabs button.on')||document.querySelector('.mapTabs button'));}
 function tpMap(k,btn){window._tpLayer=k;document.querySelectorAll('.mapTabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 const t=window._tp;document.getElementById('tpImg').src=t.layers[k]+'?bbox='+t.bbox+'&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image';
-const poly=t.pts.map(q=>((q[0]-(t.cx-t.ext))/(2*t.ext)*100).toFixed(2)+','+((t.cy+t.ext*0.7-q[1])/(1.4*t.ext)*70).toFixed(2)).join(' ');
-document.getElementById('tpSvg').innerHTML='<polygon points="'+poly+'" fill="rgba(255,120,0,.35)" stroke="red" stroke-width="0.8"/>';}
+const X=q=>((q[0]-(t.cx-t.ext))/(2*t.ext)*100),Y=q=>((t.cy+t.ext*0.7-q[1])/(1.4*t.ext)*70);
+document.getElementById('tpSvg').innerHTML=t.list.map(x=>{const col=parcelColor(x.i);
+const polys=x.p.rings.map(r=>'<polygon points="'+r.map(q=>X(q).toFixed(2)+','+Y(q).toFixed(2)).join(' ')+'" fill="'+col+'55" stroke="'+col+'" stroke-width="0.9"/>').join('');
+const pts=x.p.rings[0],mx=pts.reduce((s,q)=>s+X(q),0)/pts.length,my=pts.reduce((s,q)=>s+Y(q),0)/pts.length;
+return polys+'<circle cx="'+mx.toFixed(2)+'" cy="'+my.toFixed(2)+'" r="3.2" fill="'+col+'" stroke="#fff" stroke-width="0.7"/><text x="'+mx.toFixed(2)+'" y="'+(my+1.1).toFixed(2)+'" text-anchor="middle" font-size="3.4" font-weight="900" fill="#fff">'+(x.i+1)+'</text>';}).join('');}
 const NT_CATS=[
 ['住宅','#ffc93c',/住宅|別墅/],['商業','#ff4d6d',/商業|市場/],['工業','#7b61ff',/工業|倉儲/],
 ['農業','#8ac926',/農業/],['公園綠地','#38b000',/公園|綠地|綠帶|兒童遊樂|廣場|遊憩|遊樂/],
@@ -357,13 +363,14 @@ const NT_CATS=[
 ['宗教殯葬','#9d4edd',/宗教|寺廟|墓|殯/],['其他','#f4a261',/.*/]];
 function ntCat(name){for(const c of NT_CATS)if(c[2].test(name||''))return c;return NT_CATS[NT_CATS.length-1];}
 function ntLegend(){return '<div class="ntLegend">'+NT_CATS.slice(0,11).map(c=>'<span><i style="background:'+c[1]+'"></i>'+c[0]+'</span>').join('')+'</div>';}
-function renderNtpcMap(d){const mp=parcels.find(x=>x.lng);const c=mp?[mp.lng,mp.lat]:(NTPC_CENTER[d]||[121.46,25.01]);
-mapArea.innerHTML='<div class="mapBox"><b>👉 新北三種套繪'+(mp?'：紅點就是你的地':'：點你的地查分區')+'</b>'+
+function renderNtpcMap(d){const mps=parcels.map((p,i)=>({p,i})).filter(x=>x.p.lng);const mp=mps[0]&&mps[0].p;const c=mps.length?[mps.reduce((s,x)=>s+x.p.lng,0)/mps.length,mps.reduce((s,x)=>s+x.p.lat,0)/mps.length]:(NTPC_CENTER[d]||[121.46,25.01]);
+mapArea.innerHTML='<div class="mapBox"><b>👉 新北三種套繪（'+parcels.length+'筆，編號顏色對照）</b>'+parcelLegend()+'<p class="small">'+parcels.map((p,i)=>'<b style="color:'+parcelColor(i)+'">第'+(i+1)+'筆</b> '+(p.lng?'已定位標註':'待定位：點地圖上這筆的位置')+'').join('｜')+'</p>'+
 '<div class="mapTabs"><button class="on" onclick="ntTab(\'urban\',this)">都市計畫</button><button onclick="ntTab(\'street\',this)">建物街道</button><button onclick="ntTab(\'sat\',this)">衛星地形</button></div>'+
 '<div id="ntZoneResult" class="ntZoneResult">'+(mp&&mp.zone&&mp.zone!=='待查'?'🏷️ 使用分區：<b>'+esc(mp.zone)+'</b>（已自動定位你的地，不用自己點）':'📢 已放大到'+esc(d)+'附近，拖曳找你的地，點下去就顯示分區')+'</div>'+
 ntLegend()+
 '<div class="mapCtl"><button onclick="ntZoom(1)">＋ 放大</button><button onclick="ntZoom(-1)">－ 縮小</button><button onclick="ntRecenter()">📍 回中心</button></div><canvas id="ntCanvas" width="700" height="500"></canvas><p class="small">📢 手指拖曳移動、雙指或按鈕放大縮小；顏色是使用分區（看上方圖例），深色線是分區邊界。點你的地，紅色大標記會出現，分區大字顯示在地圖上方並填回上面那一筆。正式以分區證明為準。</p></div>';
-window._ntCenter=c;window._ntDistrict=d;window._ntLayer='urban';window._ntView={lng:c[0],lat:c[1],z:mp?17:16,marker:mp?[mp.lng,mp.lat]:null,zoneName:mp?mp.zone:''};drawNtpc();}
+window._ntCenter=c;window._ntDistrict=d;window._ntLayer='urban';let _z=16;if(mps.length){const sp=Math.max(...mps.map(x=>x.p.lng))-Math.min(...mps.map(x=>x.p.lng)),sp2=Math.max(...mps.map(x=>x.p.lat))-Math.min(...mps.map(x=>x.p.lat));_z=(sp>0.02||sp2>0.015)?14:(sp>0.006||sp2>0.004)?15:17;}
+window._ntView={lng:c[0],lat:c[1],z:_z,marker:mp?[mp.lng,mp.lat]:null,zoneName:mp?mp.zone:''};drawNtpc();}
 function ntZoom(d){window._ntView.z=Math.min(17,Math.max(13,window._ntView.z+d));drawNtpc();}
 function ntRecenter(){const m=window._ntView.marker;if(m){window._ntView.lng=m[0];window._ntView.lat=m[1];window._ntView.z=17;}else{window._ntView.lng=window._ntCenter[0];window._ntView.lat=window._ntCenter[1];window._ntView.z=16;}drawNtpc();}
 function ntTab(k,btn){document.querySelectorAll('.mapTabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window._ntLayer=k;drawNtpc();}
@@ -378,15 +385,19 @@ const edge=idxAt(x+1,y)!==idx||idxAt(x,y+1)!==idx||idxAt(x-1,y)!==idx||idxAt(x,y
 if(edge){od[i]=8;od[i+1]=38;od[i+2]=53;od[i+3]=255;}
 else{const col=rgb[ntCat(NTPC_ZONE_NAMES[idx])[1]];od[i]=col[0];od[i+1]=col[1];od[i+2]=col[2];od[i+3]=235;}}
 x2.putImageData(out,0,0);window._ntRecolor[key]=c2;cb(c2);};img.src='data:image/png;base64,'+b64;}
-function ntDrawMarker(ctx){const v=window._ntView;if(!v.marker)return;const n=Math.pow(2,v.z);
-const mx=(v.marker[0]+180)/360*n,my=(1-Math.log(Math.tan(v.marker[1]*Math.PI/180)+1/Math.cos(v.marker[1]*Math.PI/180))/Math.PI)/2*n;
+function ntDrawMarker(ctx){const v=window._ntView;const list=parcels.map((p,i)=>({p,i})).filter(x=>x.p.lng);
+const drawOne=(lng,lat,i,label)=>{const n=Math.pow(2,v.z);
+const mx=(lng+180)/360*n,my=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;
 const px=(mx-window._nt.tx0)*256-window._nt.ox,py=(my-window._nt.ty0)*256-window._nt.oy;
-ctx.save();ctx.beginPath();ctx.arc(px,py,30,0,7);ctx.fillStyle='rgba(255,0,0,.22)';ctx.fill();
-ctx.beginPath();ctx.arc(px,py,17,0,7);ctx.fillStyle='#e60023';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();
-ctx.beginPath();ctx.arc(px,py,6,0,7);ctx.fillStyle='#fff';ctx.fill();
-const label='📍 你的地';ctx.font='bold 24px sans-serif';const w=ctx.measureText(label).width+22;
+const col=i>=0?parcelColor(i):'#e60023';
+ctx.save();ctx.beginPath();ctx.arc(px,py,30,0,7);ctx.fillStyle=col+'38';ctx.fill();
+ctx.beginPath();ctx.arc(px,py,17,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();
+ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(i>=0?String(i+1):'•',px,py+7);ctx.textAlign='left';
+ctx.font='bold 22px sans-serif';const w=ctx.measureText(label).width+22;
 ctx.fillStyle='#082635';ctx.beginPath();ctx.roundRect(px+22,py-42,w,38,10);ctx.fill();
-ctx.fillStyle='#fff';ctx.fillText(label,px+33,py-15);ctx.restore();}
+ctx.fillStyle='#fff';ctx.fillText(label,px+33,py-15);ctx.restore();};
+if(list.length)list.forEach(x=>drawOne(x.p.lng,x.p.lat,x.i,'第'+(x.i+1)+'筆 '+x.p.lot+'地號'));
+else if(v.marker)drawOne(v.marker[0],v.marker[1],-1,'📍 你的地');}
 async function drawNtpc(){const cv=document.getElementById('ntCanvas');if(!cv)return;const ctx=cv.getContext('2d');
 const lng=window._ntView.lng,lat=window._ntView.lat,z=window._ntView.z,n=Math.pow(2,z);
 const cx=(lng+180)/360*n,cy=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;
@@ -423,7 +434,7 @@ const sx=Math.floor(((window._nt.tx0+gx/256)-stx*scale)/scale*256),sy=Math.floor
 const finish=(name)=>{window._ntView.marker=[(window._nt.tx0+gx/256)/Math.pow(2,z)*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(window._nt.ty0+gy/256)/Math.pow(2,z))))*180/Math.PI];
 window._ntView.zoneName=name;const zr=document.getElementById('ntZoneResult');
 if(zr)zr.innerHTML='<span class="ntChip" style="background:'+ntCat(name)[1]+'"></span>🏷️ 使用分區：<b>'+esc(name)+'</b>';
-if(parcels[0]){parcels[0].zone=name;renderResult();renderCond();}
+const pend=parcels.findIndex(p=>!p.lng||p.zone==='待查');const ti=pend>=0?pend:0;if(parcels[ti]){parcels[ti].zone=name;parcels[ti].lng=window._ntView.marker[0];parcels[ti].lat=window._ntView.marker[1];renderResult();renderCond();const zr3=document.getElementById('ntZoneResult');}
 const zr2=document.getElementById('ntZoneResult');if(zr2)zr2.innerHTML='<span class="ntChip" style="background:'+ntCat(name)[1]+'"></span>🏷️ 使用分區：<b>'+esc(name)+'</b>';
 drawNtpc();};
 const lookup=()=>{const b64=(window._ntTiles||{})[stx+'_'+sty];if(!b64){alert('這裡沒有分區圖磚，請用🏛️城鄉平台驗證');return;}
