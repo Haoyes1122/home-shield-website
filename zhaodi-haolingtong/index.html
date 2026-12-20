@@ -20,6 +20,7 @@ h2{margin:0 0 14px;color:#082635;font-size:21px}
 .helpBtn{border:2px solid #b8912a;background:#fdf6e0;border-radius:999px;padding:3px 12px;font-weight:800;cursor:pointer;font-size:14px;margin-left:8px}
 .help{display:none;background:#fdf6e0;border:1px solid #b8912a;border-radius:12px;padding:12px;margin-top:8px;line-height:1.7}
 .help.on{display:block}
+.helpFlow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.helpStep{background:#fff;border:2px solid #0b6b5f;border-radius:12px;padding:8px 10px;font-weight:800;text-align:center;line-height:1.4}.helpArrow{font-size:20px;font-weight:900;color:#b8912a}.helpNote{background:#fff;border-left:5px solid #b8912a;border-radius:8px;padding:8px 10px;margin-top:8px}
 .bigBtn{width:100%;padding:16px;font-size:19px;font-weight:900;border:0;border-radius:14px;background:linear-gradient(135deg,#0b6b5f,#0e8574);color:#fff;cursor:pointer;margin-top:6px;box-shadow:0 6px 16px rgba(11,107,95,.28)}
 .goldBtn{background:linear-gradient(135deg,#8a6d14,#b8912a 55%,#d4af37);box-shadow:0 6px 16px rgba(184,145,42,.35)}.navBtn{width:100%;padding:14px;font-size:17px;font-weight:800;border:2px solid #082635;border-radius:14px;background:#fff;cursor:pointer;margin-top:14px}
 .card{border:1.5px solid #0b6b5f;border-left:6px solid #b8912a;border-radius:16px;padding:16px;margin:12px 0;line-height:1.8;background:#fff;box-shadow:0 6px 18px rgba(8,38,53,.09)}
@@ -127,35 +128,35 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 <section class="step on" id="step1"><h2>👉 步驟1 查土地</h2>
 <div class="field"><label>1. 範圍<button class="helpBtn" onclick="tog('h1')">📢 說明</button></label>
 <select id="rangeSel" onchange="fillCounties()"></select>
-<div class="help" id="h1">🗺️ 第一版先做六都試水溫；其他縣市下一階段再開放整合</div></div>
+<div class="help" id="h1"><div class="helpFlow"><span class="helpStep">🗺️ 選範圍</span><span class="helpArrow">➜</span><span class="helpStep">🏙️ 六都先開放</span><span class="helpArrow">➜</span><span class="helpStep">📍 再選縣市</span></div><div class="helpNote">第一版先做六都試水溫（臺北、新北、桃園、臺中、臺南、高雄）；其他縣市標「下一階段」，先給🏛️政府驗證帶領，不假造資料。</div></div></div>
 <div class="field"><label>2. 縣市<button class="helpBtn" onclick="tog('h2')">📢 說明</button></label>
 <select id="countySel" onchange="fillDistricts()"></select>
-<div class="help" id="h2">🏙️ 選土地所在的縣市 ➜ 行政區自動更新</div></div>
+<div class="help" id="h2"><div class="helpFlow"><span class="helpStep">🏙️ 選縣市</span><span class="helpArrow">➜</span><span class="helpStep">📍 行政區自動更新</span><span class="helpArrow">➜</span><span class="helpStep">🧩 再選地段</span></div><div class="helpNote">土地在哪個縣市就選哪個。不知道縣市？看謄本或地址最前面寫的縣市。</div></div></div>
 <div class="field"><label>3. 行政區<button class="helpBtn" onclick="tog('h3')">📢 說明</button></label>
 <select id="distSel" onchange="fillSections()"></select>
-<div class="help" id="h3">📍 選行政區 ➜ 地段自動更新</div></div>
+<div class="help" id="h3"><div class="helpFlow"><span class="helpStep">📍 選行政區</span><span class="helpArrow">➜</span><span class="helpStep">🧩 地段自動更新</span><span class="helpArrow">➜</span><span class="helpStep">🔢 再填地號</span></div><div class="helpNote">例如板橋區、士林區。選錯行政區，地段就會找不到，先回來改這裡。</div></div></div>
 <div class="field"><label>4. 地段<button class="helpBtn" onclick="tog('h4')">📢 說明</button></label>
 <select id="sectSel" onchange="fillSubs()"></select><input id="sectText" placeholder="輸入地段名稱，例如：江翠段" style="display:none;margin-top:8px">
-<div class="help" id="h4">🧩 地段就是土地的身分證前半段，照謄本選</div></div>
+<div class="help" id="h4"><div class="helpFlow"><span class="helpStep">📄 看謄本</span><span class="helpArrow">➜</span><span class="helpStep">🧩 選地段</span><span class="helpArrow">➜</span><span class="helpStep">✅ 照上面寫的選</span></div><div class="helpNote">地段是土地身分證的前半段，例如「江翠段」「三玉段」。照謄本／權狀上寫的選，不要自己猜。</div></div></div>
 <div class="field"><label>5. 小段<button class="helpBtn" onclick="tog('h5')">📢 說明</button></label>
 <select id="subSel"></select>
-<div class="help" id="h5">🧩 沒有小段就選「無小段」</div></div>
+<div class="help" id="h5"><div class="helpFlow"><span class="helpStep">📄 看謄本</span><span class="helpArrow">➜</span><span class="helpStep">🧩 有小段就選</span><span class="helpArrow">➜</span><span class="helpStep">🚫 沒有選「無小段」</span></div><div class="helpNote">例如「五小段」。謄本沒寫小段，就選「無小段」，不用硬找。</div></div></div>
 <div class="field"><label>6. 地號<button class="helpBtn" onclick="tog('h6')">📢 說明</button></label>
 <input id="lotInput" inputmode="numeric" placeholder="例如 96，多筆用逗號分開">
-<div class="help" id="h6">🔢 輸入地號 ➜ 多筆用逗號 ➜ 按查詢</div></div>
-<div class="field"><label>7. 查詢</label>
-<button class="bigBtn" onclick="doQuery()">🔍 查詢這塊地</button></div>
+<div class="help" id="h6"><div class="helpFlow"><span class="helpStep">🔢 填地號</span><span class="helpArrow">➜</span><span class="helpStep">➕ 多筆用逗號</span><span class="helpArrow">➜</span><span class="helpStep">🔍 按查詢</span></div><div class="helpNote">例如填 96；多筆填 96,97,98。查詢會累積保留，之前查的不會消失；勾選了就自動加總。</div></div></div>
+<div class="field"><label>7. 查詢<button class="helpBtn" onclick="tog('h7')">📢 說明</button></label>
+<button class="bigBtn" onclick="doQuery()">🔍 查詢這塊地</button><div class="help" id="h7"><div class="helpFlow"><span class="helpStep">🔍 按查詢</span><span class="helpArrow">➜</span><span class="helpStep">👉 系統整合呈現</span><span class="helpArrow">➜</span><span class="helpStep">📍 直接跳到結果</span></div><div class="helpNote">按下去不用自己滑，畫面直接跳到查詢結果：面積、分區、公告現值、實價、三種套繪圖一次找齊。🏛️政府連結只是讓你驗證來源。</div></div></div>
 <p class="small">📢 不會操作？看教學示範（範例不會進你的清單）：
 <button class="govBtn" onclick="demo()">▶ 教學示範：士林三玉段五小段276</button></p>
 <div id="result"></div>
 <div id="mapArea"></div>
-<button class="bigBtn goldBtn" onclick="makeReport()">📄 免費預覽查詢報告書</button><button class="bigBtn" onclick="exampleReport()">📋 看完整報告書範例（範例）</button><p class="small">📢 範例只是讓你先看完整報告書長什麼樣子，標示「範例」，不會混進你的查詢清單、加總或存檔。</p><p class="small">免費：查詢＋報告書預覽。付費：完整報告書下載＋雲端存檔（示範價格，尚未真收款）。</p>
+<p class="small">📄 完整報告書<button class="helpBtn" onclick="tog('hReport')">📢 說明</button></p><div class="help" id="hReport"><div class="helpFlow"><span class="helpStep">🔍 先查詢了解</span><span class="helpArrow">➜</span><span class="helpStep">📄 整理詳細資訊</span><span class="helpArrow">➜</span><span class="helpStep">🗺️ 圖文全部給你</span></div><div class="helpNote">查詢是方便你先了解；完整報告書把你沒注意到的詳細資訊整理好全部給你看：封面、總覽、多筆勾選、三種套繪圖、逐筆行情、檢核與來源。先看範例，就知道花錢買到什麼。</div></div><button class="bigBtn goldBtn" onclick="makeReport()">📄 免費預覽查詢報告書</button><button class="bigBtn" onclick="exampleReport()">📋 看完整報告書範例（範例）</button><p class="small">📢 範例只是讓你先看完整報告書長什麼樣子，標示「範例」，不會混進你的查詢清單、加總或存檔。</p><p class="small">免費：查詢＋報告書預覽。付費：完整報告書下載＋雲端存檔（示範價格，尚未真收款）。</p>
 <button class="navBtn" onclick="goStep(2)">下一步：看條件 →</button>
 </section>
 
-<section class="step" id="step2"><h2>👉 步驟2 看條件</h2>
+<section class="step" id="step2"><h2>👉 步驟2 看條件<button class="helpBtn" onclick="tog('hStep2')">📢 說明</button></h2><div class="help" id="hStep2"><div class="helpFlow"><span class="helpStep">✅ 先勾選土地</span><span class="helpArrow">➜</span><span class="helpStep">📋 看檢核清單</span><span class="helpArrow">➜</span><span class="helpStep">💰 看現值實價</span></div><div class="helpNote">這裡把查到的條件整理好：面積、分區、臨路、公告現值、實價。勾選納入分析的才算加總；僅查詢參考的不算。</div></div>
 <div id="condList"><p class="small">先到步驟1查一塊地，這裡會整理條件。</p></div>
-<h2 style="margin-top:20px">👉 公告現值與實價登錄（我們整合）</h2>
+<h2 style="margin-top:20px">👉 公告現值與實價登錄（我們整合）<button class="helpBtn" onclick="tog('hPriceHelp')">📢 說明</button></h2><div class="help" id="hPriceHelp"><div class="helpFlow"><span class="helpStep">👉 我們先查好</span><span class="helpArrow">➜</span><span class="helpStep">💰 直接呈現</span><span class="helpArrow">➜</span><span class="helpStep">🏛️ 想確認再驗證</span></div><div class="helpNote">公告現值是政府每年公告的地價參考；實價是附近真的成交的價格。持分／特殊交易會標示，不要直接拿來平均。</div></div>
 <p>不用自己一個一個查：步驟1查詢後，每一筆土地的115年公告現值、公告地價、同地號與同地段最近成交價，會直接呈現在查詢結果和上方檢核清單。資料來源：六都政府開放資料（高雄現行公告現值無逐地號開放檔，改🏛️帶領驗證）＋內政部實價登錄批次（114年第1季至115年第3季）。想再確認，用下面政府管道驗證。</p>
 <a class="govBtn" href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener">🏛️ 內政部實價登錄驗證 ↗</a>
 <details style="margin-top:16px"><summary style="font-weight:700;cursor:pointer">🏛️ 政府管道一次找齊（分區・地籍・公告現值・都更危老）</summary>
@@ -193,7 +194,7 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 <a class="govBtn" href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=D0070258" target="_blank" rel="noopener">🏛️ 危老容積獎勵辦法 ↗</a>
 </details>
 <div id="proArea" style="display:none">
-<div class="proSec"><h2>👉 專業1 坪效分析</h2>
+<div class="proSec"><h2>👉 專業1 坪效分析<button class="helpBtn" onclick="tog('hPro1')">📢 說明</button></h2><div class="help" id="hPro1"><div class="helpFlow"><span class="helpStep">📐 土地坪數</span><span class="helpArrow">➜</span><span class="helpStep">🏢 容積建蔽</span><span class="helpArrow">➜</span><span class="helpStep">🧮 算銷售面積</span></div><div class="helpNote">專有＝允建容積×1.17；銷坪係數＝1.17÷（1－公設比），預設27%→1.60。容積率建蔽率照分區與土管填，不確定先用🏛️政府管道查。</div></div>
 <div class="field"><label>土地面積（坪）</label><input id="pfPing" type="number" step="0.01"></div>
 <div class="field"><label>容積率（%）</label><input id="pfFar" type="number" value="225"></div>
 <div class="field"><label>建蔽率（%）</label><input id="pfCov" type="number" value="45"></div>
@@ -202,14 +203,14 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 <button class="bigBtn" onclick="calcPf()">計算坪效與方案</button>
 <div id="pfOut" class="card" style="display:none"></div>
 <p class="small">公式：專有＝允建容積×1.17；銷坪係數＝1.17÷（1－公設比）；預設公設比27%→係數1.60。建築面積上限＝土地×建蔽率；樓層估＝允建容積÷建築面積上限。</p></div>
-<div class="proSec"><h2>👉 專業2 方案比較</h2><p>按上方「計算坪效與方案」，自動列保守（無獎勵）／基準（輸入獎勵）／積極（獎勵+10%）三方案銷售面積，方便比較。獎勵資格須依法規與土管確認，不保證取得。</p></div>
-<div class="proSec"><h2>👉 專業3 地下室與車位估算</h2>
+<div class="proSec"><h2>👉 專業2 方案比較<button class="helpBtn" onclick="tog('hPro2')">📢 說明</button></h2><div class="help" id="hPro2"><div class="helpFlow"><span class="helpStep">🛡️ 保守</span><span class="helpArrow">➜</span><span class="helpStep">⚖️ 基準</span><span class="helpArrow">➜</span><span class="helpStep">🚀 積極</span></div><div class="helpNote">三方案比銷售面積差多少。獎勵不是保證拿得到，資格要依法規與土管確認。</div></div><p>按上方「計算坪效與方案」，自動列保守（無獎勵）／基準（輸入獎勵）／積極（獎勵+10%）三方案銷售面積，方便比較。獎勵資格須依法規與土管確認，不保證取得。</p></div>
+<div class="proSec"><h2>👉 專業3 地下室與車位估算<button class="helpBtn" onclick="tog('hPro3')">📢 說明</button></h2><div class="help" id="hPro3"><div class="helpFlow"><span class="helpStep">🏢 地下層數</span><span class="helpArrow">➜</span><span class="helpStep">🚗 每車位坪數</span><span class="helpArrow">➜</span><span class="helpStep">🧮 估車位數</span></div><div class="helpNote">只是初步估算，實際依建築技術規則、開挖率與土管確認。</div></div>
 <div class="field"><label>地下層數</label><input id="bsFloors" type="number" value="2"></div>
 <div class="field"><label>每車位約需面積（坪，含車道）</label><input id="bsPerCar" type="number" value="12"></div>
 <button class="bigBtn" onclick="calcBs()">估算地下室與車位</button>
 <div id="bsOut" class="card" style="display:none"></div>
 <p class="small">估算方式：地下室面積約＝土地面積×建蔽率×地下層數；車位約＝地下室面積÷每車位面積。實際須依建築技術規則、開挖率與土管確認。</p></div>
-<div class="proSec"><h2>👉 專業4 完整檢核17項</h2><ul class="check">
+<div class="proSec"><h2>👉 專業4 完整檢核17項<button class="helpBtn" onclick="tog('hPro4')">📢 說明</button></h2><div class="help" id="hPro4"><div class="helpFlow"><span class="helpStep">📋 逐項檢核</span><span class="helpArrow">➜</span><span class="helpStep">👉 能查的查好</span><span class="helpArrow">➜</span><span class="helpStep">🏛️ 不能查的驗證</span></div><div class="helpNote">17項是標的查詢階段的完整檢核，還沒到坪效。謄本、地上物、獎勵資格須申請文件確認，不假造。</div></div><ul class="check">
 <li><b>1. 地點位置</b></li>
 <li><b>2. 地段地號</b></li>
 <li><b>3. 總共幾筆</b></li>
@@ -228,14 +229,14 @@ footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
 <li><b>16. 容積獎勵資格</b></li>
 <li><b>17. 可選獎勵措施</b></li></ul>
 <p class="small">能查的已整合在步驟1/2；謄本、地上物、獎勵資格須申請文件確認，不假造。</p></div>
-<div class="proSec"><h2>👉 專業5 存檔與報告書</h2><p>專業版存檔連同小白資訊一起存，含坪效、方案、地下車位估算。請到步驟3存檔或下載報告書；報告書會帶入已計算的專業內容。</p>
+<div class="proSec"><h2>👉 專業5 存檔與報告書<button class="helpBtn" onclick="tog('hPro5')">📢 說明</button></h2><div class="help" id="hPro5"><div class="helpFlow"><span class="helpStep">📄 報告書</span><span class="helpArrow">➜</span><span class="helpStep">💾 存檔</span><span class="helpArrow">➜</span><span class="helpStep">📱 傳給別人看</span></div><div class="helpNote">專業版連同小白資訊一起存，含坪效、方案、地下車位。查了什麼，報告書就給什麼，含三種套繪圖。</div></div><p>專業版存檔連同小白資訊一起存，含坪效、方案、地下車位估算。請到步驟3存檔或下載報告書；報告書會帶入已計算的專業內容。</p>
 <button class="navBtn" onclick="goStep(3)">到步驟3存檔 →</button></div>
 </div>
 <button class="navBtn" onclick="goStep(1)">← 上一步：查土地</button>
 <button class="navBtn" onclick="goStep(3)">下一步：存檔 →</button>
 </section>
 
-<section class="step" id="step3"><h2>👉 步驟3 存檔</h2>
+<section class="step" id="step3"><h2>👉 步驟3 存檔<button class="helpBtn" onclick="tog('hStep3')">📢 說明</button></h2><div class="help" id="hStep3"><div class="helpFlow"><span class="helpStep">💾 免費暫存手機</span><span class="helpArrow">➜</span><span class="helpStep">🔒 付費下載完整報告</span><span class="helpArrow">➜</span><span class="helpStep">☁️ 雲端存檔</span></div><div class="helpNote">存檔就是把查好的資料留起來，下次打開還在，也能傳給家人看。小白只存資訊，專業連分析一起存；操作方式一樣，只有內容不同。查詢與存檔分開計費。</div></div>
 <p id="saveDesc">🌱 小白版存資訊：位置、面積、分區、地圖，存起來傳給家人看。</p>
 <button class="bigBtn" onclick="saveLocal()">💾 免費暫存到這支手機</button>
 <button class="bigBtn goldBtn" onclick="payReport()">🔒 付費解鎖完整報告書下載</button>
