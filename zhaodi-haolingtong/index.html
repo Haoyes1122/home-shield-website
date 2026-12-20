@@ -199,28 +199,28 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 
 <section class="step active" id="step1">
 <span class="progress" data-progress="1">步驟 1/3</span><h2><span class="no">1</span>查土地</h2>
-<details class="fold" open id="foldQuery"><summary>✨ 🔍 查詢土地（點此收合／展開）</summary>
+<details class="fold" open id="foldQuery"><summary>1-1 ✨ 🔍 查詢土地</summary>
 <div class="quota" id="quotaBar"></div>
 <div class="qform">
 <div class="row">
-<div><label>範圍<span class="plain">先選範圍，縣市選單就不會太長</span></label><select id="fCountyRange" onchange="onCountyRangeChange()">
+<div><label>1. 範圍<span class="plain">先選範圍，縣市選單就不會太長</span></label><select id="fCountyRange" onchange="onCountyRangeChange()">
 <option value="six" selected>六都</option><option value="north">北部</option><option value="central">中部</option><option value="south">南部</option><option value="east">東部</option><option value="islands">離島／外島</option><option value="all">全國（分組顯示）</option>
 </select>
-<label>縣市</label><select id="fCounty" onchange="onCountyChange()"><optgroup label="六都"><option value="臺北市">臺北市</option><option value="新北市">新北市</option><option value="桃園市">桃園市</option><option value="臺中市">臺中市</option><option value="臺南市">臺南市</option><option value="高雄市">高雄市</option></optgroup></select>
+<label>2. 縣市</label><select id="fCounty" onchange="onCountyChange()"><optgroup label="六都"><option value="臺北市">臺北市</option><option value="新北市">新北市</option><option value="桃園市">桃園市</option><option value="臺中市">臺中市</option><option value="臺南市">臺南市</option><option value="高雄市">高雄市</option></optgroup></select>
 <details class="help"><summary>？ 說明</summary><p class="note" id="countyCoverageNote">🗺️ 臺北即時查｜新北地圖點選｜其他縣市政府連結</p></details></div>
-<div><label>行政區<span class="plain">選縣市後自動更新</span></label><select id="fDistrictSel" onchange="onDistrictChange()"></select>
+<div><label>3. 行政區<span class="plain">選縣市後自動更新</span></label><select id="fDistrictSel" onchange="onDistrictChange()"></select>
 <input id="fDistrictCustom" type="text" value="" placeholder="自行輸入行政區，例如 士林區" style="display:none;margin-top:8px"></div>
 </div>
 <div class="row">
-<div><label>地段<span class="plain">選行政區後自動更新</span></label><select id="fSectionSel" onchange="onSectionChange()"></select>
+<div><label>4. 地段<span class="plain">選行政區後自動更新</span></label><select id="fSectionSel" onchange="onSectionChange()"></select>
 <input id="fSectionCustom" type="text" value="" placeholder="自行輸入地段，例如 三玉段" style="display:none;margin-top:8px"></div>
-<div><label>小段<span class="plain">沒有小段就選「無小段」</span></label><select id="fSubSel" onchange="onSubChange()"></select>
+<div><label>5. 小段<span class="plain">沒有小段就選「無小段」</span></label><select id="fSubSel" onchange="onSubChange()"></select>
 <input id="fSubCustom" type="text" value="" placeholder="自行輸入小段，例如 一小段" style="display:none;margin-top:8px"></div>
 </div>
 <details class="help"><summary>？ 說明</summary><p class="note">① 行政區、地段、小段是連動下拉選單，像臺北市政府查詢系統一樣選就好，不用自己打。② 需要再點政府連結／下一步。</p></details>
-<label>地號<span class="plain">一筆就打一筆（例如 100）；多筆用逗號分開；連續多筆打範圍（例如 100-120）</span></label>
+<label>6. 地號<span class="plain">一筆就打一筆（例如 100）；多筆用逗號分開；連續多筆打範圍（例如 100-120）</span></label>
 <input id="fLot" type="text" inputmode="numeric" value="" placeholder="例如 100">
-<button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">🔍 查詢</button>
+<button class="nextbtn" id="queryBtn" style="margin-top:14px" onclick="runQuery()">7. 🔍 查詢</button>
 <div class="row" style="margin-top:10px">
 <button class="bigbtn" onclick="loadCase('neihu')">載入士林範例</button>
 <button class="bigbtn" style="border-color:#dc2626;color:#dc2626" onclick="clearAllProject()">🧹 清除全部／新專案</button>
@@ -228,7 +228,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <details class="help"><summary>？ 說明</summary><p class="note">① 臺北市查詢會即時連臺北市政府地籍與都市計畫圖層，查到的分區會直接顯示在清單。② 需要再點政府連結／下一步。</p></details>
 <div class="qcond" id="queryCondition">目前是空白新專案：選好行政區、地段、小段，填地號按「查詢」，結果會出現在下面清單。</div>
 </div></details>
-<details class="fold" open id="foldList"><summary>✨ 📋 查詢清單與你選的地（點此收合／展開）</summary>
+<details class="fold" open id="foldList"><summary>1-2 ✨ 📋 查詢清單與你選的地</summary>
 <label>找地號<span class="plain">打數字就會自動篩選，不打也可以直接往下勾</span></label>
 <input id="qSearch" type="search" inputmode="numeric" placeholder="例如 100">
 <div class="row" style="margin-top:10px">
@@ -241,7 +241,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div id="parcels"></div>
 <div class="confirmbar" id="confirmBar"></div></details>
 <div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
-<details class="fold" id="foldMap"><summary>✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）（點此收合／展開）</summary>
+<details class="fold" open id="foldMap"><summary>1-3 ✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）</summary>
 <details class="help"><summary>？ 說明</summary><p class="hint">臺北市地筆的政府圖層套繪與標註，點開看。</p></details>
 <div class="row">
 <button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
@@ -252,7 +252,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div class="mapsectionlegend" id="mapSectionLegend"></div>
 <div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
 <button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
-<details class="fold" id="foldNtpcMap"><summary>✨ 🗺️ 新北市分區地圖：三種套繪＋點選查分區（我們整合）（點此收合／展開）</summary>
+<details class="fold" open id="foldNtpcMap"><summary>1-4 ✨ 🗺️ 新北市分區地圖：三種套繪＋點選查分區（我們整合）</summary>
 <details class="help"><summary>？ 說明</summary><p class="hint">拖曳找到那塊地、點下去查分區，再按下方按鈕填入。判讀僅供參考，正式以分區證明為準。</p></details>
 <div class="row">
 <button class="bigbtn on" id="ntpcLayerurban" onclick="setNtpcLayer('urban')">都市計畫套繪</button>
