@@ -165,7 +165,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <header>
 <div class="brand"><svg class="brandLogo" aria-label="找地好靈通標誌" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc"> <defs> <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#0b2e3d"/> <stop offset="1" stop-color="#0f766e"/> </linearGradient> <linearGradient id="logoPin" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#f2d67c"/> <stop offset="1" stop-color="#c9a227"/> </linearGradient> </defs> <rect width="64" height="64" rx="14" fill="url(#logoBg)"/> <!-- 土地格線 --> <path d="M5 43 L20 38 L31 42 L45 37 M10 58 L17 40 L15 25 M31 58 L31 42 L36 29 M5 30 L15 25 L27 29 L43 23" fill="none" stroke="#e8c766" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".28"/> <!-- 定位標記 --> <path d="M25 5.5c6.6 0 11.8 5.1 11.8 11.5 0 8.4-11.8 20-11.8 20S13.2 25.4 13.2 17C13.2 10.6 18.4 5.5 25 5.5Z" fill="url(#logoPin)" stroke="#fff3c4" stroke-width="1.6" stroke-linejoin="round"/> <circle cx="25" cy="17" r="4.8" fill="#0b2e3d"/> <circle cx="25" cy="17" r="2" fill="#ffffff"/> <!-- 點選波紋 --> <path d="M31.5 31.5a7 7 0 0 1 5 5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".95"/> <path d="M34.5 27.5a11.5 11.5 0 0 1 7.5 8" fill="none" stroke="#e8c766" stroke-width="2.2" stroke-linecap="round" opacity=".9"/> <!-- 手指點選：食指朝上點向定位標記，握拳與手腕在右下 --> <path d="M42.2 27.2c2.9 0 4.9 2.2 4.9 5.2v8.7c1.7-1.3 4.4-.7 5.6 1.3 1.6-1.1 4-.4 4.9 1.6 1.5-.6 3.5.4 4 2.2l1.4 17.8H37.2l-1.7-11.2c-.4-2.9.7-5.6 2.9-7.2V32.4c0-3 1.7-5.2 3.8-5.2Z" fill="#f4c7a1" stroke="#0b2e3d" stroke-width="2.2" stroke-linejoin="round"/> <!-- 拇指 --> <path d="M38.4 45.6c-3.8-.8-6.4 1-6.8 3.7-.4 3 2 5.4 5.8 6.1l2.3.4-1.3-10.2Z" fill="#f4c7a1" stroke="#0b2e3d" stroke-width="2.2" stroke-linejoin="round"/> <!-- 指甲與關節線，小尺寸仍保留手指辨識 --> <ellipse cx="42.4" cy="32.2" rx="2.5" ry="3.3" fill="#fff7ed" opacity=".92"/> <path d="M39.2 39.2h6.4M47.2 43.5v6.2M53 45.2v5.8" fill="none" stroke="#b7794c" stroke-width="1.7" stroke-linecap="round"/> </svg><div class="brandText"><h1>找地好靈通</h1><p class="subtitle">土地整合查詢與坪效分析</p></div></div>
 <p class="trustLine">政府資訊整合，平台輕鬆搞定，讓你省時不費力，簡單看得懂！</p>
-<p id="modeIntro">家裡遇到都更、危老、土地整合或繼承，先不用懂術語：照步驟查這塊地的位置、面積、分區與地圖，我們一步一步帶你看。需要坪效與方案分析，再點「專業版」。</p>
+<p id="modeIntro">選縣市、地段，填地號按查詢，就能看位置、面積、分區與地圖。</p>
 </header>
 <main>
 <div class="promoOverlay" id="promoOverlay" role="dialog" aria-modal="true" aria-label="找地好靈通宣傳圖，按右上角叉叉關閉">
@@ -179,7 +179,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <button id="userModeBeginner" class="on" onclick="setUserMode('beginner')"><b>🌱 小白版</b><small>先看懂這塊地<br>位置・面積・分區・地圖・存資訊</small></button>
 <button id="userModePro" onclick="setUserMode('pro')"><b>🏗️ 專業版</b><small>再做分析<br>坪效・地下車位・方案・存分析</small></button>
 </div>
-<div class="modeNote" id="modeNote">🌱 <b>小白版要的是資訊：</b>查土地 → 看條件 → 存檔。看不懂沒關係，每一步都有白話說明；存檔說明與操作跟專業版一樣完整，差別只在存的內容。</div>
+<div class="modeNote" id="modeNote">🌱 <b>小白版：</b>查土地 → 看條件 → 存檔。</div>
 <div class="iconLegend" aria-label="圖示說明"><span class="gov">🏛️ 政府連結</span><span>點了去政府系統看／驗證</span><span class="ours">✨ 我們整合</span><span>找地好靈通幫你整理好的資料與分析</span></div>
 <nav class="stepnav" id="stepNav">
 <button data-step="step1" onclick="goStep('step1')"><small>步驟1</small>查土地</button>
@@ -193,24 +193,10 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <section class="step active" id="step1">
 <span class="progress" data-progress="1">步驟 1/3</span><h2><span class="no">1</span>查土地</h2>
 <p class="hint">先查土地：選縣市、行政區、地段、小段，再填地號按「查詢」。查到的地勾選就好，面積自動加總；相不相連系統會判讀，不用自己確認。</p>
-<div class="guideBox beginner-only"><b>✨ 🧭 第一次查，照這樣就好</b><ol><li>先看下方範例，知道查完長什麼樣子。</li><li>要查自己的地，按查詢區「清除全部／新專案」，再選縣市、行政區、地段，填地號。</li><li>查完看地圖標註與條件；想留著，到步驟3存檔。</li></ol><small>都更、危老、整合、繼承都先從「這塊地在哪裡、多大、什麼分區」開始看。</small></div>
+<div class="guideBox beginner-only">✨ 選縣市、行政區、地段，填地號按「查詢」就好，查完自動勾選加總。</div>
 <div class="beginner-only" id="beginnerData" style="background:#ecfdf5;border:2px solid #0f766e;border-radius:16px;padding:14px;margin:12px 0"></div>
-<div class="beginner-only" id="beginnerSaveBox" style="background:#fffbeb;border:2px dashed #c9a227;border-radius:16px;padding:14px;margin:12px 0">
-<b>✨ 💾 查完想留著慢慢看？</b>
-<div class="whereBox" style="margin:10px 0"><b>存檔會放在哪裡？</b><ol><li>按「存檔」→ 存在<b>這台手機／電腦</b>，下方「我的存檔」清單馬上看得到。</li><li>下次回來：到<b>步驟3存檔</b>，在清單按「開啟」。</li><li>換手機不會自動跟過去：要用「匯出檔案」傳過去，或付費雲端存檔。</li></ol></div>
-<p class="hint" style="margin:8px 0"><b>費用先講清楚：</b>存在這台裝置免費；雲端存檔另外收費（示範：單專案 30 元／月費 99 元，待定案），跟查詢費用分開算。完整說明在步驟3，跟專業版一樣。</p>
-<button class="bigbtn on" style="width:100%" onclick="saveProject('beginner')">💾 存檔（小白版內容）<small>存在這台裝置，下方清單看得到</small></button>
-<button class="bigbtn" style="width:100%" onclick="goStep('stepSave')">📂 去步驟3存檔<br>完整說明與操作 →</button>
-<div class="toast" id="beginnerSaveToast"></div>
-<div id="beginnerSaveList" style="margin-top:10px"></div>
-<details class="fold tmExample" data-example="beginner" ontoggle="fillTmExample(this)" style="margin-top:10px;background:#fff;border:2px solid #0f766e;border-radius:14px;padding:10px">
-<summary style="cursor:pointer;font-weight:800;color:#0f766e">👀 先看範例：天母案例小白存檔長這樣（點開看）</summary>
-<p class="hint" style="margin:8px 0">✨ 我們整合範例：臺北市士林區天母段一小段 2 地號，686.63㎡（207.71坪），第三種住宅區。小白版存檔內容為資訊：位置、面積、分區、實價登錄入口與三種套繪標註圖，不含坪效利潤；存檔方式與專業版相同。點圖片可放大。</p>
-<div class="tmExampleBody"></div>
-</details>
-</div>
-<details class="fold" open id="foldMap"><summary>✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）（點此收合／展開）</summary>
-<p class="hint">臺北市查詢地筆會用臺北市政府圖層即時套繪：都市計畫分區、建物街道或2025年正射影像，疊上政府地籍圖與勾選範圍。勾選後編號就是第1筆、第2筆；灰色虛線框＝只看資訊。政府圖層載入失敗時只顯示白底真實地籍輪廓，不用假底圖。截圖可以下載存手機或傳給別人看。</p>
+<details class="fold" id="foldMap"><summary>✨ 🗺️ 實際位置地圖：已標註地號（我們整合標註）（點此收合／展開）</summary>
+<p class="hint">臺北市地筆的政府圖層套繪與標註，點開看。</p>
 <div class="row">
 <button class="bigbtn on" id="layerUrban" onclick="setLayer('urban')">都市計畫套繪</button>
 <button class="bigbtn" id="layerStreet" onclick="setLayer('street')">建物街道套繪</button>
@@ -220,8 +206,8 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 42px;font-size:13px;color:va
 <div class="mapsectionlegend" id="mapSectionLegend"></div>
 <div class="maplegend"><b class="g">■ 彩色框</b> 算進分析（顏色分地段）　<b class="r">■ 灰色虛線框</b> 只看資訊　底圖與地籍線均即時載入臺北市政府圖層；比例尺依 TWD97 座標實際比例計算。</div>
 <button class="nextbtn" style="margin-top:6px" onclick="downloadShot()">📷 截圖下載（PNG）</button></details>
-<details class="fold" open id="foldNtpcMap"><summary>✨ 🗺️ 新北市分區地圖：三種套繪＋點選查分區（我們整合）（點此收合／展開）</summary>
-<p class="hint">新北市專用：都市計畫套繪用新北市政府開放分區圖資，建物街道與衛星用國土測繪中心電子地圖／正射影像。<b>拖曳移動地圖，點你要查的那塊地位置</b>，就會顯示分區；確認位置無誤再按「填入查詢清單」。分區判讀僅供參考，正式以土地使用分區證明為準。地號精確定位與面積仍照每筆下方政府連結查（城鄉平台查分區套繪、地政系統查面積），不假造。</p>
+<details class="fold" id="foldNtpcMap"><summary>✨ 🗺️ 新北市分區地圖：三種套繪＋點選查分區（我們整合）（點此收合／展開）</summary>
+<p class="hint">拖曳找到那塊地、點下去查分區，再按下方按鈕填入。判讀僅供參考，正式以分區證明為準。</p>
 <div class="row">
 <button class="bigbtn on" id="ntpcLayerurban" onclick="setNtpcLayer('urban')">都市計畫套繪</button>
 <button class="bigbtn" id="ntpcLayerstreet" onclick="setNtpcLayer('street')">建物街道套繪</button>
@@ -739,12 +725,14 @@ async function ntpcClickZone(lon,lat){
  else{const prev=img.onload;img.onload=()=>{if(prev)prev();decode();};img.onerror=()=>{ntpcMap.marker=[lon,lat];ntpcMap.zone='';renderNtpcMap();
   if(info)info.innerHTML='⚠️ 這個位置不在都市計畫分區圖資範圍內（可能是非都市土地或圖資未涵蓋），請改點城鄉資訊平台查，或申請分區證明。';};}
 }
+let ntpcTargetUid='';
+function openNtpcMap(uid){ntpcTargetUid=uid||'';const x=PARCEL_REGISTRY[uid];const f=document.getElementById('foldNtpcMap');if(f){f.open=true;f.scrollIntoView({behavior:'smooth',block:'start'});}if(x&&x.district)ntpcCenterDistrict(x.district);initNtpcMap();const info=document.getElementById('ntpcZoneInfo');if(info&&x)info.innerHTML='✨ 正在幫你查 <b>'+x.lot+'</b> 的分區：地圖已移到'+x.district+'附近，拖曳找到那塊地、點下去，查到分區再按下方「填入」按鈕。';}
 function ntpcAssignZone(){
  const info=document.getElementById('ntpcZoneInfo');
  if(!ntpcMap.zone){if(info)info.innerHTML='⚠️ 先在地圖上點你要查的那塊地位置，查到分區再填入。';return;}
  const targets=lastQueryResults.concat(parcels).filter(x=>x.county==='新北市');
  if(!targets.length){if(info)info.innerHTML='⚠️ 先在上方查詢一筆新北市地號，再把分區填入那一筆。';return;}
- const x=targets[targets.length-1];
+ const x=targets.find(t=>t.uid===ntpcTargetUid)||targets[targets.length-1];
  x.zone=ntpcMap.zone;x.govZone=true;x.zoneNote='地圖點選判讀（新北市政府開放分區圖資，僅供參考，正式以分區證明為準）';x.queryError='';
  PARCEL_REGISTRY[x.uid]=x;
  if(info)info.innerHTML='✅ 已把「'+ntpcMap.zone+'」填入 '+x.lot+'。面積再照每筆下方地政連結查到平方公尺填回，就會自動換坪加總。';
@@ -941,6 +929,13 @@ async function runQuery(){
   queryLoading=false;
   const btn=document.getElementById('queryBtn');if(btn){btn.disabled=false;btn.textContent='🔍 查詢';}
   document.getElementById('qSearch').value='';
+  // 查詢後自動勾選算進分析（額度內全勾；超過額度先勾到上限，其餘手動勾選時再走廣告/開通）
+  if(lastQueryResults.length){
+   const room=Math.max(0,quotaAllowed()-quotaUsed());
+   let added=0;
+   lastQueryResults.forEach(x=>{if(!isAdded(x.uid)&&added<room){x.include=true;parcels.push(x);added++;}});
+   if(added)confirmed=false;
+  }
   renderQuery();renderParcels();calc();
   const cond=document.getElementById('queryCondition');
   if(cond)cond.scrollIntoView({behavior:'smooth',block:'center'});
@@ -1008,7 +1003,7 @@ let manualOverride=false; // 依標記清單分區計算；手動改面積/容�
 let parcels=[], confirmed=false;
 function isAdded(uid){return parcels.some(x=>x.uid===uid);}
 function escAttr(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
-function areaCell(x){if(x.groupAreaId)return '個別面積待謄本確認（勾選算進分析後才加總）';if(x.areaSqm)return '面積 '+x.areaSqm.toFixed(2)+' 平方公尺（'+x.ping.toFixed(2)+' 坪，圖面計算，正式以謄本為準）';return x.pending?('面積 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="待填坪數" value="'+(x.ping||'')+'" onclick="event.preventDefault()" onchange="setArea(\''+escAttr(x.uid)+'\',this.value)"> 坪 <span class="pendingtag">面積待填</span> 或查到 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="平方公尺" value="'+(x.manualSqm||'')+'" onclick="event.preventDefault()" onchange="setAreaSqm(\''+escAttr(x.uid)+'\',this.value)"> 平方公尺填這，自動換坪'):('面積 '+x.ping.toFixed(2)+' 坪');}
+function areaCell(x){if(x.groupAreaId)return '個別面積待謄本確認（勾選算進分析後才加總）';if(x.areaSqm)return '面積 '+x.areaSqm.toFixed(2)+' 平方公尺（'+x.ping.toFixed(2)+' 坪，圖面計算，正式以謄本為準）';return x.pending?('面積 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="坪數（可直接填）" value="'+(x.ping||'')+'" onclick="event.preventDefault()" onchange="setArea(\''+escAttr(x.uid)+'\',this.value)"> 坪 <span class="pendingtag">面積待填</span> 或查到 <input class="areainput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="平方公尺（填這自動換坪）" value="'+(x.manualSqm||'')+'" onclick="event.preventDefault()" onchange="setAreaSqm(\''+escAttr(x.uid)+'\',this.value)"> 平方公尺（×0.3025 自動換坪並加總）'):('面積 '+x.ping.toFixed(2)+' 坪');}
 function setArea(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;x.ping=parseFloat(val)||0;confirmed=false;renderQuery();renderParcels();calc();}
 function setAreaSqm(uid,val){const x=PARCEL_REGISTRY[uid];if(!x)return;const sqm=parseFloat(val)||0;x.manualSqm=sqm;x.ping=sqm?+(sqm*0.3025).toFixed(4):0;confirmed=false;renderQuery();renderParcels();calc();}
 const NTPC_AREA_LINKS=[['🏛️ 新北市地政資訊查詢（面積／地籍）','https://www.ntpc.gov.tw/ch/home.jsp?id=ba1637787d9aab8f'],['🏛️ 地籍圖資便民服務 easymap（面積／公告現值）','https://easymap.moi.gov.tw/Z10Web/Normal'],['🏛️ 新北市公告土地現值查詢','https://i.land.ntpc.gov.tw/iland/index.php/land-value/search']];
@@ -1070,12 +1065,12 @@ function finishPay(){quota.dayPass=true;saveQuota();document.getElementById('pay
 function renderBeginnerData(){
  const el=document.getElementById('beginnerData');if(!el)return;
  const list=parcels.length?parcels:lastQueryResults;
- if(!list.length){el.innerHTML='<b>✨ 🌱 小白版先看這裡</b><br>查詢後，我們提供的資料會直接顯示在這裡，並附政府連結讓你去看、去驗證。';return;}
+ if(!list.length){el.innerHTML='<b>✨ 🌱 查完的資料會顯示在這裡。</b>';return;}
  el.innerHTML='<b>✨ 🌱 小白版：我們提供的資料（先看這裡）</b>'+list.map((x,i)=>{
   const sqm=x.areaSqm||x.manualSqm||(x.ping?x.ping/0.3025:0);
   return '<div style="margin-top:10px"><b>第'+(i+1)+'筆｜'+x.county+x.district+x.section+(x.sub||'')+' '+x.id+' 地號</b><br>📐 面積 '+(sqm?sqm.toFixed(2)+' 平方公尺':'待查')+(x.ping?'（'+x.ping.toFixed(2)+' 坪）':'')+'<br>🏷️ 分區：'+x.zone
   +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener">🏛️ 去政府系統看／驗證這筆 ↗</a> <small>政府站只顯示範圍、可能未標地號；本平台緊接下方實際位置地圖已標註第'+(i+1)+'筆 '+x.id+' 地號</small>':'')
-  +easymapBtnHTML(x)+realPriceBtnHTML(x)+'</div>';}).join('');
+  +'<br><small>政府連結、實價登錄與面積填寫在下方查詢清單那一筆。</small></div>';}).join('');
 }
 function renderQuery(){
  const list=qFiltered();
@@ -1104,7 +1099,7 @@ function renderQuery(){
     +'<span class="qmeta"><b>📍 位置：'+x.lot+'</b>'+(x.govZone?' <span class="pendingtag">政府圖層查詢</span>':x.pending?' <span class="pendingtag">待政府查詢</span>':'')+'<br>📐 '+areaCell(x)+'<br>🏷️ 分區：'+x.zone
     +(x.zoneNote?'<br>'+x.zoneNote:'')+publicFacilityHTML(x)
     +(x.queryError?'<br><span style="color:#b45309;font-weight:700">⚠️ '+x.queryError+'</span>':'')
-    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 去全國政府網站查分區／計畫 ↗</a>'):'')
+    +(x.zonemap?'<br><a class="govbtn alt" href="'+x.zonemap+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 去政府系統對應查詢 ↗</a><br><small>政府站只顯示該地號範圍、可能未標地號；本平台地圖已標註第幾筆與地號，請對照位置</small>':x.pending?(x.county==='新北市'?'<br><button class="nextbtn" style="margin:10px 0" onclick="event.stopPropagation();openNtpcMap(\''+escAttr(x.uid)+'\')">✨ 🗺️ 點這裡開分區地圖，點那塊地查分區 →</button><br><a class="govbtn alt" href="https://urban.planning.ntpc.gov.tw/NtpcURInfo/" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 去新北市城鄉資訊平台查分區／套繪／土管 ↗</a><br><small>綜合查詢→分區查詢→'+x.district+'→'+x.section+(x.sub||'')+'→地號 '+x.id+'（一次一筆；平台無面積）</small>'+ntpcAreaLinksHTML(x):'<br><a class="govbtn alt" href="https://ngis.nlma.gov.tw/TCDPageD2.aspx" target="_blank" rel="noopener" onclick="event.stopPropagation()">🏛️ 去全國政府網站查分區／計畫 ↗</a>'):'')
     +easymapBtnHTML(x)
     +'</span></div>';}).join('')
    ||(lastQueryResults.length?'<p class="hint">清單裡找不到這個地號，換個數字試試，或把找地號框清空看全部查詢結果。</p>'
@@ -1573,11 +1568,11 @@ function setUserMode(m,targetStep){
  document.getElementById('userModeBeginner').classList.toggle('on',userMode==='beginner');
  document.getElementById('userModePro').classList.toggle('on',userMode==='pro');
  document.getElementById('modeIntro').textContent=userMode==='pro'
-  ?'專業版要的是分析：查土地 → 看條件 → 算坪效與地下車位 → 比方案 → 存檔。存檔操作與小白版相同，內容為資訊＋分析。'
-  :'家裡遇到都更、危老、土地整合或繼承，先不用懂術語：照步驟查這塊地的位置、面積、分區與地圖，我們一步一步帶你看。需要坪效與方案分析，再點「專業版」。';
+  ?'選縣市、地段，填地號按查詢；專業版再往下算坪效與方案。'
+  :'選縣市、地段，填地號按查詢，就能看位置、面積、分區與地圖。';
  document.getElementById('modeNote').innerHTML=userMode==='pro'
-  ?'🏗️ <b>專業版要的是分析：</b>坪效、地下車位、方案比較都已開啟；存檔操作與小白版相同，內容為資訊＋分析。已查土地與參數保留。'
-  :'🌱 <b>小白版要的是資訊：</b>查土地 → 看條件 → 存檔。看不懂沒關係，每一步都有白話說明；存檔說明與操作跟專業版一樣完整，差別只在存的內容。';
+  ?'🏗️ <b>專業版：</b>查土地 → 看條件 → 算坪效 → 比方案 → 存檔。'
+  :'🌱 <b>小白版：</b>查土地 → 看條件 → 存檔。';
  document.querySelectorAll('[data-progress]').forEach(el=>{
   const n=el.dataset.progress;
   el.textContent='步驟 '+n+'/'+(userMode==='pro'?'5':'3');});
