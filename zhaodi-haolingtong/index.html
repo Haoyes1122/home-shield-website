@@ -316,7 +316,7 @@ function renderResult(){const total=parcels.reduce((s,p)=>s+(p.include===false?0
 result.innerHTML=(isDemo?'<p class="card">📢 這是教學範例，不是你的清單。看懂後改選自己的地再查詢。<button class="govBtn" onclick="clearDemo()">清除範例</button></p>':'')+'<p><b>👉 查詢結果 '+parcels.length+' 筆，加總 '+total.toFixed(2)+' 坪</b></p>'+parcels.map((p,i)=>
 '<div class="card"><label style="font-weight:800"><input type="checkbox" '+(p.include===false?'':'checked')+' onchange="toggleInc('+i+',this.checked)"> 算進加總</label><br><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>'+
 (p.err?'⚠️ '+esc(p.err):'📐 面積 '+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）':areaGuide(p,i))+'<br>🏷️ 分區：'+esc(p.zone==='待查'?(p.county==='新北市'?'待查，請點下方地圖上的土地位置':'待查，請用下方政府連結查詢'):p.zone))+
-priceHtml(p)+govLinks(p)+'</div>').join('');}
+(p.parcelSrc?'<br><span class="small">👉 面積與分區已自動帶入，來源：'+esc(p.parcelSrc)+'。正式以謄本與分區證明為準。</span>':'')+priceHtml(p)+govLinks(p)+'</div>').join('');}
 function areaGuide(p,i){if(p.county!=='新北市')return '<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div>';
 return '<div class="areaGuide"><b>📢 新北面積這樣查（一步一步來）：</b><br>① 按下面「🏛️ 易找查查面積」，地段地號已幫你複製<br>② 在政府頁選行政區、地段，貼上地號，輸入驗證碼查詢<br>③ 看結果的「面積（平方公尺）」那一欄<br>④ 回到這裡填進來，按換坪自動加總<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺，例如 2339.97"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div><span class="small">政府易找查有驗證碼、不能自動抓，所以帶你查一次填回；公告現值、公告地價也在易找查同一頁看得到。</span></div>';}
 function luzGuide(p){return '<div class="luzGuide"><b>📢 全國分區這樣查（一步一步來）：</b><br>① 按下面「🏛️ 全國土地使用分區查詢」，縣市、行政區、地段、地號已幫你複製<br>② 進入後先看使用規範、按同意，再選用地號查詢<br>③ 依序選'+esc(p.county)+'、'+esc(p.district)+'、'+esc(p.section)+'，填地號 '+esc(p.lot)+' 按查詢定位<br>④ 點地圖上定位到的土地，看計畫區名稱與使用分區，截圖或記下分區名稱回來對照<br><button class="govBtn" onclick="copyOpen(\''+esc(pTitle(p))+'\',\'https://luz.nlma.gov.tw/web/\')">🏛️ 全國土地使用分區查詢（已複製地號）↗</button><span class="small">內政部國土管理署城鄉發展分署全國系統，都市計畫、非都市土地都可查；資料僅供參考，正式以分區證明為準。</span></div>';}
@@ -357,13 +357,13 @@ const NT_CATS=[
 ['宗教殯葬','#9d4edd',/宗教|寺廟|墓|殯/],['其他','#f4a261',/.*/]];
 function ntCat(name){for(const c of NT_CATS)if(c[2].test(name||''))return c;return NT_CATS[NT_CATS.length-1];}
 function ntLegend(){return '<div class="ntLegend">'+NT_CATS.slice(0,11).map(c=>'<span><i style="background:'+c[1]+'"></i>'+c[0]+'</span>').join('')+'</div>';}
-function renderNtpcMap(d){const c=NTPC_CENTER[d]||[121.46,25.01];
-mapArea.innerHTML='<div class="mapBox"><b>👉 新北三種套繪：點你的地查分區</b>'+
+function renderNtpcMap(d){const mp=parcels.find(x=>x.lng);const c=mp?[mp.lng,mp.lat]:(NTPC_CENTER[d]||[121.46,25.01]);
+mapArea.innerHTML='<div class="mapBox"><b>👉 新北三種套繪'+(mp?'：紅點就是你的地':'：點你的地查分區')+'</b>'+
 '<div class="mapTabs"><button class="on" onclick="ntTab(\'urban\',this)">都市計畫</button><button onclick="ntTab(\'street\',this)">建物街道</button><button onclick="ntTab(\'sat\',this)">衛星地形</button></div>'+
-'<div id="ntZoneResult" class="ntZoneResult">📢 已放大到'+esc(d)+'附近，拖曳找你的地，點下去就顯示分區</div>'+
+'<div id="ntZoneResult" class="ntZoneResult">'+(mp&&mp.zone&&mp.zone!=='待查'?'🏷️ 使用分區：<b>'+esc(mp.zone)+'</b>（已自動定位你的地，不用自己點）':'📢 已放大到'+esc(d)+'附近，拖曳找你的地，點下去就顯示分區')+'</div>'+
 ntLegend()+
 '<div class="mapCtl"><button onclick="ntZoom(1)">＋ 放大</button><button onclick="ntZoom(-1)">－ 縮小</button><button onclick="ntRecenter()">📍 回中心</button></div><canvas id="ntCanvas" width="700" height="500"></canvas><p class="small">📢 手指拖曳移動、雙指或按鈕放大縮小；顏色是使用分區（看上方圖例），深色線是分區邊界。點你的地，紅色大標記會出現，分區大字顯示在地圖上方並填回上面那一筆。正式以分區證明為準。</p></div>';
-window._ntCenter=c;window._ntDistrict=d;window._ntLayer='urban';window._ntView={lng:c[0],lat:c[1],z:16,marker:null,zoneName:''};drawNtpc();}
+window._ntCenter=c;window._ntDistrict=d;window._ntLayer='urban';window._ntView={lng:c[0],lat:c[1],z:mp?17:16,marker:mp?[mp.lng,mp.lat]:null,zoneName:mp?mp.zone:''};drawNtpc();}
 function ntZoom(d){window._ntView.z=Math.min(17,Math.max(13,window._ntView.z+d));drawNtpc();}
 function ntRecenter(){const m=window._ntView.marker;if(m){window._ntView.lng=m[0];window._ntView.lat=m[1];window._ntView.z=17;}else{window._ntView.lng=window._ntCenter[0];window._ntView.lat=window._ntCenter[1];window._ntView.z=16;}drawNtpc();}
 function ntTab(k,btn){document.querySelectorAll('.mapTabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window._ntLayer=k;drawNtpc();}
@@ -445,11 +445,11 @@ try{const r=await fetch('data/'+kind+'-'+cc+'-'+encodeURIComponent(p.district)+'
 return _idxCache[key];}
 async function enrichPrices(){let changed=false;
 for(const p of parcels){if(p.err||p._priced)continue;p._priced=true;
-const vd=await loadIdx('value',p),ld=await loadIdx('lvr',p);
+const vd=await loadIdx('value',p),ld=await loadIdx('lvr',p),pd=await loadIdx('parcel',p);
 p.value=null;const seg=segFull(p),code=lotCode(p.lot);
 if(vd&&vd[seg])for(const row of vd[seg]){if((','+row[2]+',').includes(','+code+',')){p.value={v:row[0],pr:row[1]};break;}}
-p.lvr=(ld&&ld[seg])?ld[seg]:[];changed=true;}
-if(changed){renderResult();renderCond();}}
+p.lvr=(ld&&ld[seg])?ld[seg]:[];const hit=pd&&pd[seg]&&pd[seg][code];if(hit){if(hit.area&&!p.areaSqm){p.areaSqm=hit.area;p.ping=hit.area*0.3025;}if(hit.zone)p.zone=hit.zone;if(hit.lng){p.lng=hit.lng;p.lat=hit.lat;}p.own=hit.own;p.lease375=hit.lease375;p.parcelSrc=hit.src;}changed=true;}
+if(changed){renderResult();renderCond();const mp=parcels.find(x=>x.lng);if(mp&&mp.county==='新北市')renderNtpcMap(mp.district);}}
 function fmtWan(n){return n>=10000?(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:1})+'萬':Math.round(n).toLocaleString('zh-TW')+'元';}
 function lvrPick(p){const code=lotCode(p.lot),all=p.lvr||[];
 const same=all.filter(x=>x[1]===code);
@@ -475,8 +475,8 @@ const gov=p.county==='臺北市'?'臺北地政雲':'新北易找查';
 let h='<div class="priceBox"><b>👉 我們整合：地價與成交行情</b><table>';
 h+='<tr><td>公告現值</td><td>'+(p.value?p.value.v.toLocaleString('zh-TW')+' 元/平方公尺（約'+(p.value.v*3.3058/10000).toFixed(1)+'萬/坪）'+(p.areaSqm?'<br>整筆現值約 '+fmtWan(p.value.v*p.areaSqm):''):'開放資料查無此地號，請🏛️驗證')+'</td></tr>';
 h+='<tr><td>公告地價</td><td>'+(p.value?p.value.pr.toLocaleString('zh-TW')+' 元/平方公尺（約'+(p.value.pr*3.3058/10000).toFixed(1)+'萬/坪）':'—')+'</td></tr>';
-h+='<tr><td>公私有</td><td><span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證</td></tr>';
-h+='<tr><td>三七五租約</td><td><span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證</td></tr></table>';
+h+='<tr><td>公私有</td><td>'+(p.own?esc(p.own):'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</td></tr>';
+h+='<tr><td>三七五租約</td><td>'+(p.lease375?esc(p.lease375):'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</td></tr></table>';
 const pk=lvrPick(p);
 h+='<b>實價登錄（同地號）</b>'+(pk.same.length?pk.same.map(x=>'<div class="lvrRow">'+lvrLine(x)+'</div>').join(''):'<div class="lvrRow">近兩年批次查無同地號成交</div>');
 h+='<b>實價登錄（同地段最近）</b>'+(pk.near.length?pk.near.map(x=>'<div class="lvrRow">'+lvrLine(x)+'</div>').join(''):'<div class="lvrRow">近兩年批次查無同地段成交</div>');
@@ -486,7 +486,7 @@ return h;}
 function demo(){window._fromDemo=true;isDemo=true;rangeSel.value='六都';fillCounties();countySel.value='臺北市';fillDistricts();distSel.value='士林區';fillSections();sectSel.value='三玉段';fillSubs();subSel.value='五小段';lotInput.value='276';doQuery();window._fromDemo=false;}
 function zoneGov(p){const luz=luzGuide(p);if(p.county==='新北市')return '<button class="govBtn" onclick="copyOpen(\''+esc(p.district+p.section+'地號'+p.lot)+'\',\'https://urban.planning.ntpc.gov.tw/ntpcURInfo/\')">🏛️ 新北市城鄉平台驗證分區</button>'+luz;if(p.county==='臺北市')return '<a class="govBtn" target="_blank" rel="noopener" href="https://zonemap.udd.gov.taipei/">🏛️ 臺北市分區套繪驗證 ↗</a>'+luz;return '<a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統查分區 ↗</a>'+luz;}
 function renderCond(){if(!parcels.length)return;
-condList.innerHTML=parcels.map(p=>{const pending=p.zone==='待查';return '<div class="card"><b class="t">📍 '+esc(pTitle(p))+'</b><div>📐 面積：'+(p.ping?p.ping.toFixed(2)+' 坪':'<span class="st todo">待填</span> 回步驟1填平方公尺換坪')+'</div><div>🏷️ 使用分區：'+(pending?'<span class="st todo">待查</span>':'<b>'+esc(p.zone)+'</b>')+'</div>'+(pending?'<div class="zonePending">📢 這一步沒有地圖，不用在這裡找。<br>請回步驟1，點地圖上你的土地位置，分區會自動填回這一筆；也可以用政府平台驗證。<button class="govBtn" onclick="goStep(1);setTimeout(()=>{const m=document.getElementById(\'mapArea\');if(m)m.scrollIntoView({behavior:\'smooth\',block:\'start\'})},80)">👉 回步驟1點地圖查分區</button>'+zoneGov(p)+'</div>':'')+'</div>';}).join('')+
+condList.innerHTML=parcels.map(p=>{const pending=p.zone==='待查';return '<div class="card"><b class="t">📍 '+esc(pTitle(p))+'</b><div>📐 面積：'+(p.ping?(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（':'')+p.ping.toFixed(2)+' 坪'+(p.areaSqm?'）':''):'<span class="st todo">待填</span> 回步驟1填平方公尺換坪')+'</div><div>🏷️ 使用分區：'+(pending?'<span class="st todo">待查</span>':'<b>'+esc(p.zone)+'</b>')+'</div>'+(pending?'<div class="zonePending">📢 這一步沒有地圖，不用在這裡找。<br>請回步驟1，點地圖上你的土地位置，分區會自動填回這一筆；也可以用政府平台驗證。<button class="govBtn" onclick="goStep(1);setTimeout(()=>{const m=document.getElementById(\'mapArea\');if(m)m.scrollIntoView({behavior:\'smooth\',block:\'start\'})},80)">👉 回步驟1點地圖查分區</button>'+zoneGov(p)+'</div>':'')+'</div>';}).join('')+
 '<h2 style="margin-top:18px">👉 檢核清單</h2><p class="small">每一項都寫清楚：已經知道什麼、還缺什麼、要去哪裡查。</p><ul class="check">'+parcels.map(p=>{const pending=p.zone==='待查';return '<li><b>土地位置</b><span class="st ok">已查到</span><br>'+esc(pTitle(p))+'</li><li><b>土地面積</b>'+(p.ping?'<span class="st ok">已填入</span><br>'+p.ping.toFixed(2)+' 坪':'<span class="st todo">待填</span><br>回步驟1，用政府易找查查到平方公尺後填回，系統自動換坪。')+'</li><li><b>使用分區</b>'+(pending?'<span class="st todo">待查</span><br>回步驟1點地圖，或用下方政府平台驗證。'+zoneGov(p):'<span class="st ok">已查到</span><br>'+esc(p.zone))+'</li>';}).join('')+
 '<li><b>可以蓋多少？</b><span class="st todo">待確認</span><br>「容積率」是整棟樓總共可以蓋的樓地板面積比例；「建蔽率」是房子在土地上可以占多大的比例。這兩個數字要依使用分區和當地土地使用管制規則確認，不能亂猜。<a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 政府地籍圖資系統查土地條件 ↗</a></li>'+
 '<li><b>有沒有臨路、路多寬？</b><span class="st todo">待看圖</span><br>回步驟1看三種套繪圖，確認土地旁邊是不是道路、道路大約多寬。</li>'+
