@@ -1989,7 +1989,6 @@ async function downloadReport(scope){
   +'<h2>實價登錄比較（使用者查填）</h2><pre>'+escHtml(stripTags(document.getElementById('realPriceList').innerHTML))+'</pre>'
   +(scope==='pro'?('<h2>方案比較</h2><pre>方案 A：'+escHtml(stripTags(document.getElementById('resA').innerHTML))+'\n方案 B：'+escHtml(stripTags(document.getElementById('resB').innerHTML))+'</pre>'):'')
   +'<p class="note">資料來源：使用者查詢與提供資料、政府公開資訊連結查核；示範參數與假設已於各段標明。獎勵適用與上限、免計容積逐層檢核，實際以都市計畫土地管制規則與主管機關核定、建築師簽證與建照為準。</p>'
-  +'<script>(function(){function syncMaps(){var c=document.getElementById('fCounty');var v=c?c.value:'';var m=document.getElementById('foldMap');var n=document.getElementById('foldNtpcMap');if(m)m.style.display=(v==='臺北市')?'':'none';if(n)n.style.display=(v==='新北市')?'':'none';}var c=document.getElementById('fCounty');if(c)c.addEventListener('change',syncMaps);syncMaps();var list=document.getElementById('foldList');if(list&&!document.getElementById('reportCta')){var b=document.createElement('button');b.id='reportCta';b.className='nextbtn';b.textContent='📄 產生完整查詢報告書';b.onclick=function(){downloadReport(document.body.dataset.userMode==='pro'?'pro':'beginner')};list.appendChild(b);}})();</script></body></html>';
  downloadBlob(html,safeFilename(proj.name)+(scope==='beginner'?'-土地資訊報告.html':'-土地分析報告.html'),'text/html;charset=utf-8');
  saveToast('✅ 報告已下載（含三種套繪圖）：「'+proj.name+'」，在下載資料夾，用瀏覽器打開就能看，也可傳給別人。');}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
