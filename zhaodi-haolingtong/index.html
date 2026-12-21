@@ -195,7 +195,7 @@ body.mode-p .pickRow input[type=checkbox]{accent-color:#082635}
 <select id="subSel"></select>
 <div class="help" id="h5"><div class="helpFlow"><span class="helpStep">📄 看謄本</span><span class="helpArrow">➜</span><span class="helpStep">🧩 有小段就選</span><span class="helpArrow">➜</span><span class="helpStep">🚫 沒有選「無小段」</span></div><div class="helpNote">例如「五小段」。謄本沒寫小段，就選「無小段」，不用硬找。</div></div></div>
 <div class="field"><label>6. 地號<button class="helpBtn" onclick="tog('h6')">📢 說明</button></label>
-<input id="lotInput" inputmode="numeric" placeholder="例如 96，多筆用逗號分開"><textarea id="batchInput" rows="3" placeholder="批次貼上多筆地號：逗號、空白或換行分隔，例如 96,97&#10;98 99" style="margin-top:8px;width:100%;box-sizing:border-box"></textarea><button class="govBtn" onclick="batchQuery()">👉 批次查詢貼上的地號（依目前選定縣市／行政區／地段）</button><div class="small">📢 貼上後按批次查詢，會逐筆查詢並累積進清單，重複地號自動只算一筆，不會清掉之前查的。</div>
+<input id="lotInput" placeholder="例如 96；多筆用逗號分開：96,97,98">
 <div class="help" id="h6"><div class="helpFlow"><span class="helpStep">🔢 填地號</span><span class="helpArrow">➜</span><span class="helpStep">➕ 多筆用逗號</span><span class="helpArrow">➜</span><span class="helpStep">🔍 按查詢</span></div><div class="helpNote">例如填 96；多筆填 96,97,98。查詢會累積保留，之前查的不會消失；勾選了就自動加總。</div></div></div>
 <div class="field"><label>7. 查詢<button class="helpBtn" onclick="tog('h7')">📢 說明</button></label>
 <button class="bigBtn" onclick="doQuery()">🔍 查詢這塊地</button><div class="help" id="h7"><div class="helpFlow"><span class="helpStep">🔍 按查詢</span><span class="helpArrow">➜</span><span class="helpStep">👉 系統整合呈現</span><span class="helpArrow">➜</span><span class="helpStep">📍 直接跳到該筆編號</span></div><div class="helpNote">按下去不用自己滑，畫面直接跳到這次查詢的那一筆編號位置（查幾十筆也不用從頭找）：面積、分區、公告現值、實價、三種套繪圖一次找齊。🏛️政府連結只是讓你驗證來源。</div></div></div>
@@ -368,7 +368,6 @@ function saveRecent(c,d,sec,sub,lots){try{const key=[c,d,sec,sub,lots.join(',')]
 function renderRecent(){const box=document.getElementById('recentBox');if(!box)return;const a=recentList();if(!a.length){box.innerHTML='';return;}box.innerHTML='<div class="card"><b>🕘 最近查詢（存在這支手機，點一下帶回重查）</b><br>'+a.map((x,i)=>'<button class="govBtn" onclick="restoreRecent('+i+')">👉 '+esc(x.c+x.d+x.sec+((x.sub&&x.sub!=='無小段')?x.sub:'')+' '+(x.lots||[]).join(',')+'地號')+'</button>').join(' ')+'<br><button class="govBtn" onclick="clearRecent()">🗑️ 清除最近查詢</button></div>';}
 function clearRecent(){try{localStorage.removeItem('zhaodi-recent');}catch(e){}renderRecent();}
 function restoreRecent(i){const x=recentList()[i];if(!x)return;const g=COUNTY_GROUPS.find(g=>g[2].includes(x.c));if(g){rangeSel.value=g[1];fillCounties();}countySel.value=x.c;fillDistricts();distSel.value=x.d;fillSections();if([...sectSel.options].some(o=>o.value===x.sec)){sectSel.value=x.sec;}else{sectText.style.display='block';sectSel.style.display='none';sectText.value=x.sec;}fillSubs();if([...subSel.options].some(o=>o.value===x.sub))subSel.value=x.sub;lotInput.value=(x.lots||[]).join(',');doQuery();}
-function batchQuery(){const lots=parseLots(document.getElementById('batchInput').value);if(!lots.length){alert('請先貼上地號（逗號、空白或換行分隔）');return;}lotInput.value=lots.join(',');doQuery();}
 renderRecent();
 async function doQuery(){const c=countySel.value,d=distSel.value,sec=(sectText.style.display!=='none'&&sectText.value.trim())?sectText.value.trim():sectSel.value,sub=subSel.value;if(!window._fromDemo)isDemo=false;
 const lots=parseLots(lotInput.value);
@@ -879,7 +878,7 @@ renderSaved();
 <button type="button" class="fbCat">其他</button>
 </div>
 <label for="fbText">你的問題或建議</label>
-<textarea id="fbText" placeholder="例如：新北市板橋區永翠段50查不到面積；或希望可以批次貼上多筆地號"></textarea>
+<textarea id="fbText" placeholder="例如：新北市板橋區永翠段50查不到面積；或多筆地號查詢不方便"></textarea>
 <label for="fbSat">整體好用嗎？（可不選）</label>
 <select id="fbSat"><option value="">不選</option><option>很好用</option><option>還可以</option><option>有點難用</option><option>很難用</option></select>
 <label for="fbContact">聯絡方式（可不填，想收到回覆再填）</label>
