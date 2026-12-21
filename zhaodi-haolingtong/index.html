@@ -178,6 +178,7 @@ body.mode-p .pickRow input[type=checkbox]{accent-color:#082635}
 <button id="tab3" onclick="goStep(3)">步驟3<br>存檔</button></nav>
 <main>
 <section class="step on" id="step1"><h2>👉 步驟1 查土地</h2>
+<div id="recentBox"></div>
 <div class="field"><label>1. 範圍<button class="helpBtn" onclick="tog('h1')">📢 說明</button></label>
 <select id="rangeSel" onchange="fillCounties()"></select>
 <div class="help" id="h1"><div class="helpFlow"><span class="helpStep">🗺️ 選範圍</span><span class="helpArrow">➜</span><span class="helpStep">🏙️ 六都先開放</span><span class="helpArrow">➜</span><span class="helpStep">📍 再選縣市</span></div><div class="helpNote">第一版先做六都試水溫（臺北、新北、桃園、臺中、臺南、高雄）；其他縣市標「下一階段」，先給🏛️政府驗證帶領，不假造資料。</div></div></div>
@@ -194,7 +195,7 @@ body.mode-p .pickRow input[type=checkbox]{accent-color:#082635}
 <select id="subSel"></select>
 <div class="help" id="h5"><div class="helpFlow"><span class="helpStep">📄 看謄本</span><span class="helpArrow">➜</span><span class="helpStep">🧩 有小段就選</span><span class="helpArrow">➜</span><span class="helpStep">🚫 沒有選「無小段」</span></div><div class="helpNote">例如「五小段」。謄本沒寫小段，就選「無小段」，不用硬找。</div></div></div>
 <div class="field"><label>6. 地號<button class="helpBtn" onclick="tog('h6')">📢 說明</button></label>
-<input id="lotInput" inputmode="numeric" placeholder="例如 96，多筆用逗號分開">
+<input id="lotInput" inputmode="numeric" placeholder="例如 96，多筆用逗號分開"><textarea id="batchInput" rows="3" placeholder="批次貼上多筆地號：逗號、空白或換行分隔，例如 96,97&#10;98 99" style="margin-top:8px;width:100%;box-sizing:border-box"></textarea><button class="govBtn" onclick="batchQuery()">👉 批次查詢貼上的地號（依目前選定縣市／行政區／地段）</button><div class="small">📢 貼上後按批次查詢，會逐筆查詢並累積進清單，重複地號自動只算一筆，不會清掉之前查的。</div>
 <div class="help" id="h6"><div class="helpFlow"><span class="helpStep">🔢 填地號</span><span class="helpArrow">➜</span><span class="helpStep">➕ 多筆用逗號</span><span class="helpArrow">➜</span><span class="helpStep">🔍 按查詢</span></div><div class="helpNote">例如填 96；多筆填 96,97,98。查詢會累積保留，之前查的不會消失；勾選了就自動加總。</div></div></div>
 <div class="field"><label>7. 查詢<button class="helpBtn" onclick="tog('h7')">📢 說明</button></label>
 <button class="bigBtn" onclick="doQuery()">🔍 查詢這塊地</button><div class="help" id="h7"><div class="helpFlow"><span class="helpStep">🔍 按查詢</span><span class="helpArrow">➜</span><span class="helpStep">👉 系統整合呈現</span><span class="helpArrow">➜</span><span class="helpStep">📍 直接跳到該筆編號</span></div><div class="helpNote">按下去不用自己滑，畫面直接跳到這次查詢的那一筆編號位置（查幾十筆也不用從頭找）：面積、分區、公告現值、實價、三種套繪圖一次找齊。🏛️政府連結只是讓你驗證來源。</div></div></div>
@@ -361,10 +362,18 @@ opt(document.getElementById('subSel'),subs);}
 opt(document.getElementById('rangeSel'),COUNTY_GROUPS.map(x=>x[1]));fillCounties();
 function pTitle(p){return p.county+p.district+p.section+((p.sub&&p.sub!=='無小段')?p.sub:'')+' '+p.lot+'地號';}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parseLots(s){return [...new Set(String(s||'').split(/[,，、;；\s]+/).map(x=>x.trim()).filter(Boolean))];}
+function recentList(){try{const a=JSON.parse(localStorage.getItem('zhaodi-recent')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function saveRecent(c,d,sec,sub,lots){try{const key=[c,d,sec,sub,lots.join(',')].join('|');const a=recentList().filter(x=>[x.c,x.d,x.sec,x.sub,(x.lots||[]).join(',')].join('|')!==key);a.unshift({c,d,sec,sub,lots,t:Date.now()});localStorage.setItem('zhaodi-recent',JSON.stringify(a.slice(0,10)));}catch(e){}renderRecent();}
+function renderRecent(){const box=document.getElementById('recentBox');if(!box)return;const a=recentList();if(!a.length){box.innerHTML='';return;}box.innerHTML='<div class="card"><b>🕘 最近查詢（存在這支手機，點一下帶回重查）</b><br>'+a.map((x,i)=>'<button class="govBtn" onclick="restoreRecent('+i+')">👉 '+esc(x.c+x.d+x.sec+((x.sub&&x.sub!=='無小段')?x.sub:'')+' '+(x.lots||[]).join(',')+'地號')+'</button>').join(' ')+'<br><button class="govBtn" onclick="clearRecent()">🗑️ 清除最近查詢</button></div>';}
+function clearRecent(){try{localStorage.removeItem('zhaodi-recent');}catch(e){}renderRecent();}
+function restoreRecent(i){const x=recentList()[i];if(!x)return;const g=COUNTY_GROUPS.find(g=>g[2].includes(x.c));if(g){rangeSel.value=g[1];fillCounties();}countySel.value=x.c;fillDistricts();distSel.value=x.d;fillSections();if([...sectSel.options].some(o=>o.value===x.sec)){sectSel.value=x.sec;}else{sectText.style.display='block';sectSel.style.display='none';sectText.value=x.sec;}fillSubs();if([...subSel.options].some(o=>o.value===x.sub))subSel.value=x.sub;lotInput.value=(x.lots||[]).join(',');doQuery();}
+function batchQuery(){const lots=parseLots(document.getElementById('batchInput').value);if(!lots.length){alert('請先貼上地號（逗號、空白或換行分隔）');return;}lotInput.value=lots.join(',');doQuery();}
+renderRecent();
 async function doQuery(){const c=countySel.value,d=distSel.value,sec=(sectText.style.display!=='none'&&sectText.value.trim())?sectText.value.trim():sectSel.value,sub=subSel.value;if(!window._fromDemo)isDemo=false;
-const lots=lotInput.value.split(/[,，\s]+/).filter(Boolean);
+const lots=parseLots(lotInput.value);
 if(!SIX_CITIES.includes(c)){result.innerHTML='<div class="card"><b>📢 '+esc(c)+'是下一階段</b><br>找地好靈通（六都版）第一版先走六都試水溫：臺北、新北、桃園、臺中、臺南、高雄。'+esc(c)+'等六都成效出來後再增加整合，先不假造查詢結果。想先看分區，可用🏛️全國土地使用分區查詢驗證。<br><button class="govBtn" onclick="copyOpen(\''+esc(c+d+sec)+'地號'+esc(lots.join(','))+'\',\'https://luz.nlma.gov.tw/web/\')">🏛️ 全國土地使用分區查詢（點開照圖解操作）</button></div>';result.scrollIntoView({behavior:'smooth',block:'start'});return;}
-if(!lots.length){alert('請先輸入地號');return;}
+if(!lots.length){alert('請先輸入地號');return;}if(!window._fromDemo)saveRecent(c,d,sec,sub,lots);
 if(window._fromDemo){parcels=[];mapArea.innerHTML='';}window._lastQueried=[];window._collectQueried=true;result.innerHTML='<p>👉 查詢中…（之前查的 '+(window._fromDemo?0:parcels.length)+' 筆保留在清單，查完直接跳到這次查詢的編號位置）</p>';
 if(c==='臺北市')await queryTaipei(d,sec,sub==='無小段'?'':sub,lots);
 else if(c==='新北市')queryNtpc(d,sec,sub,lots);
