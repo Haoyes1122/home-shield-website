@@ -368,6 +368,7 @@ if(!lots.length){alert('請先輸入地號');return;}
 if(window._fromDemo){parcels=[];mapArea.innerHTML='';}window._lastQueried=[];window._collectQueried=true;result.innerHTML='<p>👉 查詢中…（之前查的 '+(window._fromDemo?0:parcels.length)+' 筆保留在清單，查完直接跳到這次查詢的編號位置）</p>';
 if(c==='臺北市')await queryTaipei(d,sec,sub==='無小段'?'':sub,lots);
 else if(c==='新北市')queryNtpc(d,sec,sub,lots);
+else if(c==='桃園市')await queryTaoyuan(d,sec,sub,lots);
 else queryOther(c,d,sec,lots,sub);await enrichPrices();window._collectQueried=false;renderResult();const _q=(window._lastQueried||[]).map(i=>parcels[i]).filter(Boolean);if(_q.some(p=>!p.err)){if(window.clearFailNotice)window.clearFailNotice();}else if(_q.length&&_q.every(p=>/查詢失敗|連不上/.test(p.err||''))&&window.notifyQueryFail)window.notifyQueryFail(c);jumpToLastQueried();}
 async function queryTaipei(d,sec,sub,lots){const row=TAIPEI_SECTIONS.find(s=>s[0]===d&&s[1]===sec&&(s[2]||'')===sub);
 if(!row){result.innerHTML='<p>找不到這個地段，請確認。</p>';return;}
@@ -381,6 +382,26 @@ const zu='https://uptilev.gov.taipei/arcgis/rest/services/UrbanPlan2/UP2/MapServ
 const zj=await(await fetch(zu)).json();const za=(zj.features||[])[0];if(za)zone=Object.values(za.attributes).filter(v=>typeof v==='string'&&/區|用地/.test(v))[0]||zone;}catch(e){}
 addParcel({county:'臺北市',district:d,section:sec,sub,lot,areaSqm:area,ping:area*0.3025,zone,rings,code:row[3]});
 }catch(e){addParcel({county:'臺北市',district:d,section:sec,sub,lot,err:'政府圖層查詢失敗，請稍後再查'});}}
+renderResult();renderMaps();}
+const TY_ZONE={'AA':'特定農業區','AB':'一般農業區','AC':'鄉村區','AD':'工業區','AE':'森林區','AF':'山坡地保育區','AG':'風景區','AH':'特定專用區','AJ':'國家公園區','AK':'河川區','AL':'海域區','AU':'暫未編定','BA':'住宅區','BB':'商業區','BC':'行政區','BD':'工業區','BE':'文教區','BF':'農業區','BG':'風景區','BH':'保護區','BM':'保存區','BN':'葬儀業區','BP':'特定專用區','BZ':'其他使用區'};
+const TY_USE={'EA':'甲種建築用地','EB':'乙種建築用地','EC':'丙種建築用地','ED':'丁種建築用地','EE':'農牧用地','EF':'礦業用地','EG':'交通用地','EH':'水利用地','EJ':'遊憩用地','EK':'古蹟保存用地','EL':'生態保護用地','EM':'國土保安用地','EN':'殯葬用地','EP':'特定目的事業用地','EQ':'鹽業用地','ER':'窯業用地','ES':'林業用地','ET':'養殖用地','EU':'暫未編定','EZ':'暫未編定'};
+async function queryTaoyuan(d,sec,sub,lots){const full=sec+(sub==='無小段'?'':sub);
+let sectMap=null;try{sectMap=await(await fetch('data/sect-ty.json')).json();}catch(e){}
+const code=sectMap&&sectMap[d]&&sectMap[d][full];
+for(const lot of lots){
+if(!code){addParcel({county:'桃園市',district:d,section:sec,sub,lot,zone:'待查',areaSqm:0,ping:0,sectMiss:true});continue;}
+const key=code[0]+code[1]+lotCode(lot);let found=null,urban=true;
+try{for(const svc of ['都市計畫使用分區','非都市土地使用分區圖']){
+const u='https://3dmap.tycg.gov.tw/arcgis/rest/services/'+encodeURIComponent(svc)+'/MapServer/0/query?'+new URLSearchParams({where:"AA46||AA48||AA49='"+key+"'",outFields:'AA10,AA11,AA12',returnGeometry:'true',outSR:3826,f:'json'});
+const j=await(await fetch(u)).json();const f=(j.features||[])[0];
+if(f){found=f;urban=(svc==='都市計畫使用分區');break;}}
+if(!found){addParcel({county:'桃園市',district:d,section:sec,sub,lot,err:'查無此地號，請確認地段、小段與地號'});continue;}
+const a=found.attributes,rings=found.geometry.rings;
+const area=parseFloat(a.AA10)||0;
+const zc=(a.AA11||'').trim(),uc=(a.AA12||'').trim();
+const zone=urban?'都市計畫區（分區名稱待🏛️桃園分區查詢驗證）':((TY_ZONE[zc]||('使用分區代碼 '+zc))+(uc?'・'+(TY_USE[uc]||('使用地代碼 '+uc)):''));
+addParcel({county:'桃園市',district:d,section:sec,sub,lot,areaSqm:area,ping:area*0.3025,zone,rings,code:code[0]+code[1],exactArea:true,parcelSrc:'桃園市政府'+(urban?'都市計畫':'非都市土地')+'宗地圖層（地籍輪廓＋登記面積'+(urban?'':'＋使用分區／使用地編定')+'）'});
+}catch(e){addParcel({county:'桃園市',district:d,section:sec,sub,lot,err:'政府圖層查詢失敗，請稍後再查'});}}
 renderResult();renderMaps();}
 function queryNtpc(d,sec,sub,lots){const full=sec+(sub==='無小段'?'':sub);
 const row=NTPC_SECTIONS.find(s=>s[0]===d&&s[1]===full)||NTPC_SECTIONS.find(s=>s[0]===d&&s[1].startsWith(sec));
@@ -504,16 +525,18 @@ function renderTaipeiMap(g,gid){const list=g.list.filter(x=>x.p.rings);
 let xs=[],ys=[];list.forEach(x=>x.p.rings.forEach(r=>r.forEach(q=>{xs.push(q[0]);ys.push(q[1]);})));
 const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
 const w=Math.max(...xs)-Math.min(...xs),hh=Math.max(...ys)-Math.min(...ys),ext=Math.max(w/2,hh/1.4,25)*1.5+40;
-const layers={urban:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/UrbanPlan/MapServer/export',
-street:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/export',
-sat:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Aerial/Ortho_2025/MapServer/export'};
+const layers=g.county==='桃園市'?{urban:'https://wms.nlsc.gov.tw/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=LUIMAP&SRS=EPSG:3826&BBOX={bbox}&WIDTH=800&HEIGHT=560&FORMAT=image/png',
+street:'https://wms.nlsc.gov.tw/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=EMAP&SRS=EPSG:3826&BBOX={bbox}&WIDTH=800&HEIGHT=560&FORMAT=image/png',
+sat:'https://wms.nlsc.gov.tw/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=PHOTO2&SRS=EPSG:3826&BBOX={bbox}&WIDTH=800&HEIGHT=560&FORMAT=image/png'}:{urban:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/UrbanPlan/MapServer/export?bbox={bbox}&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image',
+street:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/export?bbox={bbox}&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image',
+sat:'https://www.historygis.udd.gov.taipei/arcgis/rest/services/Aerial/Ortho_2025/MapServer/export?bbox={bbox}&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image'};
 window._tpMaps[gid]={bbox:[cx-ext,cy-ext*0.7,cx+ext,cy+ext*0.7].join(','),ext,cx,cy,list,layers,layer:'urban'};
 return '<div class="mapBox" id="mapBox-'+gid+'"><b>👉 '+esc(g.county+g.district)+'三種套繪（本區'+list.length+'筆標註，編號顏色對照下方）</b>'+parcelLegend(list)+'<div class="mapTabs">'+
-'<button class="on" onclick="tpMap(\''+gid+'\',\'urban\',this)">都市計畫</button><button onclick="tpMap(\''+gid+'\',\'street\',this)">建物街道</button><button onclick="tpMap(\''+gid+'\',\'sat\',this)">衛星地形</button></div>'+
+'<button class="on" onclick="tpMap(\''+gid+'\',\'urban\',this)">'+(g.county==='桃園市'?'土地利用':'都市計畫')+'</button><button onclick="tpMap(\''+gid+'\',\'street\',this)">建物街道</button><button onclick="tpMap(\''+gid+'\',\'sat\',this)">衛星地形</button></div>'+
 '<div class="mapCtl"><button onclick="tpZoom(\''+gid+'\',0.6)">＋ 放大</button><button onclick="tpZoom(\''+gid+'\',1.6)">－ 縮小</button></div><div style="position:relative"><img id="tpImg-'+gid+'" alt="套繪圖"><svg id="tpSvg-'+gid+'" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none" viewBox="0 0 100 70"></svg></div><p class="small">📢 這張圖只標'+esc(g.county+g.district)+'的土地；每一筆都有自己的顏色與編號，三種套繪切換都不會消失。</p></div>';}
 function tpZoom(gid,f){const t=window._tpMaps[gid];if(!t)return;t.ext=Math.max(30,t.ext*f);t.bbox=[t.cx-t.ext,t.cy-t.ext*0.7,t.cx+t.ext,t.cy+t.ext*0.7].join(',');tpMap(gid,t.layer||'urban',document.querySelector('#mapBox-'+gid+' .mapTabs button.on')||document.querySelector('#mapBox-'+gid+' .mapTabs button'));}
 function tpMap(gid,k,btn){const t=window._tpMaps[gid];if(!t)return;t.layer=k;document.querySelectorAll('#mapBox-'+gid+' .mapTabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');
-document.getElementById('tpImg-'+gid).src=t.layers[k]+'?bbox='+t.bbox+'&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image';
+document.getElementById('tpImg-'+gid).src=t.layers[k].replace('{bbox}',t.bbox);
 const X=q=>((q[0]-(t.cx-t.ext))/(2*t.ext)*100),Y=q=>((t.cy+t.ext*0.7-q[1])/(1.4*t.ext)*70);
 document.getElementById('tpSvg-'+gid).innerHTML=t.list.map(x=>{const col=parcelColor(x.i);
 const off=x.p.include===false;const polys=x.p.rings.map(r=>'<polygon points="'+r.map(q=>X(q).toFixed(2)+','+Y(q).toFixed(2)).join(' ')+'" fill="'+(off?'#99999933':col+'55')+'" stroke="'+(off?'#888':col)+'" stroke-width="0.9" '+(off?'stroke-dasharray="1.4 1"':'')+'/>').join('');
@@ -737,10 +760,12 @@ const svg=list.map(x=>{const col=x.p.include===false?'#888':parcelColor(x.i);
 const polys=x.p.rings.map(r=>'<polygon points="'+r.map(q=>X(q).toFixed(2)+','+Y(q).toFixed(2)).join(' ')+'" fill="'+col+'55" stroke="'+col+'" stroke-width="0.9" '+(x.p.include===false?'stroke-dasharray="1.4 1"':'')+'/>').join('');
 const pts=x.p.rings[0],mx=pts.reduce((s,q)=>s+X(q),0)/pts.length,my=pts.reduce((s,q)=>s+Y(q),0)/pts.length;
 return polys+'<circle cx="'+mx.toFixed(2)+'" cy="'+my.toFixed(2)+'" r="3.2" fill="'+col+'" stroke="#fff" stroke-width="0.7"/><text x="'+mx.toFixed(2)+'" y="'+(my+1.1).toFixed(2)+'" text-anchor="middle" font-size="3.4" font-weight="900" fill="#fff">'+(x.i+1)+'</text>';}).join('');
-const layers=[['都市計畫套繪','https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/UrbanPlan/MapServer/export','看使用分區顏色與範圍'],
-['建物街道套繪','https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/export','看道路、建物與周邊環境'],
-['衛星地形套繪','https://www.historygis.udd.gov.taipei/arcgis/rest/services/Aerial/Ortho_2025/MapServer/export','看實際地貌與地上物（2025正射影像）']];
-return '<h3>'+esc(g.county+g.district)+'套繪（本區'+list.length+'筆）</h3>'+layers.map(L=>'<figure><div class="mapwrap"><img alt="'+L[0]+'" src="'+L[1]+'?bbox='+bbox+'&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image"><svg preserveAspectRatio="none" viewBox="0 0 100 70">'+svg+'</svg></div><figcaption>🗺️ '+esc(g.county+g.district)+' '+L[0]+'｜'+L[2]+'（只標本區土地，編號顏色與多筆清單對照，灰色虛線＝僅查詢參考）</figcaption></figure>').join('');}).join('');}
+const layers=g.county==='桃園市'?[['土地利用套繪','https://wms.nlsc.gov.tw/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=LUIMAP&SRS=EPSG:3826&BBOX={bbox}&WIDTH=800&HEIGHT=560&FORMAT=image/png','國土測繪土地利用調查顏色（不是使用分區）'],
+['建物街道套繪','https://wms.nlsc.gov.tw/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=EMAP&SRS=EPSG:3826&BBOX={bbox}&WIDTH=800&HEIGHT=560&FORMAT=image/png','看道路、建物與周邊環境'],
+['衛星地形套繪','https://wms.nlsc.gov.tw/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=PHOTO2&SRS=EPSG:3826&BBOX={bbox}&WIDTH=800&HEIGHT=560&FORMAT=image/png','看實際地貌與地上物（國土測繪航照）']]:[['都市計畫套繪','https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/UrbanPlan/MapServer/export?bbox={bbox}&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image','看使用分區顏色與範圍'],
+['建物街道套繪','https://www.historygis.udd.gov.taipei/arcgis/rest/services/Urban/EMap/MapServer/export?bbox={bbox}&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image','看道路、建物與周邊環境'],
+['衛星地形套繪','https://www.historygis.udd.gov.taipei/arcgis/rest/services/Aerial/Ortho_2025/MapServer/export?bbox={bbox}&bboxSR=3826&imageSR=3826&size=800,560&format=png&transparent=false&f=image','看實際地貌與地上物（2025正射影像）']];
+return '<h3>'+esc(g.county+g.district)+'套繪（本區'+list.length+'筆）</h3>'+layers.map(L=>'<figure><div class="mapwrap"><img alt="'+L[0]+'" src="'+L[1].replace('{bbox}',bbox)+'"><svg preserveAspectRatio="none" viewBox="0 0 100 70">'+svg+'</svg></div><figcaption>🗺️ '+esc(g.county+g.district)+' '+L[0]+'｜'+L[2]+'（只標本區土地，編號顏色與多筆清單對照，灰色虛線＝僅查詢參考）</figcaption></figure>').join('');}).join('');}
 async function ntReportMaps(){const gids=Object.keys(window._ntMaps||{});if(!gids.length)return '';
 let out='';
 for(const gid of gids){const st=window._ntMaps[gid];const cv=document.getElementById('ntCanvas-'+gid);if(!cv)continue;
