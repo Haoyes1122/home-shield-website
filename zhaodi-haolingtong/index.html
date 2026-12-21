@@ -82,7 +82,19 @@ h2{font-size:20px;letter-spacing:.02em}.field label{font-size:15px;color:#173b49
 .govBtn{border-color:#315564;border-radius:13px;font-size:15px;padding:11px 12px;background:#f7faf9}
 .mapTabs button,.mapCtl button{padding:10px 6px;font-size:15px}
 footer{text-align:center;color:#4b5f68;font-size:13px;padding:20px}
-.ntLegend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0;font-size:14px;font-weight:700}.ntLegend span{display:inline-flex;align-items:center;gap:5px}.ntLegend i{width:18px;height:18px;border:2px solid #082635;border-radius:4px;display:inline-block}.ntZoneResult{font-size:20px;line-height:1.5;background:#fdf6e0;border:2px solid #b8912a;border-radius:12px;padding:12px;margin:8px 0}.ntZoneResult b{font-size:27px;color:#082635}.ntChip{display:inline-block;width:22px;height:22px;border:2px solid #082635;border-radius:5px;vertical-align:-3px;margin-right:7px}#ntCanvas{width:100%;height:auto;border:2px solid #082635;border-radius:12px;touch-action:none;background:#eef3f0}.luzGuide{background:#eef6f3;border:2px solid #0b6b5f;border-radius:12px;padding:12px;margin-top:10px;line-height:1.8;text-align:left}.priceBox{background:#f7fbf9;border:1.5px solid #0b6b5f;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.85}
+.ntLegend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0;font-size:14px;font-weight:700}.ntLegend span{display:inline-flex;align-items:center;gap:5px}.ntLegend i{width:18px;height:18px;border:2px solid #082635;border-radius:4px;display:inline-block}.ntZoneResult{font-size:20px;line-height:1.5;background:#fdf6e0;border:2px solid #b8912a;border-radius:12px;padding:12px;margin:8px 0}.ntZoneResult b{font-size:27px;color:#082635}.ntChip{display:inline-block;width:22px;height:22px;border:2px solid #082635;border-radius:5px;vertical-align:-3px;margin-right:7px}#ntCanvas{width:100%;height:auto;border:2px solid #082635;border-radius:12px;touch-action:none;background:#eef3f0}.luzGuide{background:#eef6f3;border:2px solid #0b6b5f;border-radius:12px;padding:12px;margin-top:10px;line-height:1.8;text-align:left}.priceSec{margin-top:14px}.priceSec>h4{margin:0 0 8px;font-size:16px;color:#082635;border-left:5px solid #b8912a;padding-left:8px;line-height:1.4}
+.priceGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.priceGrid{grid-template-columns:1fr}}
+.priceCard{background:#fff;border:1.5px solid #b9cdc6;border-radius:12px;padding:10px 12px;line-height:1.55}
+.priceCard .k{font-size:13px;font-weight:800;color:#4b5f68}.priceCard .v{font-size:22px;font-weight:900;color:#082635}
+.priceCard .sub{font-size:14px;color:#33535f}.priceChips{display:flex;flex-wrap:wrap;gap:8px}
+.priceChip{background:#fff;border:1.5px solid #b9cdc6;border-radius:999px;padding:6px 12px;font-size:14px;line-height:1.5}
+.lvrItem{background:#fff;border:1.5px solid #d7e5df;border-radius:12px;padding:9px 12px;margin:8px 0;line-height:1.6}
+.lvrItem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lvrItem .date{font-weight:900;color:#082635}
+.lvrItem .total{font-weight:900;color:#0b6b5f}.lvrItem .meta{font-size:14px;color:#33535f}
+.lvrWarn{display:inline-block;background:#fff3e0;border:1.5px solid #e65100;color:#bf360c;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800}
+.priceEmpty{background:#fff;border:1.5px dashed #b9cdc6;border-radius:12px;padding:9px 12px;color:#4b5f68;line-height:1.6}
+.priceSrc{margin-top:14px;padding-top:10px;border-top:1px solid #b9cdc6}
+.priceBox{background:#f7fbf9;border:1.5px solid #0b6b5f;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.85}
 .priceBox table{width:100%;border-collapse:collapse}.priceBox td{padding:3px 4px;vertical-align:top}.priceBox td:first-child{width:34%;font-weight:800;color:#082635;white-space:nowrap}
 .lvrRow{border-top:1px dashed #b9cdc6;padding:6px 0}
 .pickBox{background:#fff;border:3px solid #0b6b5f;border-radius:16px;padding:14px;margin:14px 0}
@@ -356,7 +368,7 @@ if(!lots.length){alert('請先輸入地號');return;}
 if(window._fromDemo){parcels=[];mapArea.innerHTML='';}window._lastQueried=[];window._collectQueried=true;result.innerHTML='<p>👉 查詢中…（之前查的 '+(window._fromDemo?0:parcels.length)+' 筆保留在清單，查完直接跳到這次查詢的編號位置）</p>';
 if(c==='臺北市')await queryTaipei(d,sec,sub==='無小段'?'':sub,lots);
 else if(c==='新北市')queryNtpc(d,sec,sub,lots);
-else queryOther(c,d,sec,lots,sub);await enrichPrices();window._collectQueried=false;renderResult();jumpToLastQueried();}
+else queryOther(c,d,sec,lots,sub);await enrichPrices();window._collectQueried=false;renderResult();const _q=(window._lastQueried||[]).map(i=>parcels[i]).filter(Boolean);if(_q.some(p=>!p.err)){if(window.clearFailNotice)window.clearFailNotice();}else if(_q.length&&_q.every(p=>/查詢失敗|連不上/.test(p.err||''))&&window.notifyQueryFail)window.notifyQueryFail(c);jumpToLastQueried();}
 async function queryTaipei(d,sec,sub,lots){const row=TAIPEI_SECTIONS.find(s=>s[0]===d&&s[1]===sec&&(s[2]||'')===sub);
 if(!row){result.innerHTML='<p>找不到這個地段，請確認。</p>';return;}
 for(const lot of lots){try{
@@ -618,7 +630,7 @@ const _idxCache={};
 function lotCode(lot){const a=String(lot).split('-');return String(a[0]||'').padStart(4,'0')+String(a[1]||'0').padStart(4,'0');}
 function lotShow(code){const a=parseInt(code.slice(0,4),10),b=parseInt(code.slice(4),10);return b?a+'-'+b:''+a;}
 function segFull(p){return p.section+((p.sub&&p.sub!=='無小段')?p.sub:'');}
-async function loadIdx(kind,p){const cc=CITY_CODE[p.county];if(!cc)return null;const key=kind+cc+p.district;
+async function loadIdx(kind,p){const cc=CITY_CODE[p.county];if(!cc)return null;if(kind==='parcel'&&cc!=='nt')return null;if(kind==='area'&&!['ty','tc','tn'].includes(cc))return null;const key=kind+cc+p.district;
 if(key in _idxCache)return _idxCache[key];
 try{const r=await fetch('data/'+kind+'-'+cc+'-'+encodeURIComponent(p.district)+'.json');if(!r.ok)throw new Error(r.status);_idxCache[key]=await r.json();}catch(e){_idxCache[key]=null;}
 return _idxCache[key];}
@@ -639,27 +651,37 @@ function lvrLine(x){const d=x[0],date=d.slice(0,4)+'/'+d.slice(4,6)+'/'+d.slice(
 let per='';if(x[2]==='土地'&&x[4]>0)per='，約'+(x[3]/(x[4]*0.3025)/10000).toFixed(1)+'萬/坪';
 else if(x[5]>0)per='，建物'+(x[5]*0.3025).toFixed(1)+'坪';
 return date+' '+lotShow(x[1])+'地號 '+esc(x[2])+' 總價'+fmtWan(x[3])+'，土地'+x[4]+'㎡'+per+(x[7]&&x[7]!=='全部移轉'?'（'+esc(x[7])+'）':'')+(x[6]?' ⚠️特殊交易，勿直接平均':'');}
+function lvrItemHtml(x){const d=x[0],date=d.slice(0,4)+'/'+d.slice(4,6)+'/'+d.slice(6,8);
+let meta=lotShow(x[1])+'地號・'+esc(x[2])+'・土地 '+x[4]+' ㎡';
+if(x[2]==='土地'&&x[4]>0)meta+='（約 '+(x[3]/(x[4]*0.3025)/10000).toFixed(1)+' 萬/坪）';
+else if(x[5]>0)meta+='・建物 '+(x[5]*0.3025).toFixed(1)+' 坪';
+const tags=(x[7]&&x[7]!=='全部移轉'?'<span class="lvrWarn">'+esc(x[7])+'</span> ':'')+(x[6]?'<span class="lvrWarn">⚠️ 特殊交易，勿直接平均</span>':'');
+return '<div class="lvrItem"><div class="top"><span class="date">'+date+'</span><span class="total">總價 '+fmtWan(x[3])+'</span></div><div class="meta">'+meta+'</div>'+(tags?'<div>'+tags+'</div>':'')+'</div>';}
 function priceText(p){if(!SIX_CITIES.includes(p.county))return '公告現值/實價：此縣市下一階段開放整合。';
 if(!p._priced)return '👉 公告現值與實價整合查詢中…';
-let t=p.value?('115年公告現值 '+p.value.v.toLocaleString('zh-TW')+' 元/㎡（約'+(p.value.v*3.3058/10000).toFixed(1)+'萬/坪）'+(p.value.pr?'、公告地價 '+p.value.pr.toLocaleString('zh-TW')+' 元/㎡':'、公告地價開放檔未提供請🏛️驗證')):(p.county==='高雄市'?'115年公告現值：高雄現行無逐地號開放檔，請用🏛️高雄地政驗證（不假造）。':'115年公告現值：開放資料查無此地號（可能分割合併異動），請用🏛️政府管道驗證。');
+let t='<b>① 政府公告（115年）</b><br>'+(p.value?('公告現值 '+p.value.v.toLocaleString('zh-TW')+' 元/㎡（約'+(p.value.v*3.3058/10000).toFixed(1)+'萬/坪）'+(p.value.pr?'<br>公告地價 '+p.value.pr.toLocaleString('zh-TW')+' 元/㎡（約'+(p.value.pr*3.3058/10000).toFixed(1)+'萬/坪）':'<br>公告地價：開放檔未提供，請🏛️驗證')):(p.county==='高雄市'?'公告現值：高雄現行無逐地號開放檔，請用🏛️高雄地政驗證（不假造）':'公告現值：開放資料查無此地號（可能分割合併異動），請用🏛️政府管道驗證'));
 const pk=lvrPick(p);
-if(pk.same.length)t+='；同地號實價：'+pk.same.map(lvrLine).join('；');
-if(pk.near.length)t+='；同地段最近實價：'+pk.near.map(lvrLine).join('；');
-if(!pk.same.length&&!pk.near.length)t+='；同地段實價：近兩年批次查無成交紀錄。';
-return t;}
+t+='<br><b>② 實價登錄（同地號）</b>'+(pk.same.length?pk.same.map(x=>'<br>・'+lvrLine(x)).join(''):'<br>・近兩年批次查無同地號成交');
+t+='<br><b>③ 實價登錄（同地段最近，僅供參考）</b>'+(pk.near.length?pk.near.map(x=>'<br>・'+lvrLine(x)).join(''):'<br>・近兩年批次查無同地段成交');
+return t+'<br>';}
 function priceHtml(p){if(p.err)return '';
 if(!SIX_CITIES.includes(p.county))return '<div class="priceBox"><b>👉 公告現值與實價</b><br>此縣市下一階段開放整合。</div>';
 if(!p._priced)return '<div class="priceBox"><b>👉 公告現值與實價</b><br>整合查詢中…不用自己查，馬上呈現。</div>';
 const gov={'臺北市':'臺北地政雲','新北市':'新北易找查','桃園市':'桃園地政','臺中市':'臺中地政便民平台','臺南市':'臺南地政','高雄市':'高雄地政'}[p.county]||'政府管道';
-let h='<div class="priceBox"><details><summary style="cursor:pointer;font-weight:900">👉 地價與成交行情（點開看）'+(p.value?'｜公告現值 '+p.value.v.toLocaleString('zh-TW')+' 元/㎡':'')+'</summary><table>';
-h+='<tr><td>公告現值</td><td>'+(p.value?p.value.v.toLocaleString('zh-TW')+' 元/平方公尺（約'+(p.value.v*3.3058/10000).toFixed(1)+'萬/坪）'+(p.areaSqm?'<br>整筆現值約 '+fmtWan(p.value.v*p.areaSqm):''):(p.county==='高雄市'?'現行無逐地號開放檔，請🏛️高雄地政驗證（不假造）':'開放資料查無此地號，請🏛️驗證'))+'</td></tr>';
-h+='<tr><td>公告地價</td><td>'+(p.value&&p.value.pr?p.value.pr.toLocaleString('zh-TW')+' 元/平方公尺（約'+(p.value.pr*3.3058/10000).toFixed(1)+'萬/坪）':(p.county==='高雄市'?'現行無逐地號開放檔，請🏛️高雄地政驗證':'開放檔未提供，請🏛️驗證'))+'</td></tr>';
-h+='<tr><td>公私有</td><td>'+(p.own?esc(p.own):'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</td></tr>';
-h+='<tr><td>三七五租約</td><td>'+(p.lease375?esc(p.lease375):'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</td></tr></table>';
 const pk=lvrPick(p);
-h+='<b>實價登錄（同地號）</b>'+(pk.same.length?pk.same.map(x=>'<div class="lvrRow">'+lvrLine(x)+'</div>').join(''):'<div class="lvrRow">近兩年批次查無同地號成交</div>');
-h+='<b>實價登錄（同地段最近）</b>'+(pk.near.length?pk.near.map(x=>'<div class="lvrRow">'+lvrLine(x)+'</div>').join(''):'<div class="lvrRow">近兩年批次查無同地段成交</div>');
-h+='<span class="small">👉 資料來源：115年公告現值（'+p.county+'政府開放資料'+(p.county==='高雄市'?'現行逐地號檔未開放，改🏛️驗證':'')+'）＋內政部實價登錄批次114S1–115S3，政府資料開放授權。持分/特殊交易已標示，勿直接平均；正式以謄本與政府查詢為準，🏛️連結在下方驗證。</span></details></div>';
+const sum=(p.value?'｜公告現值約 '+(p.value.v*3.3058/10000).toFixed(1)+' 萬/坪':'')+(pk.same.length?'｜同地號實價 '+pk.same.length+' 筆':'');
+let h='<div class="priceBox"><details><summary style="cursor:pointer;font-weight:900">👉 地價與成交行情（點開看）'+sum+'</summary>';
+h+='<div class="priceSec"><h4>① 政府公告地價（115年）</h4><div class="priceGrid">';
+h+='<div class="priceCard"><div class="k">公告現值</div>'+(p.value?'<div class="v">'+p.value.v.toLocaleString('zh-TW')+' 元/㎡</div><div class="sub">約 '+(p.value.v*3.3058/10000).toFixed(1)+' 萬/坪'+(p.areaSqm?'<br>整筆現值約 '+fmtWan(p.value.v*p.areaSqm):'')+'</div>':'<div class="sub">'+(p.county==='高雄市'?'現行無逐地號開放檔，請🏛️高雄地政驗證（不假造）':'開放資料查無此地號，請🏛️驗證')+'</div>')+'</div>';
+h+='<div class="priceCard"><div class="k">公告地價</div>'+(p.value&&p.value.pr?'<div class="v">'+p.value.pr.toLocaleString('zh-TW')+' 元/㎡</div><div class="sub">約 '+(p.value.pr*3.3058/10000).toFixed(1)+' 萬/坪</div>':'<div class="sub">'+(p.county==='高雄市'?'現行無逐地號開放檔，請🏛️高雄地政驗證':'開放檔未提供，請🏛️驗證')+'</div>')+'</div>';
+h+='</div></div>';
+h+='<div class="priceSec"><h4>② 權利狀態</h4><div class="priceChips">';
+h+='<span class="priceChip">公私有：'+(p.own?'<b>'+esc(p.own)+'</b>':'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</span>';
+h+='<span class="priceChip">三七五租約：'+(p.lease375?'<b>'+esc(p.lease375)+'</b>':'<span class="st todo">待查</span> 開放資料無此欄位，用下方🏛️'+gov+'驗證')+'</span>';
+h+='</div></div>';
+h+='<div class="priceSec"><h4>③ 實價登錄（同地號）</h4>'+(pk.same.length?pk.same.map(lvrItemHtml).join(''):'<div class="priceEmpty">近兩年批次查無同地號成交，不代表沒有價值，請看同地段行情與公告現值一起判斷。</div>')+'</div>';
+h+='<div class="priceSec"><h4>④ 實價登錄（同地段最近，僅供參考）</h4>'+(pk.near.length?pk.near.map(lvrItemHtml).join(''):'<div class="priceEmpty">近兩年批次查無同地段成交。</div>')+'</div>';
+h+='<div class="priceSrc"><span class="small">👉 資料來源：115年公告現值（'+p.county+'政府開放資料'+(p.county==='高雄市'?'現行逐地號檔未開放，改🏛️驗證':'')+'）＋內政部實價登錄批次114S1–115S3，政府資料開放授權。持分／特殊交易已標示，勿直接平均；正式以謄本與政府查詢為準，🏛️連結在下方驗證。</span></div></details></div>';
 return h;}
 
 function demo(){window._fromDemo=true;isDemo=true;rangeSel.value='六都';fillCounties();countySel.value='臺北市';fillDistricts();distSel.value='士林區';fillSections();sectSel.value='三玉段';fillSubs();subSel.value='五小段';lotInput.value='276';doQuery();window._fromDemo=false;}
@@ -842,10 +864,11 @@ var header=document.querySelector('header');
 if(header)header.insertAdjacentHTML('afterend',''); /* placeholder no-op */
 if(header&&header.parentNode)header.parentNode.insertBefore(noticeEl,header.nextSibling);
 function escFb(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-window.showSystemNotice=function(title,msg){
+window.showSystemNotice=function(title,msg,kind){noticeEl.dataset.kind=kind||'info';
 noticeEl.innerHTML='<button class="sysX" type="button" aria-label="關閉公告">✕</button><b>🔧 '+escFb(title)+'</b><br>'+escFb(msg)+'<br><button class="sysFb" type="button">💬 回報你遇到的問題</button>';
 noticeEl.classList.add('show');
-noticeEl.querySelector('.sysX').onclick=function(){noticeEl.classList.remove('show');};
+noticeEl.querySelector('.sysX').onclick=function(){noticeEl.classList.remove('show');noticeEl.dataset.kind='';};
+window.clearFailNotice=function(){if(noticeEl.dataset.kind==='fail'){noticeEl.classList.remove('show');noticeEl.dataset.kind='';}};
 noticeEl.querySelector('.sysFb').onclick=function(){openFb();};
 };
 var today=new Date().toISOString().slice(0,10);
@@ -862,9 +885,9 @@ var origFetch=window.fetch;
 if(origFetch){window.fetch=function(){
 var url=String((arguments[0]&&arguments[0].url)||arguments[0]||'');
 return origFetch.apply(this,arguments).then(function(r){
-if(!r.ok&&/data\/|ntpc-zone\//.test(url))notifyFail('平台資料');
+/* 次要/選配資料（data/ 索引、ntpc-zone 分片）查無是正常情況，不跳維修公告；主查詢成功更不可誤報 */
 return r;
-}).catch(function(e){notifyFail(govName(url));throw e;});
+}).catch(function(e){window.__lastGovFail={name:govName(url),url:url,time:Date.now()};throw e;});
 };}
 function govName(url){
 if(/luz\.nlma/.test(url))return '全國土地使用分區查詢';
@@ -876,8 +899,9 @@ return '平台資料';
 function notifyFail(name){
 var now=Date.now();if(lastNotice[name]&&now-lastNotice[name]<5*60*1000)return;lastNotice[name]=now;
 showSystemNotice(name+'目前連不上，可能維修中',
-'剛才的查詢沒有成功，這通常是連結系統維修或暫時無法使用，不是你操作錯誤。請稍後再查一次；急著確認的話，可用畫面上的🏛️政府管道連結直接到政府網站查。');
+'剛才的查詢沒有成功，這通常是連結系統維修或暫時無法使用，不是你操作錯誤。請稍後再查一次；急著確認的話，可用畫面上的🏛️政府管道連結直接到政府網站查。','fail');
 }
+window.notifyQueryFail=function(county){notifyFail((county||'')+'政府查詢系統');};
 /* 意見回饋 */
 var overlay=document.getElementById('fbOverlay'),cat='查不到土地';
 document.getElementById('fbCats').addEventListener('click',function(e){
