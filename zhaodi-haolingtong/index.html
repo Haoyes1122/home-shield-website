@@ -600,7 +600,179 @@ const REPORT_CSS='*{box-sizing:border-box}body{font-family:"PingFang TC","Micros
 '.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;page-break-after:always}.backCover{min-height:92vh;margin:48px -16px 0;padding:48px 30px;color:#fff;background:linear-gradient(160deg,#082635,#0b4a5f 60%,#0b6b5f);border-top:8px solid #b8912a;display:flex;flex-direction:column;justify-content:center;text-align:center;page-break-before:always}.backCover .brand{letter-spacing:.35em;color:#e8c96a;font-weight:900;font-size:22px}.backCover h2{font-size:30px;line-height:1.4}.backCover p{color:#d7ece7}h2.sec{page-break-before:always;break-before:page}.kpis,.card,figure,table{break-inside:avoid}@page{size:A4;margin:14mm}'+
 '.printBtn{display:block;width:100%;padding:16px;font-size:18px;font-weight:900;color:#fff;background:#0b6b5f;border:0;border-radius:14px;margin:24px 0;cursor:pointer}'+
 '@media print{.printBtn{display:none}body{background:#fff}.card,figure{box-shadow:none;break-inside:avoid}}';
-function reportDoc(title,body){const pro=title.includes('專業版')||(!title.includes('小白版')&&mode==='p');return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+REPORT_CSS+'</style></head><body>'+body+'<div class="backCover"><div class="brand">找地好靈通（六都版）</div><h2>政府資訊整合<br>平台輕鬆搞定</h2><p>讓你省時不費力，簡單看得懂！</p><p>👉 我們整合　🏛️ 政府管道驗證　📢 輔助說明</p><p>本報告書為查詢整合結果，正式交易、開發與申請<br>仍以土地謄本、使用分區證明與主管機關核定為準。</p><p>— 報告書結束 —</p></div><button class="printBtn" onclick="window.print()">🖨️ 列印／存成 PDF</button></body></html>';}
+function reportDoc(title,body){const pro=title.includes('專業版')||(!title.includes('小白版')&&mode==='p');return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+REPORT_CSS+'</style></head><body>'+body+'<div class="backCover"><div class="brand">找地好靈通（六都版）</div><h2>政府資訊整合<br>平台輕鬆搞定</h2><p>讓你省時不費力，簡單看得懂！</p><p>👉 我們整合　🏛️ 政府管道驗證　📢 輔助說明</p><p>本報告書為查詢整合結果，正式交易、開發與申請<br>仍以土地謄本、使用分區證明與主管機關核定為準。</p><p>— 報告書結束 —</p></div><button class="printBtn" onclick="window.print()">🖨️ 列印／存成 PDF</button><!-- 意見回饋＋系統維修公告 2026-12-21 -->
+<style>
+#fbBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border:1.5px solid #b8912a;background:rgba(8,38,53,.92);color:#f3d98b;font-size:15px;font-weight:800;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(8,38,53,.3);-webkit-tap-highlight-color:transparent}
+#fbBtn:active{transform:scale(.96)}
+#sysNotice{display:none;margin:10px 12px 0;padding:12px 40px 12px 14px;border:2px solid #d97706;border-radius:14px;background:#fff7e6;color:#7c2d12;font-size:16px;line-height:1.55;position:relative}
+#sysNotice.show{display:block}
+#sysNotice b{color:#b45309}
+#sysNotice.sysX{position:absolute;top:6px;right:8px;width:32px;height:32px;border:none;background:transparent;font-size:18px;font-weight:900;color:#92400e;cursor:pointer}
+#sysNotice.sysFb{margin-top:8px;border:1.5px solid #d97706;background:#fff;color:#92400e;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}
+#fbOverlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(4,24,34,.62);align-items:flex-end;justify-content:center}
+#fbOverlay.show{display:flex}
+#fbCard{background:#fff;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));color:#12262f}
+#fbCard h2{margin:0 36px 6px 0;font-size:22px;color:#082635}
+#fbCard.fbSub{color:#4b5f68;font-size:15px;line-height:1.5;margin-bottom:12px}
+#fbClose{float:right;width:36px;height:36px;border-radius:50%;border:1.5px solid #b8912a;background:#082635;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.fbCats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.fbCat{border:1.5px solid #0b6b5f;background:#fff;color:#0b6b5f;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer}
+.fbCat.on{background:#0b6b5f;color:#fff}
+#fbCard label{display:block;font-weight:800;color:#082635;margin:12px 0 6px}
+#fbText{width:100%;min-height:110px;border:1.5px solid #b9c8c2;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;resize:vertical}
+#fbContact,#fbSat{width:100%;border:1.5px solid #b9c8c2;border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff}
+.fbSend{display:block;width:100%;margin-top:16px;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;background:#06c755;color:#fff}
+.fbCopy{display:block;width:100%;margin-top:10px;border:1.5px solid #082635;border-radius:14px;padding:13px;font-size:16px;font-weight:800;cursor:pointer;background:#fff;color:#082635}
+#fbStatus{margin-top:12px;font-size:15px;line-height:1.6;color:#334155}
+#fbStatus.ok{color:#0b6b5f;font-weight:800}
+#fbStatus.bad{color:#b45309;font-weight:800}
+.fbCheck{display:block;width:100%;margin-top:10px;border:1.5px dashed #b8912a;border-radius:14px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;background:#fffdf3;color:#8a6d14}
+</style>
+<button id="fbBtn" type="button" aria-label="意見回饋">💬 意見回饋</button>
+<div id="fbOverlay" role="dialog" aria-modal="true" aria-label="意見回饋">
+<div id="fbCard">
+<button id="fbClose" type="button" aria-label="關閉意見回饋">✕</button>
+<h2>💬 意見回饋</h2>
+<div class="fbSub">查不到、看不懂、覺得不好用，或有什麼建議，都告訴我們。<b>你的回饋會直接幫我們把找地好靈通改得更好。</b></div>
+<label>這是關於什麼？</label>
+<div class="fbCats" id="fbCats">
+<button type="button" class="fbCat on">查不到土地</button>
+<button type="button" class="fbCat">操作問題</button>
+<button type="button" class="fbCat">資料錯誤</button>
+<button type="button" class="fbCat">功能建議</button>
+<button type="button" class="fbCat">其他</button>
+</div>
+<label for="fbText">你的問題或建議</label>
+<textarea id="fbText" placeholder="例如：新北市板橋區永翠段50查不到面積；或希望可以批次貼上多筆地號"></textarea>
+<label for="fbSat">整體好用嗎？（可不選）</label>
+<select id="fbSat"><option value="">不選</option><option>很好用</option><option>還可以</option><option>有點難用</option><option>很難用</option></select>
+<label for="fbContact">聯絡方式（可不填，想收到回覆再填）</label>
+<input id="fbContact" type="text" placeholder="LINE ID／電話／Email">
+<button class="fbSend" id="fbSendLine" type="button">用 LINE 傳送回饋給我們</button>
+<button class="fbCopy" id="fbCopyBtn" type="button">📋 複製回饋內容</button>
+<button class="fbCheck" id="fbCheckBtn" type="button">🔧 檢查連結的政府系統是否正常</button>
+<div id="fbStatus"></div>
+</div>
+</div>
+<script>
+(function(){
+/* 系統維修公告：連結系統維修或無法使用時，在這裡加一筆，客戶一開頁面就看得到。
+例：{system:'新北市城鄉資訊平台',msg:'政府系統維修中，分區查詢暫時無法使用，預計明日恢復。',until:'2026-12-22'} */
+var SYSTEM_NOTICES=[];
+var noticeEl=document.createElement('div');noticeEl.id='sysNotice';noticeEl.setAttribute('role','alert');
+var header=document.querySelector('header');
+if(header)header.insertAdjacentHTML('afterend',''); /* placeholder no-op */
+if(header&&header.parentNode)header.parentNode.insertBefore(noticeEl,header.nextSibling);
+function escFb(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+window.showSystemNotice=function(title,msg){
+noticeEl.innerHTML='<button class="sysX" type="button" aria-label="關閉公告">✕</button><b>🔧 '+escFb(title)+'</b><br>'+escFb(msg)+'<br><button class="sysFb" type="button">💬 回報你遇到的問題</button>';
+noticeEl.classList.add('show');
+noticeEl.querySelector('.sysX').onclick=function(){noticeEl.classList.remove('show');};
+noticeEl.querySelector('.sysFb').onclick=function(){openFb();};
+};
+var today=new Date().toISOString().slice(0,10);
+var active=SYSTEM_NOTICES.filter(function(n){return!n.until||n.until>=today;});
+if(active.length)showSystemNotice('系統公告：'+active.map(function(n){return n.system;}).join('、'),
+active.map(function(n){return n.msg;}).join(' ')+' 這不是你操作錯誤，請稍後再試；其他查詢功能照常使用。');
+/* 離線提示 */
+function offlineNotice(){showSystemNotice('目前沒有網路連線','查詢需要連上政府系統，請確認網路恢復後再查一次。已查到的資料還在畫面上，不會消失。');}
+window.addEventListener('offline',offlineNotice);
+if(navigator.onLine===false)offlineNotice();
+/* 整合查詢連線失敗自動告知客戶（節流：同一系統5分鐘只提示一次） */
+var lastNotice={};
+var origFetch=window.fetch;
+if(origFetch){window.fetch=function(){
+var url=String((arguments[0]&&arguments[0].url)||arguments[0]||'');
+return origFetch.apply(this,arguments).then(function(r){
+if(!r.ok&&/data\/|ntpc-zone\//.test(url))notifyFail('平台資料');
+return r;
+}).catch(function(e){notifyFail(govName(url));throw e;});
+};}
+function govName(url){
+if(/luz\.nlma/.test(url))return '全國土地使用分區查詢';
+if(/lvr\.land/.test(url))return '實價登錄查詢';
+if(/data\/|ntpc-zone\//.test(url))return '平台資料';
+if(/^https?:\/\//.test(url))return '政府查詢系統';
+return '平台資料';
+}
+function notifyFail(name){
+var now=Date.now();if(lastNotice[name]&&now-lastNotice[name]<5*60*1000)return;lastNotice[name]=now;
+showSystemNotice(name+'目前連不上，可能維修中',
+'剛才的查詢沒有成功，這通常是連結系統維修或暫時無法使用，不是你操作錯誤。請稍後再查一次；急著確認的話，可用畫面上的🏛️政府管道連結直接到政府網站查。');
+}
+/* 意見回饋 */
+var overlay=document.getElementById('fbOverlay'),cat='查不到土地';
+document.getElementById('fbCats').addEventListener('click',function(e){
+if(!e.target.classList.contains('fbCat'))return;
+overlay.querySelectorAll('.fbCat').forEach(function(b){b.classList.remove('on');});
+e.target.classList.add('on');cat=e.target.textContent.trim();
+});
+function openFb(){overlay.classList.add('show');document.body.style.overflow='hidden';}
+function closeFb(){overlay.classList.remove('show');document.body.style.overflow='';}
+window.openFb=openFb;
+document.getElementById('fbBtn').onclick=openFb;
+document.getElementById('fbClose').onclick=closeFb;
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeFb();});
+function fbContext(){
+var v=function(id){var el=document.getElementById(id);return el?el.value:'';};
+var parts=[];
+try{parts.push('模式：'+(mode==='p'?'專業版':'小白版'));}catch(e){}
+var where=[v('countySel'),v('distSel'),v('sectSel')||v('sectText'),v('lotInput')].filter(Boolean).join(' ');
+if(where)parts.push('查詢中：'+where);
+try{if(parcels&&parcels.length)parts.push('已查土地：'+parcels.length+'筆');}catch(e){}
+return parts.join('；');
+}
+function fbMessage(){
+var text=document.getElementById('fbText').value.trim();
+if(!text){alert('請先寫下你的問題或建議');document.getElementById('fbText').focus();return null;}
+var sat=document.getElementById('fbSat').value,contact=document.getElementById('fbContact').value.trim();
+var lines=['','類別：'+cat,'內容：'+text];
+if(sat)lines.push('好用程度：'+sat);
+var ctx=fbContext();if(ctx)lines.push(ctx);
+if(contact)lines.push('聯絡方式：'+contact);
+lines.push('時間：'+new Date().toLocaleString('zh-TW'));
+return lines.join('\n');
+}
+function saveFbLocal(msg){
+try{var arr=JSON.parse(localStorage.getItem('zhaodi-feedback')||'[]');arr.push({t:Date.now(),msg:msg});localStorage.setItem('zhaodi-feedback',JSON.stringify(arr.slice(-20)));}catch(e){}
+}
+document.getElementById('fbSendLine').onclick=function(){
+var msg=fbMessage();if(!msg)return;saveFbLocal(msg);
+window.open('https://line.me/R/oaMessage/@354cmfkn/?'+encodeURIComponent(msg),'_blank');
+document.getElementById('fbStatus').innerHTML='<span class="ok">已開啟 LINE，內容已幫你打好，按傳送就完成。謝謝你的回饋！</span>';
+};
+document.getElementById('fbCopyBtn').onclick=function(){
+var msg=fbMessage();if(!msg)return;saveFbLocal(msg);
+var done=function(){document.getElementById('fbStatus').innerHTML='<span class="ok">已複製回饋內容，貼到 LINE 或訊息傳給我們就可以。謝謝！</span>';};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(done).catch(function(){fallbackCopy(msg);done();});
+else{fallbackCopy(msg);done();}
+};
+function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
+/* 連結系統檢查：讓客戶知道是政府系統維修，還是自己操作問題 */
+document.getElementById('fbCheckBtn').onclick=function(){
+var st=document.getElementById('fbStatus');st.textContent='檢查中…';
+var targets=[
+{name:'全國土地使用分區查詢（政府）',url:'https://luz.nlma.gov.tw/web/'},
+{name:'實價登錄查詢（政府）',url:'https://lvr.land.moi.gov.tw/'},
+{name:'找地好靈通平台資料',url:location.pathname}
+];
+Promise.all(targets.map(function(t){
+var ctrl=('AbortController' in window)?new AbortController():null;
+var timer=ctrl?setTimeout(function(){ctrl.abort();},7000):null;
+return origFetch(t.url,{mode:'no-cors',cache:'no-store',signal:ctrl?ctrl.signal:undefined})
+.then(function(){if(timer)clearTimeout(timer);return {name:t.name,ok:true};})
+.catch(function(){if(timer)clearTimeout(timer);return {name:t.name,ok:false};});
+})).then(function(rs){
+st.innerHTML=rs.map(function(r){return (r.ok?'<span class="ok">✅ ':'<span class="bad">⚠️ ')+escFb(r.name)+(r.ok?' 連得上':' 連不上，可能維修中')+'</span>';}).join('<br>')
++'<br>連不上的系統請稍後再試，不是你操作錯誤；一直連不上，歡迎用上方回饋告訴我們。';
+var bad=rs.filter(function(r){return!r.ok;});
+if(bad.length)showSystemNotice(bad.map(function(r){return r.name;}).join('、')+'目前連不上，可能維修中',
+'這不是你操作錯誤，請稍後再試；其他查詢功能照常使用。');
+});
+};
+})();
+</script>
+</body></html>';}
 function openReport(html){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();}else alert('請允許開啟新視窗看報告書');}
 function tpReportMaps(){const list=parcels.map((p,i)=>({p,i})).filter(x=>x.p.rings);if(!list.length)return '';
 let xs=[],ys=[];list.forEach(x=>x.p.rings.forEach(r=>r.forEach(q=>{xs.push(q[0]);ys.push(q[1]);})));
