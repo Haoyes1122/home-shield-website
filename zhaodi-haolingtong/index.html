@@ -504,7 +504,7 @@ return h+'</details>';}
 function renderResult(){const total=selectedTotal();
 result.innerHTML=(isDemo?'<p class="card">📢 這是教學範例，不是你的清單。看懂後改選自己的地再查詢。<button class="govBtn" onclick="clearDemo()">清除範例</button></p>':'')+'<p><b>👉 查詢結果 '+parcels.length+' 筆，已勾選 '+selectedParcels().length+' 筆，加總 '+total.toFixed(2)+' 坪</b></p>'+pickPanel()+parcels.map((p,i)=>
 '<div class="card parcelCard'+((window._lastQueried||[]).includes(i)?' justQueried':'')+'" id="parcel-'+(i+1)+'"><label class="pickRow'+(p.include===false?' off':'')+'"><input type="checkbox" '+(p.include===false?'':'checked')+' onchange="toggleInc('+i+',this.checked)"><span class="pickNum" style="background:'+parcelColor(i)+'">'+(i+1)+'</span><span><b>'+(p.include===false?'僅查詢參考':'納入分析')+'</b>（勾選即加總）</span></label><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>'+
-(p.err?'⚠️ '+esc(p.err):'📐 面積 '+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）'+(p.county==='新北市'&&!p.lng?'<br><span class="keyBlue">面積填好了，下一步到下方地圖點你的土地位置，就能套繪標記並填回分區</span>':''):areaGuide(p,i))+'<br>🏷️ 分區：'+esc(p.zone==='待查'?((p.county==='新北市'||p.county==='臺中市')?'待查，請點下方地圖上的土地位置判分區':'待查，請用下方政府連結查詢'):p.zone))+
+(p.err?'⚠️ '+esc(p.err):'📐 面積 '+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）'+(p.county==='新北市'&&!p.lng?'<br><span class="keyBlue">面積填好了，下一步到下方地圖點你的土地位置，就能套繪標記並填回分區</span>':''):areaGuide(p,i))+'<br>🏷️ 分區：'+esc(p.zone==='待查'?(p.county==='臺中市'?'自動定位判分區中…（查無索引時請點下方地圖）':p.county==='新北市'?'待查，請點下方地圖上的土地位置判分區':'待查，請用下方政府連結查詢'):p.zone))+
 (p.parcelSrc?'<br><span class="small">👉 '+(p.exactArea?'面積已自動帶入，':'')+'來源：'+esc(p.parcelSrc)+'。正式以謄本與分區證明為準。</span>':'')+(p.baseArea&&!p.exactArea?'<br><span class="small">👉 執照基地面積參考約 '+p.baseArea.toLocaleString('zh-TW')+' 平方公尺（'+esc(p.lic)+'，基地可能含其他地號，不是這筆土地面積，不自動加總；這筆面積請用下方🏛️易找查驗證後填回）。</span>':'')+'<p class="small">👉 地價與成交行情在步驟2看，這裡不重複顯示。</p>'+tyZonePanel(p,i)+tcZonePanel(p,i)+convertPanel(p,i)+govLinks(p,i)+'</div>').join('');}
 function areaGuide(p,i){if(p.county==='高雄市')return '<div class="areaGuide"><b>📢 高雄面積這樣查：</b>高雄現行公告現值沒有逐地號開放檔，面積不假造。按下方🏛️高雄地政／地籍圖資驗證，查到平方公尺填回自動換坪加總。<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div></div>';if(p.county!=='新北市')return '<span class="small">👉 面積整合查詢中，查到會自動帶入加總；若查無此地號，請用下方🏛️驗證後填回。</span><div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div>';
 return '<div class="areaGuide"><b>📢 新北面積這樣查（一步一步來）：</b><br>① 按下面「🏛️ <span class="key">易找查查面積</span>」，地號先複製進手機，政府頁要<span class="key">長按貼上</span>（見下方圖解）<br>② 在政府頁選行政區、地段，貼上地號，輸入驗證碼查詢<br>③ 看結果的「<span class="key">面積（平方公尺）</span>」那一欄<br>④ <span class="keyBlue">回到這裡填進來</span>，按換坪自動加總<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺，例如 2339.97"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div><span class="small">政府易找查有驗證碼、不能自動抓，所以帶你查一次填回；公告現值、公告地價也在易找查同一頁看得到。</span></div>';}
@@ -674,11 +674,11 @@ function tcHit(feats,lng,lat){for(const f of feats){const bb=f.bb;if(lng<bb[0]||
 function tcVal(v){return (v===undefined||v===null||v==='')?'未載':v+'%';}
 function tcZoneHtml(f){if(!f)return '📢 點位不在臺中都市計畫圖資範圍內（可能是<b>非都市土地</b>或圖資未涵蓋），不假造分區。請用🏛️全國土地使用分區查詢（LUZ）或🏛️158PLUS驗證。';
 return '<span class="ntChip" style="background:'+ntCat(f.z)[1]+'"></span>🏷️ 使用分區：<b>'+esc(f.z)+'</b>'+(f.d?'（'+esc(f.d)+'）':'')+'<br>建蔽率 <b>'+tcVal(f.b)+'</b>｜容積率 <b>'+tcVal(f.f)+'</b>｜上限容積 <b>'+tcVal(f.cap)+'</b>'+(f.plan?'<br><span class="small">都市計畫區：'+esc(f.plan)+(f.sub?'｜細部計畫：'+esc(f.sub):'')+(f.note?'｜備註：'+esc(f.note):'')+'</span>':'');}
-const TC_DISCLAIMER='👉 點位分區供初步判斷（臺中市都發局114年都市計畫圖GIS），正式認定以🏛️158PLUS／分區證明為準；地號定位仍走🏛️158PLUS，平台不假造宗地輪廓。';
+const TC_DISCLAIMER='👉 分區以宗地視中心點判讀（定位：臺中市政府地政局宗地地號視中心坐標開放資料；分區：都發局114年都市計畫圖GIS），供初步判斷，跨分區界線宗地可能不只一種分區，正式認定以🏛️158PLUS／分區證明為準；平台不假造宗地輪廓。';
 function tcZonePanel(p,i){if(p.err||p.county!=='臺中市')return '';
-if(p.tcZone)return '<div class="small" style="background:#eef6f3;border:2px solid #0b6b5f;border-radius:10px;padding:10px 12px;margin-top:8px">👉 <b>點選判分區</b>：'+tcZoneHtml(p.tcZone)+'<br><span class="small">'+TC_DISCLAIMER+'</span></div>';
+if(p.tcZone)return '<div class="small" style="background:#eef6f3;border:2px solid #0b6b5f;border-radius:10px;padding:10px 12px;margin-top:8px">👉 <b>'+(p.tcAuto?'已自動定位判分區':'點選判分區')+'</b>：'+tcZoneHtml(p.tcZone)+'<br><span class="small">'+TC_DISCLAIMER+'</span></div>';
 if(p.tcMiss)return '<div class="small" style="background:#fff8e1;border:2px solid #b8912a;border-radius:10px;padding:10px 12px;margin-top:8px">'+tcZoneHtml(null)+'</div>';
-return '<p class="small">👉 臺中已整合點選判分區：到下方地圖<b>點你的土地位置</b>，或貼座標／GPS／描邊界，就自動判使用分區與建蔽容積。'+TC_DISCLAIMER+'</p>';}
+return '<p class="small">👉 臺中分區自動判讀中（宗地視中心定位＋114年都計圖）；若索引查無此地號（可能分割合併異動），可到下方地圖<b>點你的土地位置</b>，或貼座標／GPS／描邊界判分區。'+TC_DISCLAIMER+'</p>';}
 async function tcZoneAt(i,lng,lat){const p=parcels[i];if(!p||p.county!=='臺中市')return;
 try{const feats=await tcLoad(p.district);const f=tcHit(feats,lng,lat);
 if(f){p.zone=f.z;p.tcZone=f;p.tcMiss=false;}else{p.tcZone=null;p.tcMiss=true;if(p.zone!=='待查'&&!p.zoneFilled)p.zone='待查';}
@@ -695,7 +695,7 @@ const prev=(window._tcPrev||{})[d];
 window._tcMaps[gid]={group:g,district:d,center:c,layer:prev?prev.layer:'urban',showZone:prev?prev.showZone:true,feats:prev?prev.feats:null,lastHit:prev?prev.lastHit:(mp&&mp.tcZone?mp.tcZone:null),view:prev?prev.view:{lng:c[0],lat:c[1],z:_z,marker:mp?[mp.lng,mp.lat]:null}};
 const st=window._tcMaps[gid];
 return '<div class="mapBox" id="mapBox-'+gid+'"><b>👉 臺中市'+esc(d)+'三種套繪（本區'+g.list.length+'筆，編號顏色對照）</b>'+parcelLegend(g.list)+'<p class="small" id="ntStatus-'+gid+'">'+ntStatusHtml(g)+'</p>'+
-(pending.length?'<p class="small">📢 '+pending.map(x=>'第'+(x.i+1)+'筆'+esc(x.p.section+x.p.lot+'地號')).join('、')+'<span class="key">地號位置尚未自動查到</span>：臺中政府未開放免費逐地號定位，不假造標記。按下方🏛️<span class="key">158PLUS</span>定位後，拖曳地圖到你的地、<span class="key">點下去就判分區</span>；或貼座標／GPS／描邊界轉套繪。</p>':'')+
+(pending.length?'<p class="small">📢 '+pending.map(x=>'第'+(x.i+1)+'筆'+esc(x.p.section+x.p.lot+'地號')).join('、')+'<span class="key">宗地視中心索引查無此地號</span>（可能分割合併異動），不假造標記。按🏛️<span class="key">158PLUS</span>定位後，拖曳地圖到你的地、<span class="key">點下去就判分區</span>；或貼座標／GPS／描邊界轉套繪。</p>':'')+
 '<div class="mapTabs"><button class="'+(st.layer==='urban'?'on':'')+'" onclick="tcTab(\''+gid+'\',\'urban\',this)">都市計畫分區👉</button><button class="'+(st.layer==='street'?'on':'')+'" onclick="tcTab(\''+gid+'\',\'street\',this)">建物街道</button><button class="'+(st.layer==='sat'?'on':'')+'" onclick="tcTab(\''+gid+'\',\'sat\',this)">衛星地形</button></div>'+
 '<div id="tcZoneResult-'+gid+'" class="ntZoneResult">'+(st.lastHit?tcZoneHtml(st.lastHit):'📢 已放大到'+esc(d)+'附近，拖曳找你的地，<b>點下去就顯示使用分區與建蔽容積</b>')+'</div>'+
 ntLegend()+
@@ -765,17 +765,17 @@ const _idxCache={};
 function lotCode(lot){const a=String(lot).split('-');return String(a[0]||'').padStart(4,'0')+String(a[1]||'0').padStart(4,'0');}
 function lotShow(code){const a=parseInt(code.slice(0,4),10),b=parseInt(code.slice(4),10);return b?a+'-'+b:''+a;}
 function segFull(p){return p.section+((p.sub&&p.sub!=='無小段')?p.sub:'');}
-async function loadIdx(kind,p){const cc=CITY_CODE[p.county];if(!cc)return null;if(kind==='parcel'&&cc!=='nt')return null;if(kind==='area'&&!['ty','tc','tn'].includes(cc))return null;const key=kind+cc+p.district;
+async function loadIdx(kind,p){const cc=CITY_CODE[p.county];if(!cc)return null;if(kind==='parcel'&&cc!=='nt')return null;if(kind==='area'&&!['ty','tc','tn'].includes(cc))return null;if(kind==='center'&&cc!=='tc')return null;const key=kind+cc+p.district;
 if(key in _idxCache)return _idxCache[key];
 try{const r=await fetch('data/'+kind+'-'+cc+'-'+encodeURIComponent(p.district)+'.json');if(!r.ok)throw new Error(r.status);_idxCache[key]=await r.json();}catch(e){_idxCache[key]=null;}
 return _idxCache[key];}
 async function enrichPrices(){let changed=false;
 for(const p of parcels){if(p.err||p._priced)continue;p._priced=true;
-const vd=await loadIdx('value',p),ld=await loadIdx('lvr',p),pd=await loadIdx('parcel',p),ad=await loadIdx('area',p);
+const vd=await loadIdx('value',p),ld=await loadIdx('lvr',p),pd=await loadIdx('parcel',p),ad=await loadIdx('area',p),cd=await loadIdx('center',p);
 p.value=null;const seg=segFull(p),code=lotCode(p.lot);
 if(vd&&vd[seg])for(const row of vd[seg]){if((','+row[2]+',').includes(','+code+',')){p.value={v:row[0],pr:row[1]};break;}}
-p.lvr=(ld&&ld[seg])?ld[seg]:[];if(ad&&ad[seg]&&!p.areaSqm){const m=(','+ad[seg]+',').match(new RegExp(','+code+':([0-9.]+),'));if(m){p.areaSqm=parseFloat(m[1]);p.ping=p.areaSqm*0.3025;p.exactArea=true;p.parcelSrc=(p.county==='臺南市'?'臺南市政府資料開放平台115年公告土地現值表（含面積）':p.county+'政府開放資料115年公告現值（含面積）');}}const hit=pd&&pd[seg]&&pd[seg][code];if(hit){if(hit.area&&!p.areaSqm){p.areaSqm=hit.area;p.ping=hit.area*0.3025;}if(hit.zone&&(!p.zone||p.zone==='待查'||p.zone==='待確認'))p.zone=hit.zone;if(hit.lng&&p.county==='新北市'){p.lng=hit.lng;p.lat=hit.lat;}p.own=hit.own;p.lease375=hit.lease375;p.parcelSrc=hit.src;p.baseArea=hit.base||0;p.lic=hit.lic||'';p.exactArea=!!hit.area;}changed=true;}
-if(changed){renderResult();renderCond();renderMaps();}}
+p.lvr=(ld&&ld[seg])?ld[seg]:[];if(ad&&ad[seg]&&!p.areaSqm){const m=(','+ad[seg]+',').match(new RegExp(','+code+':([0-9.]+),'));if(m){p.areaSqm=parseFloat(m[1]);p.ping=p.areaSqm*0.3025;p.exactArea=true;p.parcelSrc=(p.county==='臺南市'?'臺南市政府資料開放平台115年公告土地現值表（含面積）':p.county+'政府開放資料115年公告現值（含面積）');}}if(cd&&cd[seg]&&!p.lng){const cm=(','+cd[seg]+',').match(new RegExp(','+code+':([0-9]+),([0-9]+),'));if(cm){p.lng=parseInt(cm[1],10)/1e6;p.lat=parseInt(cm[2],10)/1e6;p.tcAuto=true;p.locSrc='臺中市政府地政局宗地地號視中心坐標開放資料（自動定位）';}}const hit=pd&&pd[seg]&&pd[seg][code];if(hit){if(hit.area&&!p.areaSqm){p.areaSqm=hit.area;p.ping=hit.area*0.3025;}if(hit.zone&&(!p.zone||p.zone==='待查'||p.zone==='待確認'))p.zone=hit.zone;if(hit.lng&&p.county==='新北市'){p.lng=hit.lng;p.lat=hit.lat;}p.own=hit.own;p.lease375=hit.lease375;p.parcelSrc=hit.src;p.baseArea=hit.base||0;p.lic=hit.lic||'';p.exactArea=!!hit.area;}changed=true;}
+if(changed){renderResult();renderCond();renderMaps();parcels.forEach((p,i)=>{if(p.county==='臺中市'&&p.lng&&p.zone==='待查'&&!p.tcZone&&!p.tcMiss&&!p._tcAutoDone){p._tcAutoDone=true;tcZoneAt(i,p.lng,p.lat);}});}}
 function fmtWan(n){return n>=10000?(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:1})+'萬':Math.round(n).toLocaleString('zh-TW')+'元';}
 function lvrPick(p){const code=lotCode(p.lot),all=p.lvr||[];
 const same=all.filter(x=>x[1]===code);
