@@ -416,7 +416,7 @@ function queryNtpc(d,sec,sub,lots){const full=sec+(sub==='無小段'?'':sub);
 const row=NTPC_SECTIONS.find(s=>s[0]===d&&s[1]===full)||NTPC_SECTIONS.find(s=>s[0]===d&&s[1].startsWith(sec));
 lots.forEach(lot=>addParcel({county:'新北市',district:d,section:sec,sub,lot,code:row?row[2]:'',zone:'待查',areaSqm:0,ping:0}));
 renderResult();renderMaps();}
-function queryOther(c,d,sec,lots,sub){lots.forEach(lot=>addParcel({county:c,district:d,section:sec,sub:sub||'無小段',lot,zone:'待查',areaSqm:0,ping:0}));renderResult();renderMaps();if(!parcels.some(p=>p.rings||p.county==='新北市'))mapArea.innerHTML='<p><a class="govBtn" target="_blank" rel="noopener" href="https://luz.nlma.gov.tw/web/">🏛️ 全國土地使用分區查詢 ↗</a><a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統 ↗</a><a class="govBtn" target="_blank" rel="noopener" href="https://maps.nlsc.gov.tw/">🏛️ 國土測繪圖資服務雲 ↗</a></p>';}
+function queryOther(c,d,sec,lots,sub){lots.forEach(lot=>addParcel({county:c,district:d,section:sec,sub:sub||'無小段',lot,zone:'待查',areaSqm:0,ping:0}));renderResult();renderMaps();if(!parcels.some(p=>p.rings||p.county==='新北市'||p.county==='臺中市'))mapArea.innerHTML='<p><a class="govBtn" target="_blank" rel="noopener" href="https://luz.nlma.gov.tw/web/">🏛️ 全國土地使用分區查詢 ↗</a><a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw/Z10Web/Normal">🏛️ 地籍圖資便民系統 ↗</a><a class="govBtn" target="_blank" rel="noopener" href="https://maps.nlsc.gov.tw/">🏛️ 國土測繪圖資服務雲 ↗</a></p>';}
 function clearDemo(){parcels=[];isDemo=false;result.innerHTML='';mapArea.innerHTML='';lotInput.value='';renderCond();}
 function selectedParcels(){return parcels.filter(p=>p.include!==false);}
 function selectedTotal(){return selectedParcels().reduce((s,p)=>s+(p.ping||0),0);}
@@ -439,12 +439,12 @@ return null;}
 function parsePasted(t){const out={};if(!t)return out;const am=t.match(/面\s*積[^0-9]{0,14}([\d,]+\.?\d*)/);if(am)out.area=parseFloat(am[1].replace(/,/g,''));
 const zm=t.match(/(?:使用分區|分區名稱|都市計畫分區|分區)[:：\s]*([^\n,，;；|]{2,30})/);if(zm){const z=zm[1].trim().split(/\s+/)[0].replace(/\d+\.\d+.*$/,'');if(z&&!/待查|查詢|證明/.test(z))out.zone=z;}
 out.coord=parseCoords(t);return out;}
-function jumpToNtMap(i){const p=parcels[i];setTimeout(()=>{const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市');const gi=gs.findIndex(g=>g.county===p.county&&g.district===p.district);const el=document.getElementById('mapBox-g'+gi)||document.getElementById('mapArea');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+function jumpToNtMap(i){const p=parcels[i];setTimeout(()=>{const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市'||g.county==='臺中市');const gi=gs.findIndex(g=>g.county===p.county&&g.district===p.district);const el=document.getElementById('mapBox-g'+gi)||document.getElementById('mapArea');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);}
 function ntZoneAt(i,lng,lat){const p=parcels[i];if(!p||p.zone!=='待查')return;const z=15,n=Math.pow(2,z);const txf=(lng+180)/360*n,tyf=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;const tx=Math.floor(txf),ty=Math.floor(tyf),sx=Math.min(255,Math.floor((txf-tx)*256)),sy=Math.min(255,Math.floor((tyf-ty)*256));
 fetch('ntpc-zone/'+z+'_'+Math.floor(tx/10)+'.json').then(r=>r.json()).then(j=>{const b64=j[tx+'_'+ty];if(!b64)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(sx,sy,1,1).data;if(!d[3])return;const name=NTPC_ZONE_NAMES[d[0]+d[1]*256];if(name&&parcels[i]&&parcels[i].zone==='待查'){parcels[i].zone=name;renderResult();renderCond();}};img.src='data:image/png;base64,'+b64;}).catch(()=>{});}
 function applyLoc(i,lng,lat,src){const p=parcels[i];if(!(lng>=118&&lng<=123&&lat>=21&&lat<=27)){alert('座標不在台灣範圍，請確認貼的是經緯度或 TWD97 座標');return false;}
-const c=NTPC_CENTER[p.district];if(c){const km=Math.hypot((lng-c[0])*101,(lat-c[1])*111);if(km>40&&!confirm('這個座標離'+p.district+'約 '+Math.round(km)+' 公里，確定是這筆地嗎？'))return false;}
-p.lng=lng;p.lat=lat;p.locSrc=src;renderResult();renderCond();renderMaps();jumpToNtMap(i);ntZoneAt(i,lng,lat);return true;}
+const c=NTPC_CENTER[p.district]||TC_CENTER[p.district];if(c){const km=Math.hypot((lng-c[0])*101,(lat-c[1])*111);if(km>40&&!confirm('這個座標離'+p.district+'約 '+Math.round(km)+' 公里，確定是這筆地嗎？'))return false;}
+p.lng=lng;p.lat=lat;p.locSrc=src;renderResult();renderCond();renderMaps();jumpToNtMap(i);if(p.county==='臺中市')tcZoneAt(i,lng,lat);else ntZoneAt(i,lng,lat);return true;}
 function applyPaste(i){const el=document.getElementById('paste'+i);const t=el?el.value:'';if(!t.trim()){alert('先把查到的文字、座標或地圖連結貼進來');return;}
 const r=parsePasted(t),p=parcels[i],got=[];
 if(r.area>0){p.areaSqm=r.area;p.ping=r.area*0.3025;p.manualArea=true;got.push('面積 '+r.area+' 平方公尺');}
@@ -464,13 +464,13 @@ applyLoc(i,cx,cy,'用戶匯入 '+(f.name||'KML/GeoJSON')+' 轉套繪');};rd.read
 function attachShot(i,input){const f=input.files&&input.files[0];if(!f)return;if(f.size>8*1024*1024){alert('截圖太大了，請用 8MB 以內的圖片');return;}
 const rd=new FileReader();rd.onload=()=>{parcels[i].shot=String(rd.result);renderResult();alert('截圖已附在這筆當查證證據。截圖本身不能自動定位，請對照截圖在地圖描邊界，套繪才準。');};rd.readAsDataURL(f);}
 function ringArea(ring){if(!ring||ring.length<3)return 0;const lat0=ring[0][1],kx=111320*Math.cos(lat0*Math.PI/180),ky=110540;let a=0;for(let k=0;k<ring.length;k++){const q=ring[k],w=ring[(k+1)%ring.length];a+=(q[0]*kx)*(w[1]*ky)-(w[0]*kx)*(q[1]*ky);}return Math.abs(a/2);}
-function ntGidOf(i){const p=parcels[i];const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市');const gi=gs.findIndex(g=>g.county===p.county&&g.district===p.district);return gi>=0?'g'+gi:null;}
+function ntGidOf(i){const p=parcels[i];const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市'||g.county==='臺中市');const gi=gs.findIndex(g=>g.county===p.county&&g.district===p.district);return gi>=0?'g'+gi:null;}
 function ntDrawStatus(gid,msg){const el=document.getElementById('ntDrawStatus-'+gid);if(el)el.innerHTML=msg;const ctl=document.getElementById('ntDrawCtl-'+gid);const st=ntState(gid);if(ctl)ctl.className='drawCtl'+(st&&st.draw?' on':'');}
-function startDraw(i){const gid=ntGidOf(i);if(!gid||!window._ntMaps[gid]){alert('先讓這筆出現在地圖區再描邊界');return;}
-const st=window._ntMaps[gid];st.draw={i,pts:[]};jumpToNtMap(i);
-setTimeout(()=>{ntDrawStatus(gid,'✏️ 描第'+(i+1)+'筆邊界中：<span class="key">依序點土地每個轉角</span>，至少 3 點，再按「完成描繪」。拖曳地圖不會加點。');drawNtpc(gid);},120);}
-function ntDrawUndo(gid){const st=ntState(gid);if(st&&st.draw){st.draw.pts.pop();ntDrawStatus(gid,'✏️ 已描 '+st.draw.pts.length+' 點，繼續點轉角，至少 3 點再完成。');drawNtpc(gid);}}
-function ntDrawCancel(gid){const st=ntState(gid);if(st){st.draw=null;ntDrawStatus(gid,'');drawNtpc(gid);}}
+function startDraw(i){const gid=ntGidOf(i);if(!gid||!ntState(gid)){alert('先讓這筆出現在地圖區再描邊界');return;}
+const st=ntState(gid);st.draw={i,pts:[]};jumpToNtMap(i);
+setTimeout(()=>{ntDrawStatus(gid,'✏️ 描第'+(i+1)+'筆邊界中：<span class="key">依序點土地每個轉角</span>，至少 3 點，再按「完成描繪」。拖曳地圖不會加點。');redrawMap(gid);},120);}
+function ntDrawUndo(gid){const st=ntState(gid);if(st&&st.draw){st.draw.pts.pop();ntDrawStatus(gid,'✏️ 已描 '+st.draw.pts.length+' 點，繼續點轉角，至少 3 點再完成。');redrawMap(gid);}}
+function ntDrawCancel(gid){const st=ntState(gid);if(st){st.draw=null;ntDrawStatus(gid,'');redrawMap(gid);}}
 function ntDrawFinish(gid){const st=ntState(gid);if(!st||!st.draw)return;const pts=st.draw.pts,i=st.draw.i;
 if(pts.length<3){alert('至少點 3 個轉角才能圍成一塊地');return;}
 const p=parcels[i];p.drawRing=pts.slice();p.drawArea=ringArea(pts);
@@ -483,13 +483,13 @@ const chips=['住宅區','商業區','工業區','農業區','保護區','道路
 return '<div class="small" style="background:#fff8e1;border:2px solid #b8912a;border-radius:10px;padding:10px 12px">📢 <b>分區名稱補上方式</b>：桃園政府宗地圖層只給輪廓與面積，都市筆分區欄位是空白、未開放自動查詢，所以不假造。點下方🏛️桃園分區查詢驗證，查到後點對應名稱或自己輸入，就會補進這筆與報告書。<br>'+chips.map(c=>'<button onclick="tyZoneSet('+i+',\''+c+'\')">'+c+'</button>').join(' ')+'<br><input id="tyZone'+i+'" placeholder="其他分區名稱，照政府查詢結果填" style="max-width:220px"> <button onclick="tyZoneSet('+i+')">填回分區</button></div>';}
 function tyZoneSet(i,name){const p=parcels[i];const v=(name||document.getElementById('tyZone'+i).value||'').trim();if(!v){alert('請先照政府查詢結果點選或輸入分區名稱');return;}p.zone=v;p.zoneFilled=true;renderResult();renderCond();}
 function tyZoneReset(i){const p=parcels[i];p.zone='都市計畫區內（分區名稱待🏛️驗證填回）';p.zoneFilled=false;renderResult();renderCond();}
-function convertPanel(p,i){if(p.err||p.county!=='新北市')return '';
+function convertPanel(p,i){if(p.err||(p.county!=='新北市'&&p.county!=='臺中市'))return '';const tc=p.county==='臺中市';
 const located=!!p.lng;
 let h='<details class="convPanel"><summary>👉 '+(located?'已套繪定位，再描邊界更準':'查回來轉套繪：貼座標／描邊界／GPS')+' — 點開</summary>';
 if(located)h+='<p class="small">定位來源：'+esc(p.locSrc||'平台索引自動定位')+(p.drawRing?'；已描邊界約 '+Math.round(p.drawArea||ringArea(p.drawRing))+' 平方公尺（示意，非地籍界線，登記面積以謄本為準）':'')+'</p>';
 else h+='<p class="small">填面積只換坪，<span class="key">有座標才能套繪</span>。下面任一方式都能把你查到的資訊轉成套繪標記，不用等政府開放自動查詢。</p>';
 h+='<b>方法1 貼上查到的資訊</b><br><span class="small">整段文字、座標（25.013, 121.462）、TWD97（296000, 2768000）或 Google 地圖連結都可以，面積與分區會一起帶入。</span>'
-+'<textarea id="paste'+i+'" placeholder="把易找查／城鄉平台查到的文字貼這裡，或貼座標、地圖連結"></textarea>'
++'<textarea id="paste'+i+'" placeholder="把'+(tc?'158PLUS':'易找查／城鄉平台')+'查到的文字貼這裡，或貼座標、地圖連結"></textarea>'
 +'<div class="convBtns"><button class="main" onclick="applyPaste('+i+')">👉 貼上轉套繪</button>'
 +'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(p.county+p.district+p.section+p.lot+'地號')+'">🏛️ 用地號找位置 ↗</a></div>'
 +'<span class="small">地圖找到你的地後，長按該點複製座標，回來貼上轉套繪。</span><br>'
@@ -504,8 +504,8 @@ return h+'</details>';}
 function renderResult(){const total=selectedTotal();
 result.innerHTML=(isDemo?'<p class="card">📢 這是教學範例，不是你的清單。看懂後改選自己的地再查詢。<button class="govBtn" onclick="clearDemo()">清除範例</button></p>':'')+'<p><b>👉 查詢結果 '+parcels.length+' 筆，已勾選 '+selectedParcels().length+' 筆，加總 '+total.toFixed(2)+' 坪</b></p>'+pickPanel()+parcels.map((p,i)=>
 '<div class="card parcelCard'+((window._lastQueried||[]).includes(i)?' justQueried':'')+'" id="parcel-'+(i+1)+'"><label class="pickRow'+(p.include===false?' off':'')+'"><input type="checkbox" '+(p.include===false?'':'checked')+' onchange="toggleInc('+i+',this.checked)"><span class="pickNum" style="background:'+parcelColor(i)+'">'+(i+1)+'</span><span><b>'+(p.include===false?'僅查詢參考':'納入分析')+'</b>（勾選即加總）</span></label><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'</b><br>'+
-(p.err?'⚠️ '+esc(p.err):'📐 面積 '+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）'+(p.county==='新北市'&&!p.lng?'<br><span class="keyBlue">面積填好了，下一步到下方地圖點你的土地位置，就能套繪標記並填回分區</span>':''):areaGuide(p,i))+'<br>🏷️ 分區：'+esc(p.zone==='待查'?(p.county==='新北市'?'待查，請點下方地圖上的土地位置':'待查，請用下方政府連結查詢'):p.zone))+
-(p.parcelSrc?'<br><span class="small">👉 '+(p.exactArea?'面積已自動帶入，':'')+'來源：'+esc(p.parcelSrc)+'。正式以謄本與分區證明為準。</span>':'')+(p.baseArea&&!p.exactArea?'<br><span class="small">👉 執照基地面積參考約 '+p.baseArea.toLocaleString('zh-TW')+' 平方公尺（'+esc(p.lic)+'，基地可能含其他地號，不是這筆土地面積，不自動加總；這筆面積請用下方🏛️易找查驗證後填回）。</span>':'')+'<p class="small">👉 地價與成交行情在步驟2看，這裡不重複顯示。</p>'+tyZonePanel(p,i)+convertPanel(p,i)+govLinks(p,i)+'</div>').join('');}
+(p.err?'⚠️ '+esc(p.err):'📐 面積 '+(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（'+p.ping.toFixed(2)+' 坪）'+(p.county==='新北市'&&!p.lng?'<br><span class="keyBlue">面積填好了，下一步到下方地圖點你的土地位置，就能套繪標記並填回分區</span>':''):areaGuide(p,i))+'<br>🏷️ 分區：'+esc(p.zone==='待查'?((p.county==='新北市'||p.county==='臺中市')?'待查，請點下方地圖上的土地位置判分區':'待查，請用下方政府連結查詢'):p.zone))+
+(p.parcelSrc?'<br><span class="small">👉 '+(p.exactArea?'面積已自動帶入，':'')+'來源：'+esc(p.parcelSrc)+'。正式以謄本與分區證明為準。</span>':'')+(p.baseArea&&!p.exactArea?'<br><span class="small">👉 執照基地面積參考約 '+p.baseArea.toLocaleString('zh-TW')+' 平方公尺（'+esc(p.lic)+'，基地可能含其他地號，不是這筆土地面積，不自動加總；這筆面積請用下方🏛️易找查驗證後填回）。</span>':'')+'<p class="small">👉 地價與成交行情在步驟2看，這裡不重複顯示。</p>'+tyZonePanel(p,i)+tcZonePanel(p,i)+convertPanel(p,i)+govLinks(p,i)+'</div>').join('');}
 function areaGuide(p,i){if(p.county==='高雄市')return '<div class="areaGuide"><b>📢 高雄面積這樣查：</b>高雄現行公告現值沒有逐地號開放檔，面積不假造。按下方🏛️高雄地政／地籍圖資驗證，查到平方公尺填回自動換坪加總。<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div></div>';if(p.county!=='新北市')return '<span class="small">👉 面積整合查詢中，查到會自動帶入加總；若查無此地號，請用下方🏛️驗證後填回。</span><div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div>';
 return '<div class="areaGuide"><b>📢 新北面積這樣查（一步一步來）：</b><br>① 按下面「🏛️ <span class="key">易找查查面積</span>」，地號先複製進手機，政府頁要<span class="key">長按貼上</span>（見下方圖解）<br>② 在政府頁選行政區、地段，貼上地號，輸入驗證碼查詢<br>③ 看結果的「<span class="key">面積（平方公尺）</span>」那一欄<br>④ <span class="keyBlue">回到這裡填進來</span>，按換坪自動加總<div class="areaRow"><input id="area'+i+'" type="number" step="0.01" placeholder="填平方公尺，例如 2339.97"><button onclick="fillArea('+i+',document.getElementById(\'area'+i+'\').value)">換坪</button></div><span class="small">政府易找查有驗證碼、不能自動抓，所以帶你查一次填回；公告現值、公告地價也在易找查同一頁看得到。</span></div>';}
 function luzGuide(p){return govGuide(p,'zone')+'<details class="luzGuide"><summary>📢 全國分區這樣查（一步一步來）— 點開看</summary>① 按下面「🏛️ <span class="key">全國土地使用分區查詢</span>」，地號先複製進手機，政府頁要<span class="key">長按貼上</span><br>② 進入後先看使用規範、按同意，再選用地號查詢<br>③ 依序選'+esc(p.county)+'、'+esc(p.district)+'、'+esc(p.section)+'，填地號 '+esc(p.lot)+' 按查詢定位<br>④ 點地圖上定位到的土地，看<span class="key">計畫區名稱與使用分區</span>，截圖或記下<span class="keyBlue">分區名稱回來對照</span></details><button class="govBtn" onclick="copyOpen(\''+esc(pTitle(p))+'\',\'https://luz.nlma.gov.tw/web/\')">🏛️ 全國土地使用分區查詢（點開照圖解操作）↗</button><span class="small">內政部國土管理署城鄉發展分署全國系統，都市計畫、非都市土地都可查；資料僅供參考，正式以分區證明為準。</span>';}
@@ -522,17 +522,18 @@ h+='<br><a class="govBtn" target="_blank" rel="noopener" href="https://easymap.m
 h+=luzGuide(p);if(i!=null)h+='</div>';return h;}
 function copyOpen(txt,url){let ok=false;try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand('copy');ta.remove();}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});alert((ok?'已複製：':'請手動複製：')+txt);window.open(url,'_blank');}
 function mapGroups(){const gs=[],seen={};parcels.forEach((p,i)=>{const k=p.county+'|'+p.district;if(!seen[k]){seen[k]={county:p.county,district:p.district,list:[]};gs.push(seen[k]);}seen[k].list.push({p,i});});return gs;}
-function renderMaps(){const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市');if(!gs.length)return;
+function renderMaps(){const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市'||g.county==='臺中市');if(!gs.length)return;
 window._ntPrev={};Object.values(window._ntMaps||{}).forEach(st=>{window._ntPrev[st.group.county+'|'+st.district]={view:st.view,layer:st.layer,tiles:st.tiles};});
-window._tpMaps={};window._ntMaps={};
+window._tcPrev={};Object.values(window._tcMaps||{}).forEach(st=>{window._tcPrev[st.district]={view:st.view,layer:st.layer,showZone:st.showZone,feats:st.feats,lastHit:st.lastHit};});
+window._tpMaps={};window._ntMaps={};window._tcMaps={};
 const note=gs.length>1?'<p class="small">📢 <b>不同區域無法同圖套繪，已分開套繪</b>：下面每一張圖只標該縣市該行政區的土地，不會把不同區域混在同一張圖上；編號仍與上方查詢清單對照。</p>':'';
-mapArea.innerHTML=note+gs.map((g,gi)=>{const gid='g'+gi;return g.list.some(x=>x.p.rings)?renderTaipeiMap(g,gid):renderNtpcMap(g,gid);}).join('');
-gs.forEach((g,gi)=>{const gid='g'+gi;if(window._tpMaps[gid])tpMap(gid,'urban',document.querySelector('#mapBox-'+gid+' .mapTabs button'));if(window._ntMaps[gid])drawNtpc(gid);});}
+mapArea.innerHTML=note+gs.map((g,gi)=>{const gid='g'+gi;return g.list.some(x=>x.p.rings)?renderTaipeiMap(g,gid):(g.county==='臺中市'?renderTcMap(g,gid):renderNtpcMap(g,gid));}).join('');
+gs.forEach((g,gi)=>{const gid='g'+gi;if(window._tpMaps[gid])tpMap(gid,'urban',document.querySelector('#mapBox-'+gid+' .mapTabs button'));if(window._ntMaps[gid])drawNtpc(gid);if(window._tcMaps[gid])drawTc(gid);});}
 function refreshSelection(){renderResult();renderCond();renderMaps();}
 function toggleInc(i,v){parcels[i].include=v;refreshSelection();}
 function setAllInc(v){parcels.forEach(p=>p.include=v);refreshSelection();}
 function fillArea(i,v){const a=parseFloat(v);if(!a||a<=0){alert('請填正確的面積平方公尺，再按換坪');return;}parcels[i].areaSqm=a;parcels[i].ping=a*0.3025;parcels[i].manualArea=true;renderResult();renderCond();renderMaps();
-const p=parcels[i];setTimeout(()=>{if(p.county==='新北市'&&!p.lng){const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市');const gi=gs.findIndex(g=>g.county===p.county&&g.district===p.district);const el=document.getElementById('mapBox-g'+gi)||document.getElementById('mapArea');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}else{const el=document.getElementById('parcel-'+(i+1));if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}},80);}
+const p=parcels[i];setTimeout(()=>{if(p.county==='新北市'&&!p.lng){const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings)||g.county==='新北市'||g.county==='臺中市');const gi=gs.findIndex(g=>g.county===p.county&&g.district===p.district);const el=document.getElementById('mapBox-g'+gi)||document.getElementById('mapArea');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}else{const el=document.getElementById('parcel-'+(i+1));if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}},80);}
 const PARCEL_COLORS=['#e60023','#0066ff','#00a651','#ff7a00','#8e44ad','#00a8a8','#d81b60','#6d4c00','#3949ab','#00897b'];
 function parcelColor(i){return PARCEL_COLORS[i%PARCEL_COLORS.length];}
 function parcelLegend(list){return '<div class="ntLegend">'+list.map(x=>'<span><i style="background:'+parcelColor(x.i)+';border-radius:50%;color:#fff;text-align:center;font-style:normal;font-weight:900;line-height:14px">'+(x.i+1)+'</i>'+esc(x.p.district+x.p.section+(x.p.sub&&x.p.sub!=='無小段'?x.p.sub:'')+x.p.lot+'地號')+(x.p.err?'（查無）':(x.p.include===false?'（僅查詢）':'（納入）'))+'</span>').join('')+'</div>';}
@@ -578,7 +579,8 @@ return '<div class="mapBox" id="mapBox-'+gid+'"><b>👉 新北市'+esc(d)+'三�
 '<div id="ntZoneResult-'+gid+'" class="ntZoneResult">'+(mp&&mp.zone&&mp.zone!=='待查'?'🏷️ 使用分區：<b>'+esc(mp.zone)+'</b>（已自動定位你的地，不用自己點）':'📢 已放大到'+esc(d)+'附近，拖曳找你的地，點下去就顯示分區')+'</div>'+
 ntLegend()+
 '<div class="mapCtl"><button onclick="ntZoom(\''+gid+'\',1)">＋ 放大</button><button onclick="ntZoom(\''+gid+'\',-1)">－ 縮小</button><button onclick="ntRecenter(\''+gid+'\')">📍 回中心</button></div><p class="small" id="ntDrawStatus-'+gid+'"></p><div class="drawCtl" id="ntDrawCtl-'+gid+'"><button class="main" onclick="ntDrawFinish(\''+gid+'\')">✅ 完成描繪</button><button onclick="ntDrawUndo(\''+gid+'\')">↩️ 復原一點</button><button onclick="ntDrawCancel(\''+gid+'\')">取消</button></div><canvas id="ntCanvas-'+gid+'" width="700" height="500"></canvas><p class="small">📢 這張圖只標新北市'+esc(d)+'的土地。手指拖曳移動、雙指或按鈕放大縮小；顏色是使用分區（看上方圖例），深色線是分區邊界。點你的地，標記會出現並填回本區待定位的那一筆。正式以分區證明為準。</p></div>';}
-function ntState(gid){if(!gid)gid=Object.keys(window._ntMaps||{})[0];return gid?window._ntMaps[gid]:null;}
+function ntState(gid){if(!gid)gid=Object.keys(window._ntMaps||{})[0]||Object.keys(window._tcMaps||{})[0];return gid?((window._ntMaps||{})[gid]||(window._tcMaps||{})[gid]):null;}
+function redrawMap(gid){if((window._tcMaps||{})[gid])drawTc(gid);else drawNtpc(gid);}
 function ntZoom(gid,d){const st=ntState(gid);if(!st)return;st.view.z=Math.min(17,Math.max(13,st.view.z+d));drawNtpc(gid);}
 function ntRecenter(gid){const st=ntState(gid);if(!st)return;const m=st.view.marker;if(m){st.view.lng=m[0];st.view.lat=m[1];st.view.z=16;}else{st.view.lng=st.center[0];st.view.lat=st.center[1];st.view.z=15;}drawNtpc(gid);}
 function ntTab(gid,k,btn){const st=ntState(gid);if(!st)return;document.querySelectorAll('#mapBox-'+gid+' .mapTabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');st.layer=k;drawNtpc(gid);}
@@ -662,6 +664,102 @@ finish(NTPC_ZONE_NAMES[d[0]+d[1]*256]||'查無分區');};img.src='data:image/png
 if(st.layer!=='urban'||!st.tiles[stx+'_'+sty]){
 fetch('ntpc-zone/'+sz+'_'+Math.floor(stx/10)+'.json').then(r=>r.json()).then(j=>{Object.assign(st.tiles,j);lookup();}).catch(()=>alert('分區圖磚載入失敗，請用🏛️城鄉平台驗證'));
 }else lookup();};}
+
+/* ===== 臺中點選判分區👉（都發局114年都計GIS，依行政區切檔按需載入） ===== */
+const TC_CENTER={'中區':[120.68051,24.14187],'北區':[120.67891,24.15881],'北屯區':[120.69548,24.17899],'南區':[120.66776,24.12507],'南屯區':[120.63296,24.14230],'后里區':[120.71604,24.30787],'和平區':[121.01248,24.20831],'外埔區':[120.65435,24.33120],'大安區':[120.58778,24.34603],'大甲區':[120.63098,24.35362],'大肚區':[120.54822,24.14878],'大里區':[120.69086,24.10132],'大雅區':[120.64955,24.22476],'太平區':[120.71652,24.13756],'新社區':[120.80850,24.24353],'東勢區':[120.83120,24.25253],'東區':[120.69523,24.13816],'梧棲區':[120.54034,24.25073],'沙鹿區':[120.56869,24.22398],'清水區':[120.55637,24.27362],'潭子區':[120.70331,24.21145],'烏日區':[120.62895,24.10672],'石岡區':[120.77902,24.27509],'神岡區':[120.68048,24.25492],'西區':[120.66473,24.14271],'西屯區':[120.63847,24.17741],'豐原區':[120.72182,24.25111],'霧峰區':[120.69836,24.06250],'龍井區':[120.54195,24.19670]};
+const _tcCache={};
+async function tcLoad(dist){if(_tcCache[dist])return _tcCache[dist];const j=await(await fetch('data/tc-zone-'+encodeURIComponent(dist)+'.json')).json();_tcCache[dist]=j.features||[];return _tcCache[dist];}
+function tcPip(lng,lat,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if((yi>lat)!==(yj>lat)&&lng<(xj-xi)*(lat-yi)/(yj-yi)+xi)inside=!inside;}return inside;}
+function tcHit(feats,lng,lat){for(const f of feats){const bb=f.bb;if(lng<bb[0]||lng>bb[2]||lat<bb[1]||lat>bb[3])continue;let n=0;for(const r of f.r)if(tcPip(lng,lat,r))n++;if(n%2===1)return f;}return null;}
+function tcVal(v){return (v===undefined||v===null||v==='')?'未載':v+'%';}
+function tcZoneHtml(f){if(!f)return '📢 點位不在臺中都市計畫圖資範圍內（可能是<b>非都市土地</b>或圖資未涵蓋），不假造分區。請用🏛️全國土地使用分區查詢（LUZ）或🏛️158PLUS驗證。';
+return '<span class="ntChip" style="background:'+ntCat(f.z)[1]+'"></span>🏷️ 使用分區：<b>'+esc(f.z)+'</b>'+(f.d?'（'+esc(f.d)+'）':'')+'<br>建蔽率 <b>'+tcVal(f.b)+'</b>｜容積率 <b>'+tcVal(f.f)+'</b>｜上限容積 <b>'+tcVal(f.cap)+'</b>'+(f.plan?'<br><span class="small">都市計畫區：'+esc(f.plan)+(f.sub?'｜細部計畫：'+esc(f.sub):'')+(f.note?'｜備註：'+esc(f.note):'')+'</span>':'');}
+const TC_DISCLAIMER='👉 點位分區供初步判斷（臺中市都發局114年都市計畫圖GIS），正式認定以🏛️158PLUS／分區證明為準；地號定位仍走🏛️158PLUS，平台不假造宗地輪廓。';
+function tcZonePanel(p,i){if(p.err||p.county!=='臺中市')return '';
+if(p.tcZone)return '<div class="small" style="background:#eef6f3;border:2px solid #0b6b5f;border-radius:10px;padding:10px 12px;margin-top:8px">👉 <b>點選判分區</b>：'+tcZoneHtml(p.tcZone)+'<br><span class="small">'+TC_DISCLAIMER+'</span></div>';
+if(p.tcMiss)return '<div class="small" style="background:#fff8e1;border:2px solid #b8912a;border-radius:10px;padding:10px 12px;margin-top:8px">'+tcZoneHtml(null)+'</div>';
+return '<p class="small">👉 臺中已整合點選判分區：到下方地圖<b>點你的土地位置</b>，或貼座標／GPS／描邊界，就自動判使用分區與建蔽容積。'+TC_DISCLAIMER+'</p>';}
+async function tcZoneAt(i,lng,lat){const p=parcels[i];if(!p||p.county!=='臺中市')return;
+try{const feats=await tcLoad(p.district);const f=tcHit(feats,lng,lat);
+if(f){p.zone=f.z;p.tcZone=f;p.tcMiss=false;}else{p.tcZone=null;p.tcMiss=true;if(p.zone!=='待查'&&!p.zoneFilled)p.zone='待查';}
+renderResult();renderCond();
+const gid=ntGidOf(i);const zr=gid&&document.getElementById('tcZoneResult-'+gid);
+if(zr)zr.innerHTML=tcZoneHtml(f)+(f?'<br><span class="small">（已填回第'+(i+1)+'筆 '+esc(p.district+p.section+p.lot+'地號')+'）'+TC_DISCLAIMER+'</span>':'');
+if(gid&&window._tcMaps[gid]){window._tcMaps[gid].lastHit=f;drawTc(gid);}
+}catch(e){const gid=ntGidOf(i);const zr=gid&&document.getElementById('tcZoneResult-'+gid);if(zr)zr.innerHTML='📢 臺中分區圖資載入失敗，請稍後再點一次，或用🏛️158PLUS驗證。';}}
+function renderTcMap(g,gid){const d=g.district;const mps=g.list.filter(x=>x.p.lng);const mp=mps[0]&&mps[0].p;
+const c=mps.length?[mps.reduce((s,x)=>s+x.p.lng,0)/mps.length,mps.reduce((s,x)=>s+x.p.lat,0)/mps.length]:(TC_CENTER[d]||[120.68,24.15]);
+const pending=g.list.filter(x=>!x.p.lng&&!x.p.err);
+let _z=mps.length?16:14;if(mps.length>1){const sp=Math.max(...mps.map(x=>x.p.lng))-Math.min(...mps.map(x=>x.p.lng)),sp2=Math.max(...mps.map(x=>x.p.lat))-Math.min(...mps.map(x=>x.p.lat));_z=(sp>0.02||sp2>0.015)?14:(sp>0.006||sp2>0.004)?15:17;}
+const prev=(window._tcPrev||{})[d];
+window._tcMaps[gid]={group:g,district:d,center:c,layer:prev?prev.layer:'urban',showZone:prev?prev.showZone:true,feats:prev?prev.feats:null,lastHit:prev?prev.lastHit:(mp&&mp.tcZone?mp.tcZone:null),view:prev?prev.view:{lng:c[0],lat:c[1],z:_z,marker:mp?[mp.lng,mp.lat]:null}};
+const st=window._tcMaps[gid];
+return '<div class="mapBox" id="mapBox-'+gid+'"><b>👉 臺中市'+esc(d)+'三種套繪（本區'+g.list.length+'筆，編號顏色對照）</b>'+parcelLegend(g.list)+'<p class="small" id="ntStatus-'+gid+'">'+ntStatusHtml(g)+'</p>'+
+(pending.length?'<p class="small">📢 '+pending.map(x=>'第'+(x.i+1)+'筆'+esc(x.p.section+x.p.lot+'地號')).join('、')+'<span class="key">地號位置尚未自動查到</span>：臺中政府未開放免費逐地號定位，不假造標記。按下方🏛️<span class="key">158PLUS</span>定位後，拖曳地圖到你的地、<span class="key">點下去就判分區</span>；或貼座標／GPS／描邊界轉套繪。</p>':'')+
+'<div class="mapTabs"><button class="'+(st.layer==='urban'?'on':'')+'" onclick="tcTab(\''+gid+'\',\'urban\',this)">都市計畫分區👉</button><button class="'+(st.layer==='street'?'on':'')+'" onclick="tcTab(\''+gid+'\',\'street\',this)">建物街道</button><button class="'+(st.layer==='sat'?'on':'')+'" onclick="tcTab(\''+gid+'\',\'sat\',this)">衛星地形</button></div>'+
+'<div id="tcZoneResult-'+gid+'" class="ntZoneResult">'+(st.lastHit?tcZoneHtml(st.lastHit):'📢 已放大到'+esc(d)+'附近，拖曳找你的地，<b>點下去就顯示使用分區與建蔽容積</b>')+'</div>'+
+ntLegend()+
+'<div class="mapCtl"><button onclick="tcZoom(\''+gid+'\',1)">＋ 放大</button><button onclick="tcZoom(\''+gid+'\',-1)">－ 縮小</button><button onclick="tcRecenter(\''+gid+'\')">📍 回中心</button><button onclick="tcToggleZone(\''+gid+'\',this)">'+(st.showZone?'🙈 關分區色塊':'👀 開分區色塊')+'</button></div><p class="small" id="ntDrawStatus-'+gid+'"></p><div class="drawCtl" id="ntDrawCtl-'+gid+'"><button class="main" onclick="ntDrawFinish(\''+gid+'\')">✅ 完成描繪</button><button onclick="ntDrawUndo(\''+gid+'\')">↩️ 復原一點</button><button onclick="ntDrawCancel(\''+gid+'\')">取消</button></div><canvas id="tcCanvas-'+gid+'" width="700" height="500"></canvas><p class="small">📢 這張圖只標臺中市'+esc(d)+'的土地。手指拖曳移動、雙指或按鈕放大縮小；顏色是使用分區（看上方圖例），深色線是分區邊界。'+TC_DISCLAIMER+'非都市土地不在此圖內，走🏛️LUZ全國土地使用分區查詢。</p></div>';}
+function tcZoom(gid,dd){const st=window._tcMaps[gid];if(!st)return;st.view.z=Math.min(17,Math.max(12,st.view.z+dd));drawTc(gid);}
+function tcRecenter(gid){const st=window._tcMaps[gid];if(!st)return;const m=st.view.marker;if(m){st.view.lng=m[0];st.view.lat=m[1];st.view.z=16;}else{st.view.lng=st.center[0];st.view.lat=st.center[1];st.view.z=14;}drawTc(gid);}
+function tcTab(gid,k,btn){const st=window._tcMaps[gid];if(!st)return;document.querySelectorAll('#mapBox-'+gid+' .mapTabs button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');st.layer=k;drawTc(gid);}
+function tcToggleZone(gid,btn){const st=window._tcMaps[gid];if(!st)return;st.showZone=!st.showZone;if(btn)btn.textContent=st.showZone?'🙈 關分區色塊':'👀 開分區色塊';drawTc(gid);}
+async function tcClick(gid,lng,lat){const st=window._tcMaps[gid];if(!st)return;st.view.marker=[lng,lat];
+const zr=document.getElementById('tcZoneResult-'+gid);if(zr)zr.innerHTML='👉 判分區中…';
+try{if(!st.feats)st.feats=await tcLoad(st.district);}catch(e){if(zr)zr.innerHTML='📢 臺中分區圖資載入失敗，請稍後再點一次，或用🏛️158PLUS驗證。';drawTc(gid);return;}
+const f=tcHit(st.feats,lng,lat);st.lastHit=f;
+const pend=st.group.list.find(x=>!x.p.err&&!x.p.lng)||st.group.list.find(x=>!x.p.err&&x.p.zone==='待查');
+if(pend){pend.p.lng=lng;pend.p.lat=lat;pend.p.locSrc='用戶點地圖定位（標記與分區同位置）';
+if(f){pend.p.zone=f.z;pend.p.tcZone=f;pend.p.tcMiss=false;}else{pend.p.tcZone=null;pend.p.tcMiss=true;}
+renderResult();renderCond();const stEl=document.getElementById('ntStatus-'+gid);if(stEl)stEl.innerHTML=ntStatusHtml(st.group);}
+if(zr)zr.innerHTML=tcZoneHtml(f)+(f?'<br><span class="small">'+(pend?'（已填回第'+(pend.i+1)+'筆 '+esc(pend.p.district+pend.p.section+pend.p.lot+'地號')+'）':'（本區土地都已定位，只顯示點選位置分區，不覆寫）')+TC_DISCLAIMER+'</span>':'');
+drawTc(gid);}
+async function drawTc(gid){const st=window._tcMaps[gid];if(!st)return;const cv=document.getElementById('tcCanvas-'+gid);if(!cv)return;const ctx=cv.getContext('2d');
+const lng=st.view.lng,lat=st.view.lat,z=st.view.z,n=Math.pow(2,z);
+const cx=(lng+180)/360*n,cy=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;
+const tx0=Math.floor(cx)-1,ty0=Math.floor(cy)-1,ox=(cx-tx0)*256-350,oy=(cy-ty0)*256-250;
+st.tile={z,tx0,ty0,ox,oy};ctx.fillStyle='#eef3f0';ctx.fillRect(0,0,700,500);
+const base=st.layer==='sat'?'PHOTO_MIX':'EMAP';const gen=(st._gen=(st._gen||0)+1);
+const loadImg=src=>new Promise(res=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>res(img);img.onerror=()=>res(null);img.src=src;});
+const jobs=[];for(let dx=0;dx<4;dx++)for(let dy=0;dy<3;dy++)jobs.push(loadImg('https://wmts.nlsc.gov.tw/wmts/'+base+'/default/GoogleMapsCompatible/'+z+'/'+(ty0+dy)+'/'+(tx0+dx)).then(img=>({img,dx,dy})));
+const imgs=await Promise.all(jobs);if(gen!==st._gen)return;
+ctx.fillStyle='#eef3f0';ctx.fillRect(0,0,700,500);
+let loaded=0;imgs.forEach(({img,dx,dy})=>{if(img){loaded++;ctx.drawImage(img,dx*256-ox,dy*256-oy,256,256);}});
+if(!loaded){ctx.fillStyle='#082635';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText('📢 底圖載入失敗，分區色塊仍可點選判讀',350,60);ctx.textAlign='left';}
+const proj=(lo,la)=>{const mx=(lo+180)/360*n,my=(1-Math.log(Math.tan(la*Math.PI/180)+1/Math.cos(la*Math.PI/180))/Math.PI)/2*n;return[(mx-tx0)*256-ox,(my-ty0)*256-oy];};
+if(st.layer==='urban'&&st.showZone){
+if(!st.feats){try{st.feats=await tcLoad(st.district);}catch(e){st.feats=[];const zr=document.getElementById('tcZoneResult-'+gid);if(zr&&!st.lastHit)zr.innerHTML='📢 臺中分區圖資載入失敗，請重新整理或用🏛️158PLUS驗證。';}}
+if(gen!==st._gen)return;
+const tl=proj(st.view.lng,st.view.lat);const degPerPx=360/(256*n);
+const vbb=[st.view.lng-360*degPerPx,st.view.lat-260*degPerPx,st.view.lng+360*degPerPx,st.view.lat+260*degPerPx];
+ctx.save();ctx.lineWidth=1;ctx.strokeStyle='rgba(8,38,53,.55)';
+for(const f of st.feats){const bb=f.bb;if(bb[2]<vbb[0]||bb[0]>vbb[2]||bb[3]<vbb[1]||bb[1]>vbb[3])continue;
+ctx.beginPath();for(const r of f.r){r.forEach((q,k)=>{const pt=proj(q[0],q[1]);k?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]);});ctx.closePath();}
+ctx.globalAlpha=.5;ctx.fillStyle=ntCat(f.z)[1];ctx.fill('evenodd');ctx.globalAlpha=1;ctx.stroke();}
+ctx.restore();}
+/* markers + draw ring */
+const drawOne=(lo,la,i,label)=>{const pt=proj(lo,la);const off=i>=0&&parcels[i]&&parcels[i].include===false;const col=off?'#888888':(i>=0?parcelColor(i):'#e60023');
+ctx.save();ctx.beginPath();ctx.arc(pt[0],pt[1],17,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();
+ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(i>=0?String(i+1):'•',pt[0],pt[1]+7);ctx.textAlign='left';
+ctx.font='bold 22px sans-serif';const w=ctx.measureText(label).width+22;ctx.fillStyle='#082635';ctx.beginPath();ctx.roundRect(pt[0]+22,pt[1]-42,w,38,10);ctx.fill();
+ctx.fillStyle='#fff';ctx.fillText(label,pt[0]+33,pt[1]-15);ctx.restore();};
+const drawRing=(ring,i,close)=>{if(!ring||ring.length<2)return;const col=i>=0&&parcels[i]&&parcels[i].include===false?'#888888':(i>=0?parcelColor(i):'#c2410c');ctx.save();ctx.beginPath();ring.forEach((q,k)=>{const pt=proj(q[0],q[1]);k?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]);});if(close)ctx.closePath();ctx.lineWidth=5;ctx.strokeStyle=col;ctx.stroke();ring.forEach(q=>{const pt=proj(q[0],q[1]);ctx.beginPath();ctx.arc(pt[0],pt[1],7,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=col;ctx.stroke();});ctx.restore();};
+st.group.list.forEach(x=>{if(x.p.drawRing)drawRing(x.p.drawRing,x.i,true);});
+if(st.draw)drawRing(st.draw.pts,st.draw.i,false);
+const located=st.group.list.filter(x=>x.p.lng);
+if(located.length)located.forEach(x=>drawOne(x.p.lng,x.p.lat,x.i,'第'+(x.i+1)+'筆 '+x.p.lot+'地號'+(x.p.include===false?'（僅查詢）':'（納入）')));
+else if(st.view.marker)drawOne(st.view.marker[0],st.view.marker[1],-1,'📍 你的地');
+let drag=null,pinch=0,moved=false;
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,lng:st.view.lng,lat:st.view.lat};moved=false;try{cv.setPointerCapture(e.pointerId);}catch(err){}};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(!moved)return;const scale=360/(256*Math.pow(2,st.view.z))*(700/cv.getBoundingClientRect().width);st.view.lng=drag.lng-dx*scale;st.view.lat=drag.lat+dy*scale*0.8;drawTc(gid);};
+cv.onpointerup=e=>{const wasMoved=moved;drag=null;if(!wasMoved)cv._click(e);};
+cv.ontouchmove=e=>{if(e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch&&Math.abs(d-pinch)>30){tcZoom(gid,d>pinch?1:-1);pinch=d;}else if(!pinch)pinch=d;}};
+cv.ontouchend=()=>{pinch=0;};
+cv._click=e=>{const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*700,py=(e.clientY-r.top)/r.height*500;
+const gx=px+st.tile.ox,gy=py+st.tile.oy,zz=st.tile.z;
+const lo=(st.tile.tx0+gx/256)/Math.pow(2,zz)*360-180,la=Math.atan(Math.sinh(Math.PI*(1-2*(st.tile.ty0+gy/256)/Math.pow(2,zz))))*180/Math.PI;
+if(st.draw){st.draw.pts.push([lo,la]);ntDrawStatus(gid,'✏️ 已描 '+st.draw.pts.length+' 點'+(st.draw.pts.length>=3?'，可以按「完成描繪」，或繼續點轉角':'，至少 3 點再完成'));drawTc(gid);return;}
+tcClick(gid,lo,la);};}
 
 const _idxCache={};
 function lotCode(lot){const a=String(lot).split('-');return String(a[0]||'').padStart(4,'0')+String(a[1]||'0').padStart(4,'0');}
