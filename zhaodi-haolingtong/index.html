@@ -1194,11 +1194,22 @@ renderSaved();restoreCurrentSnapshot();
 <style>
 #fbBtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border:1.5px solid #b8912a;background:rgba(8,38,53,.92);color:#f3d98b;font-size:15px;font-weight:800;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(8,38,53,.3);-webkit-tap-highlight-color:transparent}
 #fbBtn:active{transform:scale(.96)}
-#sysNotice{display:none;margin:10px 12px 0;padding:12px 40px 12px 14px;border:2px solid #d97706;border-radius:14px;background:#fff7e6;color:#7c2d12;font-size:16px;line-height:1.55;position:relative}
-#sysNotice.show{display:block}
-#sysNotice b{color:#b45309}
-#sysNotice .sysX{position:absolute;top:6px;right:8px;width:32px;height:32px;border:none;background:transparent;font-size:18px;font-weight:900;color:#92400e;cursor:pointer}
-#sysNotice .sysFb{margin-top:8px;border:1.5px solid #d97706;background:#fff;color:#92400e;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}
+/* 跑馬燈告示：已知連線狀況常駐輪播，查詢失敗即時插最前；可關閉、不擋查詢欄與蓋台 */
+#sysNotice{display:none;align-items:center;gap:6px;margin:0;padding:5px 8px;border-bottom:2px solid #d97706;background:#fff7e6;color:#7c2d12;font-size:14px;line-height:1.45;position:relative;max-width:100%;overflow:hidden}
+#sysNotice.show{display:flex}
+#sysNotice .sysLabel{flex:0 0 auto;font-weight:900;color:#b45309;white-space:nowrap}
+#sysNotice .sysViewport{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+#sysNotice .sysTrack{display:inline-flex;white-space:nowrap;will-change:transform;animation:sysTicker var(--ticker-duration,36s) linear infinite}
+#sysNotice.paused .sysTrack,#sysNotice:hover .sysTrack,#sysNotice:focus-within .sysTrack{animation-play-state:paused}
+#sysNotice .sysItem{display:inline-block;padding-right:42px;white-space:nowrap}
+#sysNotice .sysItem b{color:#b45309}
+#sysNotice .sysItem.fail{font-weight:800}
+@keyframes sysTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#sysNotice .sysPause,#sysNotice .sysX{flex:0 0 auto;width:30px;height:30px;border:none;border-radius:50%;background:transparent;font-size:15px;font-weight:900;color:#92400e;cursor:pointer;padding:0}
+#sysNotice .sysFb{flex:0 0 auto;border:1.5px solid #d97706;background:#fff;color:#92400e;font-weight:800;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:13px;white-space:nowrap}
+#sysNotice .sysSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:420px){#sysNotice{font-size:13px;padding:4px 6px;gap:4px}#sysNotice .sysFb{padding:3px 8px;font-size:12px}#sysNotice .sysPause,#sysNotice .sysX{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){#sysNotice .sysTrack{animation:none;flex-wrap:wrap;white-space:normal}#sysNotice .sysItem{white-space:normal;padding-right:14px}#sysNotice .sysViewport{-webkit-mask-image:none;mask-image:none}}
 #fbOverlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(4,24,34,.62);align-items:flex-end;justify-content:center}
 #fbOverlay.show{display:flex}
 #fbCard{background:#fff;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));color:#12262f}
@@ -1246,25 +1257,48 @@ renderSaved();restoreCurrentSnapshot();
 </div>
 <script>
 (function(){
-/* 系統維修公告：連結系統維修或無法使用時，在這裡加一筆，客戶一開頁面就看得到。
-例：{system:'新北市城鄉資訊平台',msg:'政府系統維修中，分區查詢暫時無法使用，預計明日恢復。',until:'2026-12-22'} */
-var SYSTEM_NOTICES=[];
-var noticeEl=document.createElement('div');noticeEl.id='sysNotice';noticeEl.setAttribute('role','alert');
+/* 系統跑馬燈告示：已知狀況在這裡維護（恢復後刪該筆或加 until 日期），客戶一開頁面就看得到。
+   查詢當下連線失敗會即時插到最前面；文字小白人話，明標確認日期，不假裝即時監測。 */
+var SYSTEM_NOTICES=[
+ {system:'高雄',msg:'政府分區服務還沒恢復，面積／分區可能還不能確定，請用🏛️政府查詢核對後填回（2026-12-24 確認）'},
+ {system:'臺南',msg:'政府地籍圖引用簽章接不穩，套繪界線先用截圖參照，查詢與截圖首選照常（2026-12-24 確認）'},
+ {system:'桃園',msg:'都市分區名稱還沒查到，輪廓與面積照常查，查到分區填回來就會補上，不能用顏色猜（2026-12-24 確認）'},
+ {system:'政府服務',msg:'若政府系統異常，查詢會明說連不上、不是查不到這筆土地，請稍後再查一次'}
+];
+var noticeEl=document.createElement('div');noticeEl.id='sysNotice';noticeEl.setAttribute('role','status');noticeEl.setAttribute('aria-label','系統連線狀況告示');
 var header=document.querySelector('header');
-if(header)header.insertAdjacentHTML('afterend',''); /* placeholder no-op */
 if(header&&header.parentNode)header.parentNode.insertBefore(noticeEl,header.nextSibling);
 function escFb(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-window.showSystemNotice=function(title,msg,kind){noticeEl.dataset.kind=kind||'info';
-noticeEl.innerHTML='<button class="sysX" type="button" aria-label="關閉公告">✕</button><b>🔧 '+escFb(title)+'</b><br>'+escFb(msg)+'<br><button class="sysFb" type="button">💬 回報你遇到的問題</button>';
-noticeEl.classList.add('show');
-noticeEl.querySelector('.sysX').onclick=function(){noticeEl.classList.remove('show');noticeEl.dataset.kind='';};
-window.clearFailNotice=function(){if(noticeEl.dataset.kind==='fail'){noticeEl.classList.remove('show');noticeEl.dataset.kind='';}};
-noticeEl.querySelector('.sysFb').onclick=function(){openFb();};
+var dynamicNotice=null,tickerDismissed=false;
+try{tickerDismissed=sessionStorage.getItem('zhaodi-ticker-dismissed')==='1';}catch(e){}
+function tickerItems(){
+ var today=new Date().toISOString().slice(0,10);
+ var items=SYSTEM_NOTICES.filter(function(n){return!n.until||n.until>=today;}).map(function(n){return{title:n.system,msg:n.msg,kind:'known'};});
+ if(dynamicNotice)items.unshift(dynamicNotice);
+ return items;
+}
+function renderTicker(){
+ var items=tickerItems();
+ if(!items.length||(tickerDismissed&&!dynamicNotice)){noticeEl.classList.remove('show');noticeEl.innerHTML='';return;}
+ var one=items.map(function(n){return '<span class="sysItem'+(n.kind==='fail'?' fail':'')+'"><b>'+escFb(n.title)+'：</b>'+escFb(n.msg)+'</span>';}).join('');
+ var sr=items.map(function(n){return n.title+'：'+n.msg;}).join('；');
+ noticeEl.innerHTML='<span class="sysLabel">📢 狀況</span><div class="sysViewport"><div class="sysTrack" aria-hidden="true">'+one+one+'</div></div><span class="sysSr">'+escFb(sr)+'</span><button class="sysPause" type="button" aria-label="暫停或繼續跑馬燈">⏸</button><button class="sysFb" type="button">💬 回報</button><button class="sysX" type="button" aria-label="關閉告示">✕</button>';
+ noticeEl.classList.add('show');
+ var chars=items.reduce(function(a,n){return a+n.title.length+n.msg.length+8;},0);
+ noticeEl.style.setProperty('--ticker-duration',Math.max(24,Math.min(90,chars*0.42))+'s');
+ noticeEl.querySelector('.sysX').onclick=function(){tickerDismissed=true;dynamicNotice=null;try{sessionStorage.setItem('zhaodi-ticker-dismissed','1');}catch(e){}renderTicker();};
+ noticeEl.querySelector('.sysPause').onclick=function(){var p=noticeEl.classList.toggle('paused');this.textContent=p?'▶':'⏸';};
+ noticeEl.querySelector('.sysFb').onclick=function(){openFb();};
+}
+window.showSystemNotice=function(title,msg,kind){
+ dynamicNotice={title:title,msg:msg,kind:kind||'info'};
+ noticeEl.dataset.kind=kind||'info';
+ renderTicker();
 };
-var today=new Date().toISOString().slice(0,10);
-var active=SYSTEM_NOTICES.filter(function(n){return!n.until||n.until>=today;});
-if(active.length)showSystemNotice('系統公告：'+active.map(function(n){return n.system;}).join('、'),
-active.map(function(n){return n.msg;}).join(' ')+' 這不是你操作錯誤，請稍後再試；其他查詢功能照常使用。');
+window.clearFailNotice=function(){
+ if(dynamicNotice&&dynamicNotice.kind==='fail'){dynamicNotice=null;noticeEl.dataset.kind='';renderTicker();}
+};
+renderTicker();
 /* 離線提示 */
 function offlineNotice(){showSystemNotice('目前沒有網路連線','查詢需要連上政府系統，請確認網路恢復後再查一次。已查到的資料還在畫面上，不會消失。','fail');}
 window.addEventListener('online',function(){if(window.clearFailNotice)window.clearFailNotice();});
