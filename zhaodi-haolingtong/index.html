@@ -1096,7 +1096,7 @@ let REPORT_CSS='*{box-sizing:border-box}body{font-family:"PingFang TC","Microsof
 '.cover:before{content:"";position:absolute;inset:auto -40px -70px auto;width:260px;height:260px;border:2px solid rgba(232,201,106,.35);border-radius:50%;box-shadow:0 0 0 34px rgba(232,201,106,.08),0 0 0 72px rgba(232,201,106,.05)}'+
 '.cover h1{font-size:38px;letter-spacing:.04em;position:relative;z-index:1}.cover .slogan{position:relative;z-index:1}.cover .meta{position:relative;z-index:1;background:rgba(255,255,255,.12)}'+
 '.badgeRow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;position:relative;z-index:1}.badgeRow .badge{margin:0}.badge.test{background:#fff;color:var(--z-deep);border:2px dashed var(--z-gold)}'+
-'.coverMetaGrid{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin-top:12px;text-align:left}.coverMetaGrid dt{font-weight:900;color:var(--z-gold2);white-space:nowrap}.coverMetaGrid dd{margin:0;overflow-wrap:anywhere}'+
+'.coverMetaGrid{display:grid;grid-template-columns:124px minmax(0,1fr);gap:6px 12px;margin-top:12px;text-align:left}.coverMetaGrid dt{font-weight:900;color:var(--z-gold2);overflow-wrap:anywhere}.coverMetaGrid dd{min-width:0}.coverMetaGrid dd{margin:0;overflow-wrap:anywhere}'+
 '.tocPage{background:linear-gradient(165deg,var(--z-deep),var(--z-primary) 62%,var(--z-mid));color:#fff;border:3px solid var(--z-gold);border-radius:18px;padding:26px 24px;margin:14px 0;box-shadow:0 10px 26px rgba(8,38,53,.22)}'+
 '.tocPage .tocTitle{color:var(--z-gold2);font-size:23px;font-weight:900;margin:10px 0 16px}.tocList{list-style:none;margin:0;padding:0;counter-reset:toc}.tocList li{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px dashed rgba(232,201,106,.45);font-size:18px;font-weight:700}.tocList li:last-child{border-bottom:0}'+
 '.tocNo{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#b8912a);color:#082635;font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:16px}.tocNote{color:#d7ece7;margin-top:16px}'+
@@ -1110,12 +1110,12 @@ let REPORT_CSS='*{box-sizing:border-box}body{font-family:"PingFang TC","Microsof
 '.backCover{background:linear-gradient(160deg,var(--z-deep),var(--z-primary) 60%,var(--z-mid))!important;border-top:8px solid var(--z-gold)!important;align-items:center}.backCover .zLogo{width:88px;height:88px}.backCover .brand{margin-top:16px}'+
 '.lineBox{background:rgba(255,255,255,.12);border:1.5px solid rgba(232,201,106,.7);border-radius:16px;padding:16px 20px;margin:18px 0;max-width:520px}.lineBox a{color:var(--z-gold2);font-weight:900;font-size:20px;text-decoration:none;overflow-wrap:anywhere}'+
 '.disclaimer{font-size:14px;color:#cfe0da;max-width:560px}'+
-'@media (max-width:480px){.zLogo{width:52px;height:52px}.zWord{font-size:20px}.cover h1{font-size:32px}.coverMetaGrid{grid-template-columns:78px 1fr}.tocPage{padding:20px 16px}.tocList li{font-size:16px}.rpHead .rhBrand{letter-spacing:.06em;font-size:14px}.rpHead .rhChap{font-size:12px}.backCover .zLogo{width:72px;height:72px}}'+
+'@media (max-width:480px){.zLogo{width:52px;height:52px}.zWord{font-size:20px}.cover h1{font-size:32px}.coverMetaGrid{grid-template-columns:minmax(0,1fr);gap:2px}.coverMetaGrid dt{margin-top:8px}.coverMetaGrid dd{margin:0 0 4px}.tocPage{padding:20px 16px}.tocList li{font-size:16px}.rpHead .rhBrand{letter-spacing:.06em;font-size:14px}.rpHead .rhChap{font-size:12px}.backCover .zLogo{width:72px;height:72px}}'+
 
 /* A4直式為主＋三種套繪A3橫式一頁並列＋左側裝訂（2026-12-26 使用者定調） */
 'body{max-width:1180px}.rpBook{width:100%}.rpPage{max-width:820px;margin-left:auto;margin-right:auto;padding-left:44px;page:a4port}' +
 '.rpPage:before{content:"";position:absolute;left:14px;top:0;bottom:0;border-left:2px dashed rgba(184,145,42,.55);z-index:2;pointer-events:none}' +
-'.rpPage:after{content:"裝訂處";position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;color:#8a6d14;font-weight:900;z-index:2;pointer-events:none}' +
+'.rpPage:after{content:"裝訂處";position:absolute;left:2px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;color:#8a6d14;font-weight:900;z-index:2;pointer-events:none}' +
 '.rpPage>.cover,.rpPage>.backCover{margin-left:-44px;padding-left:52px}.rpHead,.rpFoot{padding-left:8px}' +
 '.rpSpec{display:inline-block;background:var(--z-soft);color:var(--z-primary);border:1.5px solid var(--z-gold);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:900;white-space:nowrap}' +
 '.rpPage.rpA3{max-width:1180px;page:a3land}.a3Scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}.a3Inner{min-width:920px}' +
