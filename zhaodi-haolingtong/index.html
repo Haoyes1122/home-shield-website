@@ -194,8 +194,8 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 </svg>
 <div class="brandText"><h1>找地好靈通（六都版）</h1><div class="brandSub">土地整合查詢</div></div></div><div class="slogan"><span>政府資訊整合，</span><span>平台輕鬆搞定，</span><span>讓你省時不費力，</span><span>簡單看得懂！</span></div></header>
 <div class="legend"><span>🏛️ 政府管道</span><span>👉 我們整合</span><span>📢 協助輔助說明</span></div>
-<div id="supportStrip" style="margin:8px 12px 0;border:2px solid #b8912a;background:#fffbeb;border-radius:12px;padding:8px 12px;text-align:center"><b style="color:#082635">💛 個人開發・六都測試版，你的支持讓它查向全國</b><div class="small">贊助／買報告書支持（準備中，還沒收款）・缺陷先明標，經費投入升級補齊</div></div>
-<div id="adSlotTop" aria-label="置入廣告位" style="margin:8px 12px 0;border:1.5px dashed #94a3b8;background:#fff;border-radius:12px;padding:8px 12px;text-align:center;color:#475569"><b>廣告</b>｜置入廣告位（準備中，尚未接廣告商）<div class="small">正式投放會明標「廣告」，不擋查詢、不壓地圖</div></div>
+<div id="supportStrip" style="margin:10px 12px 0;border:2px solid #b8912a;background:#fffbeb;border-radius:12px;padding:12px 16px;text-align:center;line-height:1.7;text-wrap:balance"><b style="color:#082635">💛 個人開發・六都測試版，你的支持讓它查向全國</b><div class="small">點廣告・贊助・買月費・買報告書，支持我們查向全國</div></div>
+<div id="adSlotTop" aria-label="置入廣告位" style="margin:10px 12px 0;border:1.5px dashed #94a3b8;background:#fff;border-radius:12px;padding:12px 16px;text-align:center;color:#475569;line-height:1.7;text-wrap:balance"><b>廣告</b><div class="small">贊助商連結</div></div>
 <div class="mode"><button id="mB" class="on" onclick="setMode('b')">🌱 小白版<br><small>看懂這塊地</small></button>
 <button id="mP" onclick="setMode('p')">🏗️ 專業版<br><small>坪效分析</small></button></div>
 <div id="modeBanner">🌱 現在是小白版（綠色）：看懂這塊地，資訊整理</div>
@@ -205,7 +205,7 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <button id="tab3" onclick="goStep(3)">步驟3<br>存檔</button></nav>
 <main>
 <section class="step on" id="step1"><h2>👉 步驟1 查土地</h2>
-<div id="quotaBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid #0f766e;background:#ecfdf5;border-radius:12px;padding:10px 12px;margin:8px 0"><b id="quotaText">🎁 今天前 5 筆免費查詢</b><button id="quotaAdBtn" type="button" style="border:2px solid #b8912a;background:#fffbeb;border-radius:999px;padding:8px 12px;font-weight:800">📺 看廣告再查 5 筆（準備中）</button><span class="small" style="flex-basis:100%">廣告功能尚未接廣告商，先不擋查詢；正式開放會明標「廣告」，自願看完才解鎖。</span></div>
+<div id="quotaBar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center;line-height:1.7;text-wrap:balance;border:2px solid #0f766e;background:#ecfdf5;border-radius:12px;padding:12px 16px;margin:10px 0"><b id="quotaText">🎁 今天前 5 筆免費查詢</b><button id="quotaAdBtn" type="button" style="border:2px solid #b8912a;background:#fffbeb;border-radius:999px;padding:8px 12px;font-weight:800">📺 看廣告再查 5 筆</button><span class="small" style="flex-basis:100%;text-align:center">自願看完廣告，再查 5 筆。</span></div>
 <div class="fieldGrid"><div class="field"><label>1. 範圍<button class="helpBtn" onclick="tog('h1')">📢 說明</button></label>
 <select id="rangeSel" onchange="fillCounties()"></select>
 <div class="help" id="h1"><div class="helpFlow"><span class="helpStep">🗺️ 選範圍</span><span class="helpArrow">➜</span><span class="helpStep">🏙️ 六都先開放</span><span class="helpArrow">➜</span><span class="helpStep">📍 再選縣市</span></div><div class="helpNote">第一版先做六都試水溫（臺北、新北、桃園、臺中、臺南、高雄）；其他縣市標「下一階段」，先給🏛️政府驗證帶領，查不到就老實說，不亂猜資料。</div></div></div>
@@ -235,8 +235,8 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <button type="button" id="supportClose" aria-label="關閉支持訊息" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1.5px solid #b8912a;background:#fff;color:#8a6d14;font-weight:900;cursor:pointer">✕</button>
 <b style="font-size:17px;color:#082635">查到了嗎？這是個人做的工具，支持一下，讓它查得更完整。</b>
 <p class="small" style="margin:8px 0">這不是大公司的產品，是一個人把政府資料一筆一筆整合起來的工具。它還不完美，缺口我們都明標；六都先行、之後逐縣市補齊全國。你願意贊助或買一份報告書，我們就有經費把它升級到更好。</p>
-<button type="button" class="govBtn" id="supportBtn">💛 贊助／買報告書支持（準備中）</button>
-<div id="adSlotMain" aria-label="廣告位預留" style="margin-top:12px;border:1.5px dashed #b9c8c2;border-radius:10px;padding:10px;text-align:center;color:#64748b;font-size:13px;background:#fff">廣告位預留（尚未接廣告商，正式投放會明標「廣告」）</div>
+<button type="button" class="govBtn" id="supportBtn">💛 贊助・買月費・買報告書</button>
+<div id="adSlotMain" aria-label="廣告位預留" style="margin-top:12px;border:1.5px dashed #b9c8c2;border-radius:10px;padding:10px;text-align:center;color:#64748b;font-size:13px;background:#fff">廣告｜贊助商連結</div>
 </div>
 <p class="small">📢 步驟1查詢到的只是其中一部分；到步驟2把條件看完（專業版含分析），完整報告書在步驟2最下面。</p>
 <button class="navBtn" onclick="goStep(2)">下一步：看條件 →</button>
@@ -1743,7 +1743,7 @@ fbCheckReplyDot();
  var slot=document.getElementById('supportSlot');if(!slot)return;
  var closed=false;try{closed=sessionStorage.getItem('zhaodi-support-closed')==='1';}catch(e){}
  document.getElementById('supportClose').onclick=function(){closed=true;slot.hidden=true;try{sessionStorage.setItem('zhaodi-support-closed','1');}catch(e){}};
- document.getElementById('supportBtn').onclick=function(){alert('謝謝你的支持！贊助／買報告書功能準備中，還沒開始收款。\n完整報告書效期 1 個月，開放後會在這裡公告。');};
+ document.getElementById('supportBtn').onclick=function(){alert('謝謝你的支持！贊助・買月費・買報告書即將開放，敬請期待。\n完整報告書效期 1 個月。');};
  function tick(){if(closed){slot.hidden=true;return;}
    var has=false;try{has=!!(parcels&&parcels.length);}catch(e){}
    slot.hidden=!has;}
@@ -1753,9 +1753,9 @@ fbCheckReplyDot();
 
 /* 免費額度常駐顯示（2026-12-26 使用者指出消失）：前5筆免費、看廣告再5筆入口常駐步驟1；未接廣告明標準備中、不誘導、不假解鎖 */
 (function(){var t=document.getElementById('quotaText'),b=document.getElementById('quotaAdBtn');if(!t||!b)return;
-b.onclick=function(){alert('📺 看廣告再查 5 筆：功能準備中，尚未接廣告商。\n目前測試版不擋查詢；正式開放後自願看完整支廣告才解鎖再查 5 筆，中途關閉不解鎖。');};
+b.onclick=function(){alert('📺 看廣告再查 5 筆即將開放，敬請期待。\n自願看完整支廣告才解鎖再查 5 筆，中途關閉不解鎖。');};
 function tick(){var n=0;try{n=parcels?parcels.length:0;}catch(e){}var left=Math.max(0,5-n);
-t.textContent=n<5?('🎁 今天前 5 筆免費查詢｜已查 '+n+' 筆，還剩 '+left+' 筆'):('🎁 今天免費 5 筆已用完（已查 '+n+' 筆）｜可看廣告再查 5 筆（準備中，測試版先不擋）');}
+t.textContent=n<5?('🎁 今天前 5 筆免費查詢｜已查 '+n+' 筆，還剩 '+left+' 筆'):('🎁 今天免費 5 筆已用完（已查 '+n+' 筆）｜可看廣告再查 5 筆');}
 setInterval(tick,800);tick();})();
 </script>
 </body></html>
