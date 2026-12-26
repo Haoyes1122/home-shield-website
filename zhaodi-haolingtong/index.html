@@ -228,6 +228,13 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <button class="govBtn" onclick="demo()">▶ 教學示範：士林三玉段五小段276</button></p>
 <div id="result"></div>
 <div id="mapArea"></div>
+<div id="supportSlot" hidden style="border:2px solid #c9a227;background:#fffaf0;border-radius:14px;padding:14px 16px;margin:14px 0;position:relative">
+<button type="button" id="supportClose" aria-label="關閉支持訊息" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1.5px solid #b8912a;background:#fff;color:#8a6d14;font-weight:900;cursor:pointer">✕</button>
+<b style="font-size:17px;color:#082635">查到了嗎？這是個人做的工具，支持一下，讓它查得更完整。</b>
+<p class="small" style="margin:8px 0">這不是大公司的產品，是一個人把政府資料一筆一筆整合起來的工具。它還不完美，缺口我們都明標；六都先行、之後逐縣市補齊全國。你願意贊助或買一份報告書，我們就有經費把它升級到更好。</p>
+<button type="button" class="govBtn" id="supportBtn">💛 贊助／買報告書支持（準備中）</button>
+<div id="adSlotMain" aria-label="廣告位預留" style="margin-top:12px;border:1.5px dashed #b9c8c2;border-radius:10px;padding:10px;text-align:center;color:#64748b;font-size:13px;background:#fff">廣告位預留（尚未接廣告商，正式投放會明標「廣告」）</div>
+</div>
 <p class="small">📢 步驟1查詢到的只是其中一部分；到步驟2把條件看完（專業版含分析），完整報告書在步驟2最下面。</p>
 <button class="navBtn" onclick="goStep(2)">下一步：看條件 →</button>
 </section>
@@ -337,7 +344,7 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <button class="navBtn" onclick="goStep(2)">← 上一步：看條件</button>
 </section>
 </main>
-<footer>找地好靈通（六都版）｜土地整合查詢與坪效分析<br>資料來源為政府公開資訊，正式以謄本與分區證明為準。</footer>
+<footer>找地好靈通（六都版）｜土地整合查詢與坪效分析<br>個人開發・六都測試版，你的支持是升級經費，謝謝你。<br>資料來源為政府公開資訊，正式以謄本與分區證明為準。</footer>
 <script>
 const COUNTY_GROUPS=[
  ['six','六都',['臺北市','新北市','桃園市','臺中市','臺南市','高雄市']],
@@ -1466,14 +1473,23 @@ wmLoad();renderSaved();restoreCurrentSnapshot();
 #fbStatus{margin-top:12px;font-size:15px;line-height:1.6;color:#334155}
 #fbStatus.ok{color:#0b6b5f;font-weight:800}
 #fbStatus.bad{color:#b45309;font-weight:800}
+.fbTabs{display:flex;gap:8px;margin:10px 0}.fbTab{flex:1;border:1.5px solid #0b6b5f;background:#fff;color:#0b6b5f;border-radius:999px;padding:10px;font-size:15px;font-weight:800;cursor:pointer}.fbTab.on{background:#0b6b5f;color:#fff}
+#fbBtn .fbDot{display:none;background:#dc2626;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+#fbBtn.hasReply .fbDot{display:inline-block}
+.fbTicket{background:#ecfdf5;border:1.5px solid #0b6b5f;border-radius:12px;padding:12px;margin-top:12px;font-size:16px;line-height:1.7;word-break:break-all}
+.fbThread{margin-top:12px}.fbBubble{border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.fbBubble.me{background:#eef4f1}.fbBubble.cs{background:#fff7e6;border:1.5px solid #d97706}
+#fbLookId,#fbLookCode{width:100%;border:1.5px solid #b9c8c2;border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff;margin-top:6px}
 .fbCheck{display:block;width:100%;margin-top:10px;border:1.5px dashed #b8912a;border-radius:14px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;background:#fffdf3;color:#8a6d14}
 </style>
-<button id="fbBtn" type="button" aria-label="意見回饋">💬 意見回饋</button>
+<button id="fbBtn" type="button" aria-label="意見回饋">💬 意見回饋<span class="fbDot" id="fbDot">新回覆</span></button>
 <div id="fbOverlay" role="dialog" aria-modal="true" aria-label="意見回饋">
 <div id="fbCard">
 <button id="fbClose" type="button" aria-label="關閉意見回饋">✕</button>
 <h2>💬 意見回饋</h2>
-<div class="fbSub">查不到、看不懂、覺得不好用，或有什麼建議，都告訴我們。<b>你的回饋會直接幫我們把找地好靈通改得更好。</b></div>
+<div class="fbSub">查不到、看不懂、覺得不好用，或有什麼建議，都告訴我們。<b>你的回饋會直接幫我們把找地好靈通改得更好。</b>送出後會給你編號＋查詢碼，客服回覆在這裡看。</div>
+<div class="fbTabs"><button type="button" class="fbTab on" id="fbTabWrite">✍️ 填回饋</button><button type="button" class="fbTab" id="fbTabLook">💬 看客服回覆</button></div>
+<div id="fbWritePane">
 <label>這是關於什麼？</label>
 <div class="fbCats" id="fbCats">
 <button type="button" class="fbCat on">查不到土地</button>
@@ -1488,10 +1504,22 @@ wmLoad();renderSaved();restoreCurrentSnapshot();
 <select id="fbSat"><option value="">不選</option><option>很好用</option><option>還可以</option><option>有點難用</option><option>很難用</option></select>
 <label for="fbContact">聯絡方式（可不填，想收到回覆再填）</label>
 <input id="fbContact" type="text" placeholder="LINE ID／電話／Email">
-<button class="fbSend" id="fbSendLine" type="button">用 LINE 傳送回饋給我們</button>
+<button class="fbSend" id="fbSendApi" type="button" style="background:#0b6b5f">📨 送出回饋（拿編號看客服回覆）</button>
+<div id="fbTicket"></div>
+<button class="fbCopy" id="fbSendLine" type="button">急件？用 LINE 傳送回饋給我們</button>
 <button class="fbCopy" id="fbCopyBtn" type="button">📋 複製回饋內容</button>
 <button class="fbCheck" id="fbCheckBtn" type="button">🔧 檢查連結的政府系統是否正常</button>
 <div id="fbStatus"></div>
+</div>
+<div id="fbLookPane" hidden>
+<label for="fbLookId">回饋編號</label>
+<input id="fbLookId" type="text" placeholder="例如 FB-20261226-ABC123" autocomplete="off">
+<label for="fbLookCode">查詢碼（6 碼）</label>
+<input id="fbLookCode" type="text" inputmode="numeric" placeholder="送出回饋時給你的 6 碼" autocomplete="off">
+<button class="fbSend" id="fbLookBtn" type="button" style="background:#0b6b5f">🔍 查看客服回覆</button>
+<div id="fbThread" class="fbThread"></div>
+<p class="small">同一支手機送出的回饋會自動記住編號；換手機就輸入編號＋查詢碼。忘記查詢碼，請用 LINE 官方帳號 @354cmfkn 附編號找我們。</p>
+</div>
 </div>
 </div>
 <script>
@@ -1508,11 +1536,12 @@ var noticeEl=document.createElement('div');noticeEl.id='sysNotice';noticeEl.setA
 var header=document.querySelector('header');
 if(header&&header.parentNode)header.parentNode.insertBefore(noticeEl,header.nextSibling);
 function escFb(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-var dynamicNotice=null,tickerDismissed=false;
+var dynamicNotice=null,tickerDismissed=false,backendAnnouncements=[];
 try{tickerDismissed=sessionStorage.getItem('zhaodi-ticker-dismissed')==='1';}catch(e){}
 function tickerItems(){
  var today=new Date().toISOString().slice(0,10);
  var items=SYSTEM_NOTICES.filter(function(n){return!n.until||n.until>=today;}).map(function(n){return{title:n.system,msg:n.msg,kind:'known'};});
+ backendAnnouncements.forEach(function(t){items.unshift({title:'公告',msg:t,kind:'ann'});});
  if(dynamicNotice)items.unshift(dynamicNotice);
  return items;
 }
@@ -1538,6 +1567,11 @@ window.clearFailNotice=function(){
  if(dynamicNotice&&dynamicNotice.kind==='fail'){dynamicNotice=null;noticeEl.dataset.kind='';renderTicker();}
 };
 renderTicker();
+/* 後台公告：讀得到就併入跑馬燈最前段，讀不到保留已知狀況明標，不假裝即時 */
+(function(){var API='https://zhaodi-haolingtong-api.shihhao1122.workers.dev';
+try{window.fetch(API+'/api/announcements',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+if(d&&Array.isArray(d.items)){backendAnnouncements=d.items.map(function(x){return String(x.text||'').slice(0,200);}).filter(Boolean);if(backendAnnouncements.length)renderTicker();}
+}).catch(function(){});}catch(e){}})();
 /* 離線提示 */
 function offlineNotice(){showSystemNotice('目前沒有網路連線','查詢需要連上政府系統，請確認網路恢復後再查一次。已查到的資料還在畫面上，不會消失。','fail');}
 window.addEventListener('online',function(){if(window.clearFailNotice)window.clearFailNotice();});
@@ -1636,6 +1670,82 @@ if(bad.length)showSystemNotice(bad.map(function(r){return r.name;}).join('、')+
 '這不是你操作錯誤，請稍後再試；其他查詢功能照常使用。');
 });
 };
+/* ===== 前台串聯後台 API 2026-12-26：意見回饋編號查詢碼／客服回覆紅點／支持標語廣告位 ===== */
+var ZHAODI_API='https://zhaodi-haolingtong-api.shihhao1122.workers.dev';
+function fbTicketSave(id,code,seen){try{localStorage.setItem('zhaodi-fb-ticket',JSON.stringify({id:id,code:code,seen:seen||0}));}catch(e){}}
+function fbTicketLoad(){try{return JSON.parse(localStorage.getItem('zhaodi-fb-ticket')||'null');}catch(e){return null;}}
+function fbApi(path,opts){return origFetch(ZHAODI_API+path,Object.assign({cache:'no-store'},opts||{}));}
+function fbShowTicket(id,code){
+ document.getElementById('fbTicket').innerHTML='<div class="fbTicket">✅ <b>已收到你的回饋！</b><br>回饋編號：<b>'+escFb(id)+'</b><br>查詢碼：<b>'+escFb(code)+'</b><br><span class="small">這支手機已自動記住，客服回覆後左下角按鈕會出現「新回覆」。換手機看回覆要輸入編號＋查詢碼，請先截圖保存。</span></div>';
+}
+function fbRenderThread(d){
+ var th=document.getElementById('fbThread');
+ var html='<div class="fbBubble me"><b>你的回饋</b>（'+escFb(d.category||'')+'｜'+escFb(d.status||'')+'）<br>'+escFb(d.content||'')+'</div>';
+ if(d.replies&&d.replies.length){html+=d.replies.map(function(r){return '<div class="fbBubble cs"><b>客服回覆</b><br>'+escFb(r.text||'')+'</div>';}).join('');}
+ else{html+='<p class="small">客服還沒回覆，處理中。回覆後這裡會出現，左下角按鈕也會提醒你。</p>';}
+ th.innerHTML=html;
+}
+function fbLookup(id,code,quiet){
+ return fbApi('/api/feedback/'+encodeURIComponent(id)+'?code='+encodeURIComponent(code))
+ .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+ .then(function(x){
+   if(!x.ok){if(!quiet)document.getElementById('fbThread').innerHTML='<p class="bad" style="color:#b45309;font-weight:800">⚠️ '+(escFb(x.d&&x.d.error)||'編號或查詢碼不正確')+'，請核對後再試；忘記查詢碼可用 LINE @354cmfkn 附編號找我們。</p>';return null;}
+   return x.d;
+ }).catch(function(){if(!quiet)document.getElementById('fbThread').innerHTML='<p style="color:#b45309;font-weight:800">⚠️ 目前連不上客服系統，請稍後再試；急件可用 LINE @354cmfkn。</p>';return null;});
+}
+function fbCheckReplyDot(){
+ var t=fbTicketLoad();if(!t||!t.id||!t.code)return;
+ fbLookup(t.id,t.code,true).then(function(d){
+   if(d&&d.replies&&d.replies.length>(t.seen||0))document.getElementById('fbBtn').classList.add('hasReply');
+ });
+}
+function fbSwitchTab(look){
+ document.getElementById('fbTabWrite').classList.toggle('on',!look);
+ document.getElementById('fbTabLook').classList.toggle('on',!!look);
+ document.getElementById('fbWritePane').hidden=!!look;
+ document.getElementById('fbLookPane').hidden=!look;
+ if(look){var t=fbTicketLoad();
+   if(t&&t.id){document.getElementById('fbLookId').value=t.id;document.getElementById('fbLookCode').value=t.code||'';
+     fbLookup(t.id,t.code).then(function(d){if(d){fbRenderThread(d);fbTicketSave(t.id,t.code,(d.replies||[]).length);document.getElementById('fbBtn').classList.remove('hasReply');}});}
+ }
+}
+document.getElementById('fbTabWrite').onclick=function(){fbSwitchTab(false);};
+document.getElementById('fbTabLook').onclick=function(){fbSwitchTab(true);};
+document.getElementById('fbLookBtn').onclick=function(){
+ var id=document.getElementById('fbLookId').value.trim(),code=document.getElementById('fbLookCode').value.trim();
+ if(!id||!code){alert('請輸入回饋編號和 6 碼查詢碼');return;}
+ document.getElementById('fbThread').textContent='查詢中…';
+ fbLookup(id,code).then(function(d){if(d){fbRenderThread(d);fbTicketSave(id,code,(d.replies||[]).length);document.getElementById('fbBtn').classList.remove('hasReply');}});
+};
+document.getElementById('fbSendApi').onclick=function(){
+ var text=document.getElementById('fbText').value.trim();
+ if(!text){alert('請先寫下你的問題或建議');document.getElementById('fbText').focus();return;}
+ var sat=document.getElementById('fbSat').value,ctx=fbContext();
+ var content=text+(sat?'\n好用程度：'+sat:'')+(ctx?'\n'+ctx:'');
+ var btn=this,st=document.getElementById('fbStatus');
+ btn.disabled=true;btn.textContent='送出中…';st.textContent='';
+ fbApi('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({category:cat,content:content.slice(0,2000),contact:document.getElementById('fbContact').value.trim()})})
+ .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+ .then(function(x){
+   btn.disabled=false;btn.textContent='📨 送出回饋（拿編號看客服回覆）';
+   if(x.ok&&x.d.id&&x.d.code){fbTicketSave(x.d.id,x.d.code,0);fbShowTicket(x.d.id,x.d.code);saveFbLocal('編號 '+x.d.id+'｜'+cat+'｜'+text);
+     st.innerHTML='<span class="ok">謝謝你的回饋！客服回覆後點左下角「💬 意見回饋 → 看客服回覆」就看得到。</span>';}
+   else{st.innerHTML='<span class="bad">⚠️ 沒有送出成功（'+escFb((x.d&&x.d.error)||'系統忙碌')+'），你的內容還在畫面上。請稍後再送一次，或用下方 LINE 傳送。</span>';}
+ }).catch(function(){btn.disabled=false;btn.textContent='📨 送出回饋（拿編號看客服回覆）';
+   st.innerHTML='<span class="bad">⚠️ 目前連不上客服系統，<b>還沒有送出</b>。你的內容還在畫面上，請稍後再送一次，或用下方 LINE 傳送。</span>';});
+};
+fbCheckReplyDot();
+/* 支持標語＋廣告位預留：查到土地（結果與地圖之後）才出現，可關閉本次瀏覽不再顯示；未接廣告商、未真收款明標 */
+(function(){
+ var slot=document.getElementById('supportSlot');if(!slot)return;
+ var closed=false;try{closed=sessionStorage.getItem('zhaodi-support-closed')==='1';}catch(e){}
+ document.getElementById('supportClose').onclick=function(){closed=true;slot.hidden=true;try{sessionStorage.setItem('zhaodi-support-closed','1');}catch(e){}};
+ document.getElementById('supportBtn').onclick=function(){alert('謝謝你的支持！贊助／買報告書功能準備中，還沒開始收款。\n完整報告書效期 1 個月，開放後會在這裡公告。');};
+ function tick(){if(closed){slot.hidden=true;return;}
+   var has=false;try{has=!!(parcels&&parcels.length);}catch(e){}
+   slot.hidden=!has;}
+ setInterval(tick,800);tick();
+})();
 })();
 </script>
 </body></html>
