@@ -194,8 +194,8 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 </svg>
 <div class="brandText"><h1>找地好靈通（六都版）</h1><div class="brandSub">土地整合查詢</div></div></div><div class="slogan"><span>政府資訊整合，</span><span>平台輕鬆搞定，</span><span>讓你省時不費力，</span><span>簡單看得懂！</span></div></header>
 <div class="legend"><span>🏛️ 政府管道</span><span>👉 我們整合</span><span>📢 協助輔助說明</span></div>
-<div id="supportStrip" style="margin:8px 12px 0;border:2px solid #b8912a;background:#fffbeb;border-radius:12px;padding:8px 10px;text-align:center;line-height:1.55"><b style="color:#082635;display:block;font-size:15px;white-space:nowrap">💛 個人開發・六都版，你的支持讓它查向全國</b><div style="font-size:14px;white-space:nowrap">點廣告支持我們・買月費 NT$99・買報告書 NT$99</div></div>
-<div id="adSlotTop" aria-label="置入廣告位" style="margin:10px 12px 0;border:1.5px dashed #94a3b8;background:#fff;border-radius:12px;padding:12px 16px;text-align:center;color:#475569;line-height:1.7;text-wrap:balance"><b>廣告</b><div class="small">廣告連結</div></div>
+<div id="supportStrip" style="margin:8px 12px 0;border:2px solid #b8912a;background:#fffbeb;border-radius:12px;padding:8px 10px;text-align:center;line-height:1.55"><b style="color:#082635;display:block;font-size:15px;white-space:nowrap">💛 個人開發・六都版</b><div style="font-size:14px;white-space:nowrap">買月費 NT$99・買報告書 NT$99</div></div>
+<div id="adSlotTop" aria-label="廣告" style="position:relative;margin:10px 12px 0;border:3px solid #082635;background:#eef2f7;border-radius:12px;padding:38px 16px 18px;min-height:104px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#334155;line-height:1.5"><span style="position:absolute;top:8px;left:8px;background:#082635;color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;padding:3px 12px;border-radius:999px;line-height:1.4">廣告</span><b style="font-size:22px;letter-spacing:4px">廣告版位</b><div class="small">廣告連結</div></div>
 <div class="mode"><button id="mB" class="on" onclick="setMode('b')">🌱 小白版<br><small>看懂這塊地</small></button>
 <button id="mP" onclick="setMode('p')">🏗️ 專業版<br><small>坪效分析</small></button></div>
 <div id="modeBanner">🌱 現在是小白版（綠色）：看懂這塊地，資訊整理</div>
@@ -205,7 +205,7 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <button id="tab3" onclick="goStep(3)">步驟3<br>存檔</button></nav>
 <main>
 <section class="step on" id="step1"><h2>👉 步驟1 查土地</h2>
-<div id="quotaBar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center;line-height:1.7;text-wrap:balance;border:2px solid #0f766e;background:#ecfdf5;border-radius:12px;padding:12px 16px;margin:10px 0"><b id="quotaText">🎁 今天前 5 筆免費查詢</b><button id="quotaAdBtn" type="button" style="border:2px solid #b8912a;background:#fffbeb;border-radius:999px;padding:8px 12px;font-weight:800">📺 看廣告再查 5 筆</button><span class="small" style="flex-basis:100%;text-align:center">自願看完廣告，再查 5 筆。</span></div>
+<div id="quotaBar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center;line-height:1.7;text-wrap:balance;border:2px solid #0f766e;background:#ecfdf5;border-radius:12px;padding:12px 16px;margin:10px 0"><b id="quotaText">🎁 今天前 5 筆免費查詢</b></div>
 <div class="fieldGrid"><div class="field"><label>1. 範圍<button class="helpBtn" onclick="tog('h1')">📢 說明</button></label>
 <select id="rangeSel" onchange="fillCounties()"></select>
 <div class="help" id="h1"><div class="helpFlow"><span class="helpStep">🗺️ 選範圍</span><span class="helpArrow">➜</span><span class="helpStep">🏙️ 六都先開放</span><span class="helpArrow">➜</span><span class="helpStep">📍 再選縣市</span></div><div class="helpNote">第一版先做六都試水溫（臺北、新北、桃園、臺中、臺南、高雄）；其他縣市標「下一階段」，先給🏛️政府驗證帶領，查不到就老實說，不亂猜資料。</div></div></div>
@@ -232,11 +232,11 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <div id="result"></div>
 <div id="mapArea"></div>
 <div id="supportSlot" hidden style="border:2px solid #c9a227;background:#fffaf0;border-radius:14px;padding:14px 16px;margin:14px 0;position:relative">
-<button type="button" id="supportClose" aria-label="關閉支持訊息" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1.5px solid #b8912a;background:#fff;color:#8a6d14;font-weight:900;cursor:pointer">✕</button>
-<b style="font-size:17px;color:#082635">查到了嗎？這是個人做的工具，支持一下，讓它查得更完整。</b>
-<p class="small" style="margin:8px 0">這不是大公司的產品，是一個人把政府資料一筆一筆整合起來的工具。它還不完美，缺口我們都明標；六都先行、之後逐縣市補齊全國。你點廣告支持我們，或買月費、報告書，我們就有經費把它升級到更好。</p>
-<button type="button" class="govBtn" id="supportBtn">💛 點廣告・買月費・買報告書</button>
-<div id="adSlotMain" aria-label="廣告位預留" style="margin-top:12px;border:1.5px dashed #b9c8c2;border-radius:10px;padding:10px;text-align:center;color:#64748b;font-size:13px;background:#fff">廣告｜廣告連結</div>
+<button type="button" id="supportClose" aria-label="關閉訊息" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1.5px solid #b8912a;background:#fff;color:#8a6d14;font-weight:900;cursor:pointer">✕</button>
+<b style="font-size:17px;color:#082635;display:block;padding-right:38px">查到了嗎？月費與報告書 NT$99，效期 1 個月。</b>
+<p class="small" style="margin:8px 0">這不是大公司的產品，是一個人把政府資料一筆一筆整合起來的工具。它還不完美，缺口我們都明標；六都先行、之後逐縣市補齊全國。你買月費、報告書，我們就有經費把它升級到更好。</p>
+<button type="button" class="govBtn" id="supportBtn">💛 買月費・買報告書</button>
+<div id="adSlotMain" aria-label="廣告" style="position:relative;margin-top:14px;border:3px solid #082635;background:#eef2f7;border-radius:12px;padding:38px 16px 18px;min-height:104px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#334155;line-height:1.5"><span style="position:absolute;top:8px;left:8px;background:#082635;color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;padding:3px 12px;border-radius:999px;line-height:1.4">廣告</span><b style="font-size:22px;letter-spacing:4px">廣告版位</b><div class="small">廣告連結</div></div>
 </div>
 <p class="small">📢 步驟1查詢到的只是其中一部分；到步驟2把條件看完（專業版含分析），完整報告書在步驟2最下面。</p>
 <button class="navBtn" onclick="goStep(2)">下一步：看條件 →</button>
@@ -342,12 +342,12 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <p id="saveDesc">🌱 小白版存資訊：位置、面積、分區、地圖，存起來傳給家人看。</p>
 <button class="bigBtn" id="saveBtn" onclick="saveLocal()">💾 免費暫存到這支手機</button>
 <button class="bigBtn goldBtn" onclick="payReport()">🔒 付費解鎖完整報告書下載（試算價格，還沒真的收費）</button>
-<p class="small">收費邏輯（試算價格，還沒真的收費）：免費查詢與報告書部分模糊預覽（展示遮罩、非存取控制），範例清晰；付費才解鎖完整清晰報告書下載與雲端存檔。查詢當天99元/天、雲端存檔單專案30元或月費99元，查詢與存檔分開計費。前5筆免費、後5筆看廣告。</p>
+<p class="small">收費邏輯（試算價格，還沒真的收費）：免費查詢與報告書部分模糊預覽（展示遮罩、非存取控制），範例清晰；付費才解鎖完整清晰報告書下載與雲端存檔。查詢當天99元/天、雲端存檔單專案30元或月費99元，查詢與存檔分開計費。前5筆免費。</p>
 <div id="savedList"></div>
 <button class="navBtn" onclick="goStep(2)">← 上一步：看條件</button>
 </section>
 </main>
-<footer><div class="shareBar shareBarFooter" id="shareBarFooter" aria-label="分享找地好靈通"><div class="shareBarTitle">🔗 分享給朋友，一起查土地</div><div class="shareBtns"><button type="button" class="shareBtn" data-share="system">系統分享</button><button type="button" class="shareBtn shareLine" data-share="line">LINE 分享</button><button type="button" class="shareBtn" data-share="copy">複製連結</button><button type="button" class="shareBtn" data-share="qr">QR 碼</button></div></div>找地好靈通（六都版）｜土地整合查詢與坪效分析<br>個人開發・六都版，你的支持是升級經費，謝謝你。<br>資料來源為政府公開資訊，正式以謄本與分區證明為準。</footer>
+<footer><div class="shareBar shareBarFooter" id="shareBarFooter" aria-label="分享找地好靈通"><div class="shareBarTitle">🔗 分享給朋友，一起查土地</div><div class="shareBtns"><button type="button" class="shareBtn" data-share="system">系統分享</button><button type="button" class="shareBtn shareLine" data-share="line">LINE 分享</button><button type="button" class="shareBtn" data-share="copy">複製連結</button><button type="button" class="shareBtn" data-share="qr">QR 碼</button></div></div>找地好靈通（六都版）｜土地整合查詢與坪效分析<br>個人開發・六都版。<br>資料來源為政府公開資訊，正式以謄本與分區證明為準。</footer>
 <script>
 const COUNTY_GROUPS=[
  ['six','六都',['臺北市','新北市','桃園市','臺中市','臺南市','高雄市']],
@@ -1755,7 +1755,7 @@ fbCheckReplyDot();
  var slot=document.getElementById('supportSlot');if(!slot)return;
  var closed=false;try{closed=sessionStorage.getItem('zhaodi-support-closed')==='1';}catch(e){}
  document.getElementById('supportClose').onclick=function(){closed=true;slot.hidden=true;try{sessionStorage.setItem('zhaodi-support-closed','1');}catch(e){}};
- document.getElementById('supportBtn').onclick=function(){if(window.zhaodiOpenPay)window.zhaodiOpenPay();else alert('謝謝你的支持！點廣告支持我們，買月費、買報告書即將開放，敬請期待。\n完整報告書效期 1 個月。');};
+ document.getElementById('supportBtn').onclick=function(){if(window.zhaodiOpenPay)window.zhaodiOpenPay();else alert('買月費、買報告書即將開放，敬請期待。\n完整報告書效期 1 個月。');};
  function tick(){if(closed){slot.hidden=true;return;}
    var has=false;try{has=!!(parcels&&parcels.length);}catch(e){}
    slot.hidden=!has;}
@@ -1770,8 +1770,7 @@ fbCheckReplyDot();
 (function(){
 var API='https://zhaodi-haolingtong-api.shihhao1122.workers.dev';
 var QUOTA_FAIL_CLOSED=true;
-var t=document.getElementById('quotaText'),b=document.getElementById('quotaAdBtn');if(!t||!b)return;
-b.onclick=function(){alert('📺 看廣告再查 5 筆即將開放，敬請期待。\n自願看完整支廣告才解鎖再查 5 筆，中途關閉不解鎖。');};
+var t=document.getElementById('quotaText');if(!t)return;
 function randId(n){var a=new Uint8Array(n);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256);});
  return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
 function cookieGet(k){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}
@@ -1793,7 +1792,7 @@ function render(q){
  var who=q.bound?'（已綁帳號）':'';
  t.textContent=q.remaining>0
   ?('🎁 今天前 '+q.limit+' 筆免費查詢'+who+'｜已查 '+q.used+' 筆，還剩 '+q.remaining+' 筆')
-  :('🎁 今天免費 '+q.limit+' 筆已用完'+who+'（已查 '+q.used+' 筆）｜可看廣告再查 5 筆，明天凌晨重置');}
+  :('🎁 今天免費 '+q.limit+' 筆已用完'+who+'（已查 '+q.used+' 筆）｜買月費 NT$99，或明天凌晨重置');}
 function api(path,body){
  var f=window.fetch;if(!f)return Promise.reject(new Error('no fetch'));
  return f(API+path,{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',body:JSON.stringify(body)})
@@ -1806,7 +1805,7 @@ window.quotaConsume=function(count){
   if(x.status===429&&x.d.error==='ip_quota_exceeded')
    return{ok:false,message:'📢 這個網路今天的免費查詢已達上限（共用網路多人使用也會算在一起）。\n登入帳號可改算帳號額度，或明天凌晨重置後再查。你的清單還在，沒有被清掉。'};
   if(x.status===429)
-   return{ok:false,message:'📢 今天免費 '+x.d.limit+' 筆已用完（已查 '+x.d.used+' 筆，還剩 '+x.d.remaining+' 筆）。\n這次要查 '+count+' 筆新土地，額度不夠就先不查，避免查一半。\n可以：分批先查還剩的筆數、看廣告再查 5 筆（即將開放）、買月費 NT$99，或明天凌晨重置。你的清單還在。'};
+   return{ok:false,message:'📢 今天免費 '+x.d.limit+' 筆已用完（已查 '+x.d.used+' 筆，還剩 '+x.d.remaining+' 筆）。\n這次要查 '+count+' 筆新土地，額度不夠就先不查，避免查一半。\n可以：分批先查還剩的筆數、買月費 NT$99，或明天凌晨重置。你的清單還在。'};
   if(x.status===401)return{ok:false,message:'📢 登入已失效，請重新登入再查。你的清單還在。'};
   throw new Error('quota api '+x.status);
  }).catch(function(){
@@ -1931,7 +1930,7 @@ window.zhaodiShare={url:SHARE_URL,system:systemShare,line:lineShare,copy:copyLin
 </style>
 <div id="payOverlay" hidden><div class="payCard" role="dialog" aria-label="買月費買報告書">
 <button type="button" class="payClose" id="payClose" aria-label="關閉">✕</button>
-<h2>💛 點廣告・買月費・買報告書</h2>
+<h2>💛 買月費・買報告書</h2>
 <p class="small" style="line-height:1.7;text-wrap:balance">藍新金流付款：信用卡、Apple Pay、Google Pay、Samsung Pay、ATM 轉帳。<br>查詢月費與完整報告書皆 NT$99，效期 1 個月，付款確認後自動開通。</p>
 <input id="payEmail" type="email" placeholder="信箱（選填，收付款通知）" autocomplete="email">
 <div id="payOpts"><p class="small">載入價格中…</p></div>
