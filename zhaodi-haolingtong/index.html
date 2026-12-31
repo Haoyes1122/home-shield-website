@@ -1327,7 +1327,7 @@ const name=c.mode==='custom'&&c.text?c.text:'找地好靈通';const col=c.mode==
 document.getElementById('wmPreview').innerHTML='<div style="transform:rotate('+(c.pos==='bottom'?'0':'-14')+'deg);opacity:'+op+';color:'+col+';font-weight:900"><div style="font-size:'+(c.pos==='center'?'34px':'24px')+';letter-spacing:.14em">'+(c.mark==='text'||c.mode==='remove'?'':'📍 ')+esc(name)+'</div><div style="font-size:12px">'+(c.mode==='custom'?'自訂浮水印（付費變更）<br>':'')+'找地好靈通來源｜免費預覽版｜製作／效期日期</div></div>';
 document.getElementById('wmNote').textContent='目前設定：'+wmCfgSummary(c)+'。按下「免費預覽查詢報告書」即時套用，列印／PDF 一致；存檔會記錄設定，還原自動帶回。'+(c.mode==='custom'&&!c.text?'請填公司／姓名文字，未填會先用「找地好靈通」。':'');}
 function wmLoad(){try{window._wmCfg=sanitizeWmCfg(JSON.parse(localStorage.getItem('zhaodi-wm')||'{}'));}catch(e){window._wmCfg=sanitizeWmCfg({});}wmRenderUi();}
-function reportDoc(title,body,meta){meta=meta||currentReportMeta();meta.wm=meta.example?sanitizeWmCfg({}):currentWmCfg();const pro=title.includes('專業版')||(!title.includes('小白版')&&mode==='p');return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+REPORT_CSS+'</style></head><body class="'+(pro?'rpPro':'rpBeginner')+'" data-created="'+meta.created+'" data-expires="'+meta.expires+'" data-example="'+(meta.example?'1':'0')+'" data-expired="'+(meta.expired?'1':'0')+'" data-wm-mode="'+meta.wm.mode+'" data-wm-text="'+esc(meta.wm.text)+'" data-wm-mark="'+meta.wm.mark+'" data-wm-color="'+meta.wm.color+'" data-wm-pos="'+meta.wm.pos+'" data-wm-opacity="'+meta.wm.opacity+'">'+body+'<div class="backCover">'+zLogoSvg('back')+'<div class="brand">找地好靈通</div><p><span class="zTag">六都版</span></p><h2>政府資訊整合，平台輕鬆搞定</h2><p>讓你省時不費力，簡單看得懂！</p><p>👉 我們整合　🏛️ 政府管道驗證　📢 協助輔助說明</p><div class="lineBox">有問題或意見回饋，LINE 找我們<br><a href="https://line.me/R/oaMessage/@354cmfkn/" target="_blank" rel="noopener">LINE 官方帳號 @354cmfkn</a></div><div class="validityBox"><b>⏳ 報告書效期（1個月）</b><br>'+reportValidityText(meta)+'</div><p class="disclaimer">🛡️ 防盜版浮水印：'+wmDesc(meta)+'。截圖轉傳仍可辨識來源與效期，請勿盜用轉售。浮水印與模糊同屬展示防護、不是存取控制或防護保證，真防護需伺服器端控管。</p><p class="disclaimer">免責說明：本報告書為政府公開資訊之查詢整合結果，僅供初步判斷與討論參考；正式交易、開發與申請，仍以土地謄本、使用分區證明與主管機關核定為準。</p><p>— 報告書結束 —</p></div><button class="printBtn" onclick="window.print()">🖨️ 列印／存成 PDF</button><script>'+REPORT_PAGER_JS+'<\/script></body></html>';}
+function reportDoc(title,body,meta){meta=meta||currentReportMeta();meta.wm=meta.example?sanitizeWmCfg({}):currentWmCfg();const pro=title.includes('專業版')||(!title.includes('小白版')&&mode==='p');return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+REPORT_CSS+'</style></head><body class="'+(pro?'rpPro':'rpBeginner')+'" data-created="'+meta.created+'" data-expires="'+meta.expires+'" data-example="'+(meta.example?'1':'0')+'" data-expired="'+(meta.expired?'1':'0')+'" data-wm-mode="'+meta.wm.mode+'" data-wm-text="'+esc(meta.wm.text)+'" data-wm-mark="'+meta.wm.mark+'" data-wm-color="'+meta.wm.color+'" data-wm-pos="'+meta.wm.pos+'" data-wm-opacity="'+meta.wm.opacity+'">'+body+'<div class="backCover">'+zLogoSvg('back')+'<div class="brand">找地好靈通</div><p><span class="zTag">六都版</span></p><h2>政府資訊整合，平台輕鬆搞定</h2><p>讓你省時不費力，簡單看得懂！</p><p>👉 我們整合　🏛️ 政府管道驗證　📢 協助輔助說明</p><div class="lineBox">有問題或意見回饋，LINE 找我們<br><a href="https://line.me/R/oaMessage/@856dcqdc/" target="_blank" rel="noopener">LINE 官方帳號 @856dcqdc</a></div><div class="validityBox"><b>⏳ 報告書效期（1個月）</b><br>'+reportValidityText(meta)+'</div><p class="disclaimer">🛡️ 防盜版浮水印：'+wmDesc(meta)+'。截圖轉傳仍可辨識來源與效期，請勿盜用轉售。浮水印與模糊同屬展示防護、不是存取控制或防護保證，真防護需伺服器端控管。</p><p class="disclaimer">免責說明：本報告書為政府公開資訊之查詢整合結果，僅供初步判斷與討論參考；正式交易、開發與申請，仍以土地謄本、使用分區證明與主管機關核定為準。</p><p>— 報告書結束 —</p></div><button class="printBtn" onclick="window.print()">🖨️ 列印／存成 PDF</button><script>'+REPORT_PAGER_JS+'<\/script></body></html>';}
 function openReport(html,pre){const w=pre||window.open('','_blank');if(w){try{w.document.open();}catch(e){}w.document.write(html);w.document.close();}else alert('請允許開啟新視窗看報告書');}
 function tpReportMaps(){const gs=mapGroups().filter(g=>g.list.some(x=>x.p.rings));if(!gs.length)return '';
 return gs.map(g=>{const list=g.list.filter(x=>x.p.rings);
@@ -1533,7 +1533,7 @@ wmLoad();renderSaved();restoreCurrentSnapshot();
 <input id="fbLookCode" type="text" inputmode="numeric" placeholder="送出回饋時給你的 6 碼" autocomplete="off">
 <button class="fbSend" id="fbLookBtn" type="button" style="background:#0b6b5f">🔍 查看客服回覆</button>
 <div id="fbThread" class="fbThread"></div>
-<p class="small">同一支手機送出的回饋會自動記住編號；換手機就輸入編號＋查詢碼。忘記查詢碼，請用 LINE 官方帳號 @354cmfkn 附編號找我們。</p>
+<p class="small">同一支手機送出的回饋會自動記住編號；換手機就輸入編號＋查詢碼。忘記查詢碼，請用 LINE 官方帳號 @856dcqdc 附編號找我們。</p>
 </div>
 </div>
 </div>
@@ -1653,7 +1653,7 @@ try{var arr=JSON.parse(localStorage.getItem('zhaodi-feedback')||'[]');arr.push({
 }
 document.getElementById('fbSendLine').onclick=function(){
 var msg=fbMessage();if(!msg)return;saveFbLocal(msg);
-window.open('https://line.me/R/oaMessage/@354cmfkn/?'+encodeURIComponent(msg),'_blank');
+window.open('https://line.me/R/oaMessage/@856dcqdc/?'+encodeURIComponent(msg),'_blank');
 document.getElementById('fbStatus').innerHTML='<span class="ok">已開啟 LINE，內容已幫你打好，按傳送就完成。謝謝你的回饋！</span>';
 };
 document.getElementById('fbCopyBtn').onclick=function(){
@@ -1704,9 +1704,9 @@ function fbLookup(id,code,quiet){
  return fbApi('/api/feedback/'+encodeURIComponent(id)+'?code='+encodeURIComponent(code))
  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
  .then(function(x){
-   if(!x.ok){if(!quiet)document.getElementById('fbThread').innerHTML='<p class="bad" style="color:#b45309;font-weight:800">⚠️ '+(escFb(x.d&&x.d.error)||'編號或查詢碼不正確')+'，請核對後再試；忘記查詢碼可用 LINE @354cmfkn 附編號找我們。</p>';return null;}
+   if(!x.ok){if(!quiet)document.getElementById('fbThread').innerHTML='<p class="bad" style="color:#b45309;font-weight:800">⚠️ '+(escFb(x.d&&x.d.error)||'編號或查詢碼不正確')+'，請核對後再試；忘記查詢碼可用 LINE @856dcqdc 附編號找我們。</p>';return null;}
    return x.d;
- }).catch(function(){if(!quiet)document.getElementById('fbThread').innerHTML='<p style="color:#b45309;font-weight:800">⚠️ 目前連不上客服系統，請稍後再試；急件可用 LINE @354cmfkn。</p>';return null;});
+ }).catch(function(){if(!quiet)document.getElementById('fbThread').innerHTML='<p style="color:#b45309;font-weight:800">⚠️ 目前連不上客服系統，請稍後再試；急件可用 LINE @856dcqdc。</p>';return null;});
 }
 function fbCheckReplyDot(){
  var t=fbTicketLoad();if(!t||!t.id||!t.code)return;
