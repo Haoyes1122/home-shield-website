@@ -298,7 +298,7 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <button class="bigBtn" onclick="calcBs()">估算地下室與車位</button>
 <div id="bsOut" class="card" style="display:none"></div>
 <p class="small">估算方式：地下室面積約＝土地面積×建蔽率×地下層數；車位約＝地下室面積÷每車位面積。實際須依建築技術規則、開挖率與土管確認。</p></div>
-<div class="proSec"><h2>👉 專業4 完整檢核17項<button class="helpBtn" onclick="tog('hPro4')">📢 說明</button></h2><div class="help" id="hPro4"><div class="helpFlow"><span class="helpStep">📋 逐項檢核</span><span class="helpArrow">➜</span><span class="helpStep">👉 能查的查好</span><span class="helpArrow">➜</span><span class="helpStep">🏛️ 不能查的驗證</span></div><div class="helpNote">17項是標的查詢階段的完整檢核，還沒到坪效。謄本、地上物、獎勵資格要申請文件才知道，查不到就老實說，不亂猜。</div></div><ul class="check">
+<div class="proSec"><h2>👉 專業4 完整檢核17項<button class="helpBtn" onclick="tog('hPro4')">📢 說明</button></h2><div class="help" id="hPro4"><div class="helpFlow"><span class="helpStep">📋 逐項檢核</span><span class="helpArrow">➜</span><span class="helpStep">👉 能查的查好</span><span class="helpArrow">➜</span><span class="helpStep">🏛️ 不能查的驗證</span></div><div class="helpNote">17項是標的查詢階段的完整檢核，還沒到坪效。謄本、地上物、獎勵資格要申請文件才知道，查不到就老實說，不亂猜。</div></div><div id="proCheck17Step"><ul class="check">
 <li><b>1. 地點位置</b></li>
 <li><b>2. 地段地號</b></li>
 <li><b>3. 總共幾筆</b></li>
@@ -315,8 +315,8 @@ main{padding:0 10px 84px}section.step{padding:14px 12px}h2{font-size:19px;margin
 <li><b>14. 臨接道路寬度</b></li>
 <li><b>15. 周邊合併機會</b></li>
 <li><b>16. 容積獎勵資格</b></li>
-<li><b>17. 可選獎勵措施</b></li></ul>
-<p class="small">能查的已幫你查到並整理好（步驟1/2）；謄本、地上物、獎勵資格要申請文件才知道，查不到就老實說，不亂猜。</p></div>
+<li><b>17. 可選獎勵措施</b></li></ul></div>
+<p class="small">查詢後這裡會逐項顯示判定，與報告書第六章一致。能查的已幫你查到並整理好（步驟1/2）；謄本、地上物、獎勵資格要申請文件才知道，查不到就老實說，不亂猜。</p></div>
 <div class="proSec"><h2>👉 專業5 存檔與報告書<button class="helpBtn" onclick="tog('hPro5')">📢 說明</button></h2><div class="help" id="hPro5"><div class="helpFlow"><span class="helpStep">📄 報告書</span><span class="helpArrow">➜</span><span class="helpStep">💾 存檔</span><span class="helpArrow">➜</span><span class="helpStep">📱 傳給別人看</span></div><div class="helpNote">專業版連同小白資訊一起存，含坪效、方案、地下車位。查了什麼，報告書就給什麼，含三種套繪圖。</div></div><p>專業版存檔連同小白資訊一起存，含坪效、方案、地下車位估算。分析都看完後，往下到步驟2最下面的「完整報告書」產生報告書（專業版範例也在那裡，依模式顯示），再到步驟3存檔；報告書會帶入已計算的專業內容。</p></div>
 </div>
 <h2 style="margin-top:24px">📄 完整報告書（步驟2看完才產生）<button class="helpBtn" onclick="tog('hReport')">📢 說明</button></h2><div class="help" id="hReport"><div class="helpFlow"><span class="helpStep">🔍 步驟1查詢</span><span class="helpArrow">➜</span><span class="helpStep">📋 步驟2看完條件</span><span class="helpArrow">➜</span><span class="helpStep">📄 完整報告書</span></div><div class="helpNote">步驟1查詢到的只是其中一部分，要把步驟2都呈現完才有所謂的完整報告書，所以完整報告書放在步驟2最下面。查詢是方便你先了解；完整報告書把你沒注意到的詳細資訊整理好全部給你看：封面、總覽、多筆勾選、三種套繪圖、逐筆行情、檢核與來源（專業版再含坪效、三方案、地下車位與檢核17項）。範例依現在模式顯示：小白版看資訊範例、專業版看分析範例，先看就知道花錢買到什麼。預覽就是報告書形式逐頁看：封面、內容分頁（每頁有頁次，可上一頁／下一頁／跳頁碼）、封底，不是拉一長條。</div></div><button class="bigBtn goldBtn" id="reportBtn" onclick="makeReport()">📄 免費預覽查詢報告書（逐頁預覽）</button><button class="bigBtn" id="unlockReportBtn" onclick="zhaodiUnlockReport()">🔓 用已買的份數解鎖完整報告書（扣 1 份）</button><p class="small" id="reportUnlockStatus">報告書份數：尚未查詢（買了報告書月費／單次報告書後，這裡會顯示剩餘份數；同一份報告書重看不重扣）。</p><button class="bigBtn" id="exBtn" onclick="exampleReport(mode)">📋 看小白版完整報告書範例（範例）</button><p class="small">📢 範例只是讓你先看完整報告書長什麼樣子，標示「範例」，不會混進你的查詢清單、總坪數或存檔。</p><div class="card" id="wmCard" style="border:2px solid #b8912a"><b style="font-size:19px">🛡️ 報告書浮水印設定（保留變更彈性）</b>
@@ -1126,7 +1126,7 @@ function applyPfPreset(){
    note.textContent='⚠️ 這筆分區的容積率／建蔽率還沒查到或不在臺北預設表，不帶錯值。請依🏛️分區證明／當地土管填回後再試算。';
  }
 }
-function renderCond(){if(!parcels.length){condList.innerHTML='<p class="small">先到步驟1查一塊地，這裡會整理條件。</p>';if(typeof pfPing!=='undefined')pfPing.value='';return;}
+function renderCond(){const _pc=document.getElementById('proCheck17Step');if(_pc&&parcels.length){try{_pc.innerHTML=proCheck17Html(parcels);}catch(e){}}if(!parcels.length){condList.innerHTML='<p class="small">先到步驟1查一塊地，這裡會整理條件。</p>';if(typeof pfPing!=='undefined')pfPing.value='';return;}
 condList.innerHTML=crossRegionNote()+'<div class="pickBox"><b>👉 已查 '+parcels.length+' 筆，其中 '+selectedParcels().length+' 筆算進去'+(parcels.some(p=>p.err||p.notFound)?'（另有 '+parcels.filter(p=>p.err||p.notFound).length+' 筆查不到，先不算）':'')+'，'+totalText(parcels)+'</b>'+zoneSubtotalHtml(parcels)+'<p class="small">☐ 先不算（只留著看）的不算進總坪數與坪效；查不到的筆先不算；回步驟1勾選清單可改。</p></div>'+parcels.map((p,i)=>{const pending=p.zone==='待查';return '<div class="card" id="cond-'+(i+1)+'"><b class="t">📍 第'+(i+1)+'筆 '+esc(pTitle(p))+'｜'+pickLabel(p)+'</b><div>📐 面積：'+(p.ping?(p.areaSqm?p.areaSqm.toFixed(2)+' 平方公尺（':'')+p.ping.toFixed(2)+' 坪'+(p.areaSqm?'）':''):'<span class="st todo">面積還沒填</span> 查到平方公尺填回來，自動換坪算進總數；回步驟1填')+'</div><div>🏷️ 使用分區：'+(pending?'<span class="st todo">分區還沒查到</span>':'<b>'+esc(zoneLabel(p))+'</b>')+'</div>'+(pending?'<div class="zonePending">📢 這一步沒有地圖，不用在這裡找。<br>請回步驟1，點地圖上你的土地位置，分區會自動填回這一筆；也可以用政府平台驗證。<button class="govBtn" onclick="goStep(1);setTimeout(()=>{const m=document.getElementById(\'mapArea\');if(m)m.scrollIntoView({behavior:\'smooth\',block:\'start\'})},80)">👉 回步驟1點地圖查分區</button>'+zoneGov(p)+'</div>':'')+'</div>';}).join('')+
 '<h2 style="margin-top:18px">👉 檢核清單</h2><p class="small">每一項都寫清楚：已經知道什麼、還缺什麼、要去哪裡查。</p><ul class="check">'+parcels.map(p=>{const pending=p.zone==='待查';return '<li><b>土地位置</b><span class="st ok">✅ 已查到</span><br>'+esc(pTitle(p))+'</li><li><b>土地面積</b>'+(p.ping?'<span class="st ok">✅ 已查到</span><br>'+p.ping.toFixed(2)+' 坪':'<span class="st todo">面積還沒填</span><br>面積還沒填：查到平方公尺填回來，自動換坪算進總數；沒填之前不會用 0 坪充數。回步驟1填。')+'</li><li><b>使用分區</b>'+(pending?'<span class="st todo">分區還沒查到</span><br>分區還沒查到：請回步驟1點下方地圖上你的土地位置，或用下方🏛️政府連結查，查到填回來就會補上。'+zoneGov(p):'<span class="st ok">✅ 已查到</span><br>'+esc(zoneLabel(p)))+'</li>';}).join('')+
 combineCheckLi(parcels)+'<li><b>可以蓋多少？</b><span class="st todo">要申請文件才知道</span><br>「容積率」是整棟樓總共可以蓋的樓地板面積比例；「建蔽率」是房子在土地上可以占多大的比例。這兩個數字要依使用分區和當地土地使用管制規則確認，不能亂猜。<a class="govBtn" target="_blank" rel="noopener" href="https://easymap.moi.gov.tw">🏛️ 政府地籍圖資系統查土地條件（入口：選「進入系統」，再用地段地號查詢）↗</a></li>'+
@@ -1442,28 +1442,35 @@ refShotReportHtml(false,true)+'<h2 class="sec">四、逐筆土地資料與行情
 openReport(reportDoc('找地好靈通'+(isPro?'專業版':'小白版')+'完整報告書範例',body,meta));}
 function proExampleHtml(){const ping=207.71,far=225,cov=45,pub=27;const allow=ping*far/100,excl=allow*1.17,coef=1.17/(1-pub/100),sales=allow*coef,bmax=ping*cov/100,floors=allow/bmax;const bs=bmax*2,cars=Math.floor(bs/12);const sch=[['保守（獎勵0%）',0],['基準（獎勵10%）',10],['積極（獎勵20%）',20]].map(x=>'<tr><td>'+x[0]+'</td><td>'+(allow*(1+x[1]/100)).toFixed(2)+' 坪</td><td>'+(sales*(1+x[1]/100)).toFixed(2)+' 坪</td></tr>').join('');return '<h2 class="sec">五、專業版分析（小白版沒有這一段）</h2><div class="card"><b>坪效分析</b><br>土地 '+ping+' 坪｜容積率 '+far+'%｜建蔽率 '+cov+'%｜公設比 '+pub+'%<br>允建容積：'+allow.toFixed(2)+' 坪<br>專有面積（允建×1.17）：'+excl.toFixed(2)+' 坪<br>銷坪係數 1.17÷(1-'+pub+'%)＝'+coef.toFixed(2)+'<br>銷售面積：'+sales.toFixed(2)+' 坪<br>建築師版看建築面積、建商版看銷售面積，中間差公設比，係數照基地分析表公式不另發明。<br>建築面積上限：'+bmax.toFixed(2)+' 坪｜樓層估：約 '+floors.toFixed(1)+' 層</div><div class="card"><b>三方案比較</b><table><tr><th>方案</th><th>允建容積</th><th>銷售面積</th></tr>'+sch+'</table><p>獎勵資格須依法規與土管確認，不是保證拿得到。</p></div><div class="card"><b>地下室與車位估算</b><br>地下2層面積約 '+bs.toFixed(2)+' 坪（土地×建蔽率×2層）<br>每車位約12坪（含車道），車位約 '+cars+' 位<br>初步估算，實際依建築技術規則、開挖率與土管確認。</div>';}
 function proCheck17Html(list){list=list||parcels;const sel=list.filter(p=>p.include!==false&&!p.err&&!p.notFound);const total=sel.reduce((a,p)=>a+(p.ping||0),0);const cs=combineState(list);
-const li=(n,t,ok,body)=>'<li><b>'+n+'. '+t+'</b><span class="st '+(ok?'ok':'todo')+'">'+(ok?'✅ 已查到':'還沒查到')+'</span><br>'+body+'</li>';
+const ST={ok:['ok','✅ 已查到'],na:['ok','✅ 已確認不適用'],doc:['todo','要申請文件才知道'],map:['todo','看套繪圖確認'],todo:['todo','還沒查到']};
+const li=(n,t,st,body)=>'<li><b>'+n+'. '+t+'</b><span class="st '+ST[st][0]+'">'+ST[st][1]+'</span><br>'+body+'</li>';
+const govA=(u,l)=>'<a href="'+u+'" target="_blank" rel="noopener">🏛️ '+l+'↗</a>';
+const zoneUrl=p=>({'桃園市':'https://landuse.tycg.gov.tw/Sys/QueryLandUse/QueryLandUse.aspx','臺中市':'https://lohas.taichung.gov.tw/webgis/','臺南市':'https://up.tainan.gov.tw/UPBUD_sys/Areas/Upbm/mapDefault','高雄市':'https://urban-web.kcg.gov.tw/KDA/web_page/UBA020200.jsp','新北市':'https://urban.planning.ntpc.gov.tw/ntpcURInfo/','臺北市':'https://zone.udd.gov.taipei/'}[p.county]||'https://easymap.moi.gov.tw');
 const allPing=list.length&&list.every(p=>p.ping);const allZone=list.length&&list.every(p=>zoneKnown(p));const allRings=list.length&&list.every(p=>p.rings);
-const tc=list.filter(p=>p.tcZone);
-return '<ul class="check">'+
-li(1,'地點位置',list.some(p=>p.rings||p.lng),list.map((p,i)=>'第'+(i+1)+'筆 '+esc(pTitle(p))+'：'+(p.err||p.notFound?'❌ 查不到這筆（先不算）':p.rings?'地籍輪廓已定位':p.lng?'已定位標記（'+esc(p.locSrc||'座標定位')+'）':'還沒找到位置')).join('<br>'))+
-li(2,'地段地號',!list.some(p=>p.err||p.notFound),list.map((p,i)=>'第'+(i+1)+'筆 '+esc(p.section+(p.sub&&p.sub!=='無小段'?p.sub:'')+' '+p.lot+'地號')+((p.err||p.notFound)?'（❌ 查不到這筆，先不算）':'')).join('、'))+
-li(3,'總共幾筆',true,'已查 '+list.length+' 筆，其中 '+sel.length+' 筆算進去，'+totalText(list))+
-li(4,'建物或地上物',false,'政府資料裡沒寫地上物這一項，要申請文件才知道：請看衛星地形套繪並申請謄本確認，查不到就老實說，不亂猜。')+
-li(5,'縣市查詢系統完整度',allRings,allRings?'全部筆數都有地籍界線圖。':'還沒有地籍界線圖（未達臺北模式）：'+list.map(p=>esc(p.county)+(p.rings?'有輪廓':p.county==='臺中市'?'視中心標記＋分區判讀':p.lng?'標記定位':'還沒找到位置')).join('；')+'，缺項明標、🏛️政府管道帶領核對。')+
-li(6,'土地面積',allPing,list.map((p,i)=>'第'+(i+1)+'筆 '+(p.ping?p.ping.toFixed(2)+' 坪（'+(p.manualArea?'用戶填回':p.exactArea?'政府開放資料自動帶入':'整合帶入')+'）' :'面積還沒填')).join('；'))+
-li(7,'使用分區',allZone,list.map((p,i)=>'第'+(i+1)+'筆 '+(zoneKnown(p)?esc(zoneLabel(p)):'分區還沒查到')).join('；'))+
-li(8,'容積率、建蔽率',tc.length>0&&tc.every(p=>p.tcZone.b&&p.tcZone.f),tc.length?tc.map(p=>esc(pTitle(p))+'：建蔽率 '+tcVal(p.tcZone.b)+'、容積率 '+tcVal(p.tcZone.f)+'（臺中都計圖初步判讀，正式以分區證明為準）').join('<br>'):'依使用分區與土地使用管制規則確認；坪效輸入的容積/建蔽是試算假設值，非查到之法定值。')+
-li(9,'非都市土地用地別',list.some(p=>/・.+用地/.test(p.zone||'')),list.map(p=>/・.+用地/.test(p.zone||'')?esc(zoneLabel(p)):(zoneKnown(p)?'都市計畫分區（'+esc(zoneLabel(p))+'），非都市用地別不適用，或請用🏛️LUZ全國土地使用分區查詢核對':'分區還沒查到，請用🏛️LUZ全國土地使用分區查詢核對')).join('；'))+
-li(10,'是否在重劃區',false,'政府資料裡沒寫這一項，要申請文件才知道（向主管機關或申請謄本確認）。')+
-li(11,'土地使用管制規則',tc.some(p=>p.tcZone.plan),tc.length?tc.map(p=>'都市計畫區：'+esc(p.tcZone.plan||'政府資料裡沒寫')+(p.tcZone.sub?'｜細部計畫：'+esc(p.tcZone.sub):'')).join('<br>'):'依各縣市土地使用管制規則確認，請用🏛️政府分區平台驗證。')+
-li(12,'最小開發面積',false,'依分區與土管規則確認，要申請文件才知道，查不到就老實說，不亂猜。')+
-li(13,'是否臨接道路',false,'請對照建物街道套繪圖人工確認。')+
-li(14,'臨接道路寬度',false,'請對照套繪圖與現場／主管機關資料確認。')+
-li(15,'周邊合併機會',false,cs.sel.length>=2?('算進去 '+cs.sel.length+' 筆，'+(cs.blocked?'不能合併一起算，原因：'+esc(cs.reasons.join('；')):'邊界相接可分區試算後合計')+'；周邊其他土地機會還沒評估。'):'單筆查詢，周邊合併機會還沒評估。')+
-li(16,'容積獎勵資格',false,'須依法規與主管機關核定，坪效獎勵輸入是試算假設、非資格認定。')+
-li(17,'可選獎勵措施',false,'要申請文件才知道／請專業確認方向，不列具體措施充數。')+
-'</ul><p>能查的已幫你查到並整理好；謄本、地上物、獎勵資格要申請文件才知道，查不到就老實說，不亂猜。</p>'+combineNote(list);}
+const presets=list.map(p=>zonePreset(p));const farOk=list.length&&presets.every(x=>x&&x.far&&x.cov);
+const nonUrban=list.filter(p=>/・.+用地/.test(p.zone||''));
+const items=[
+li(1,'地點位置',list.some(p=>p.rings||p.lng)?'ok':'todo',list.map((p,i)=>'第'+(i+1)+'筆 '+esc(pTitle(p))+'：'+(p.err||p.notFound?'❌ 查不到這筆（先不算）':p.rings?'地籍輪廓已定位（政府地籍圖層）':p.lng?'已定位標記（'+esc(p.locSrc||'座標定位')+'）':'還沒找到位置，請用'+govA('https://easymap.moi.gov.tw','地籍圖資便民系統')+'核對')).join('<br>')),
+li(2,'地段地號',!list.some(p=>p.err||p.notFound)?'ok':'todo',list.map((p,i)=>'第'+(i+1)+'筆 '+esc(p.section+(p.sub&&p.sub!=='無小段'?p.sub:'')+' '+p.lot+'地號')+((p.err||p.notFound)?'（❌ 查不到這筆，先不算）':'')).join('、')),
+li(3,'總共幾筆','ok','已查 '+list.length+' 筆，其中 '+sel.length+' 筆算進去，'+totalText(list)),
+li(4,'建物或地上物','doc','政府公開圖層未載地上物權屬，不能用衛星圖猜有無建物所有權。請對照本報告書衛星地形套繪看現況，並申請謄本確認：'+govA('https://ep.land.nat.gov.tw/','地政電子謄本（付費申領）')+'、'+govA('https://easymap.moi.gov.tw','地籍圖資便民系統')),
+li(5,'縣市查詢系統完整度',allRings?'ok':'todo',allRings?'全部筆數都有地籍界線圖（政府地籍圖層套繪）。':'還沒有地籍界線圖（未達臺北模式）：'+list.map(p=>esc(p.county)+(p.rings?'有輪廓':p.county==='臺中市'?'視中心標記＋分區判讀':p.lng?'標記定位':'還沒找到位置')).join('；')+'，缺項明標，請用各筆🏛️政府管道核對。'),
+li(6,'土地面積',allPing?'ok':'todo',list.map((p,i)=>'第'+(i+1)+'筆 '+(p.ping?p.ping.toFixed(2)+' 坪（'+(p.manualArea?'用戶填回':p.exactArea?'政府開放資料自動帶入':'整合帶入')+'）':'面積還沒填，請用'+govA('https://easymap.moi.gov.tw','地籍圖資便民系統')+'查後填回')).join('；')),
+li(7,'使用分區',allZone?'ok':'todo',list.map((p,i)=>'第'+(i+1)+'筆 '+(zoneKnown(p)?esc(zoneLabel(p)):'分區還沒查到，請用'+govA(zoneUrl(p),p.county+'分區查詢')+'查後填回')).join('；')),
+li(8,'容積率、建蔽率',farOk?'ok':'todo',list.map((p,i)=>{const x=presets[i];return '第'+(i+1)+'筆 '+esc(pTitle(p))+'：'+(x&&x.far&&x.cov?('容積率 '+x.far+'%／建蔽率 '+x.cov+'%（'+esc(x.label)+'；'+(p.county==='臺北市'?'臺北市土地使用分區管制自治條例，特區依原屬分區':'臺中都計圖初步判讀')+'，正式以使用分區證明與土管為準，商業區另受面前道路寬度限制）'):(x&&x.specialUnknown?'特區原屬分區待確認，不帶錯值，請用'+govA(zoneUrl(p),p.county+'分區查詢／分區證明')+'確認原屬後填回':'依使用分區與土管確認，請用'+govA(zoneUrl(p),p.county+'分區查詢')+'核對後填回，不帶錯值'));}).join('<br>')),
+li(9,'非都市土地用地別',nonUrban.length?'ok':(allZone?'na':'todo'),list.map(p=>/・.+用地/.test(p.zone||'')?esc(zoneLabel(p)):(zoneKnown(p)?'都市計畫分區（'+esc(zoneLabel(p))+'），非都市土地用地別不適用（已依分區判定）；可再用'+govA('https://luz.nlma.gov.tw/web/','LUZ全國土地使用分區查詢')+'核對':'分區還沒查到，請用'+govA('https://luz.nlma.gov.tw/web/','LUZ全國土地使用分區查詢')+'核對')).join('；')),
+li(10,'是否在重劃區',list.some(p=>/重劃/.test(p.zone||''))?'ok':'doc',list.some(p=>/重劃/.test(p.zone||''))?'分區名稱含重劃字樣，請申請謄本確認範圍與進度。':'政府公開分區圖層未載重劃區這一項，不能猜。請用'+govA('https://easymap.moi.gov.tw','地籍圖資便民系統（進站找重劃／區段徵收功能）')+'查詢，並申請'+govA('https://ep.land.nat.gov.tw/','地政電子謄本')+'確認。'),
+li(11,'土地使用管制規則',(list.length&&list.every(p=>p.county==='臺北市'||(p.tcZone&&p.tcZone.plan)))?'ok':'todo',list.map(p=>p.county==='臺北市'?'臺北市土地使用分區管制自治條例（住宅第10條、商業第25條等），分區套繪驗證：'+govA('https://zone.udd.gov.taipei/','臺北市都市發展局分區查詢'):(p.tcZone&&p.tcZone.plan)?'都市計畫區：'+esc(p.tcZone.plan)+(p.tcZone.sub?'｜細部計畫：'+esc(p.tcZone.sub):''):'依'+esc(p.county)+'土地使用管制規則確認，請用'+govA(zoneUrl(p),p.county+'分區查詢')+'驗證').join('<br>')),
+li(12,'最小開發面積','doc','依各分區土管與細部計畫規定，公開圖層未載此值，不能猜。請用'+list.map(p=>govA(zoneUrl(p),p.county+'分區查詢')).filter((v,i,a)=>a.indexOf(v)===i).join('、')+'查土管／細部計畫，或申請使用分區證明確認。'),
+li(13,'是否臨接道路',list.some(p=>p.rings||p.lng)?'map':'todo',list.some(p=>p.rings||p.lng)?'本報告書第三章建物街道套繪已呈現紅框與周邊道路，請對照紅框邊界是否接道路人工確認（平台不以圖面猜測臨路認定，正式臨路以建築線指示為準）。也可開'+govA('https://maps.nlsc.gov.tw/','國土測繪圖資服務雲')+'對照。':'還沒定位，先定位後對照套繪圖確認。'),
+li(14,'臨接道路寬度',list.some(p=>p.rings||p.lng)?'map':'todo',list.some(p=>p.rings||p.lng)?'請對照第三章建物街道套繪圖估看道路寬度；正式路寬以都市計畫道路寬度與建築線指示為準，請用'+list.map(p=>govA(zoneUrl(p),p.county+'分區查詢')).filter((v,i,a)=>a.indexOf(v)===i).join('、')+'查計畫道路，或向主管機關申請建築線指示。':'還沒定位，先定位後對照套繪圖確認。'),
+li(15,'周邊合併機會',cs.sel.length>=2?'ok':'doc',cs.sel.length>=2?('已判定：算進去 '+cs.sel.length+' 筆，'+(cs.blocked?'不能合併一起算，原因：'+esc(cs.reasons.join('；')):'邊界相接可依分區分開試算後合計')+'；周邊其他土地是否可併購須另查地籍與產權，請用'+govA('https://easymap.moi.gov.tw','地籍圖資便民系統')+'看周邊地號。'):'單筆查詢，本筆周邊合併機會未評估（須查周邊地號、產權與分區，不能猜）。請用'+govA('https://easymap.moi.gov.tw','地籍圖資便民系統')+'看周邊地籍，再把想合併的地號加入查詢，平台會判定相連與分區。'),
+li(16,'容積獎勵資格','doc','資格須依法規與主管機關核定，坪效獎勵輸入只是試算假設、非資格認定。法規與案件管道：'+govA('https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070027','都市更新容積獎勵辦法')+'、'+govA('https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070258','危老容積獎勵辦法')+'、'+govA('https://twur.nlma.gov.tw/zh','全國都市更新入口網')),
+li(17,'可選獎勵措施','doc','可選措施依都更／危老／土管路徑不同，須申請文件與專業評估後選定，不列具體措施充數。先看'+govA('https://twur.nlma.gov.tw/zh','全國都市更新入口網')+'與上項法規，再請建築師／都更專業確認方向。')
+];
+const nOk=items.filter(x=>x.includes('✅ 已查到')||x.includes('✅ 已確認不適用')).length;
+return '<p>👉 檢核結果：17項中 <b>'+nOk+' 項已查到／已確認</b>，其餘 '+(17-nOk)+' 項為要申請文件、看套繪圖確認或還沒查到，每項都寫明原因與🏛️官方管道，不亂猜。</p><ul class="check">'+items.join('')+'</ul><p>能查的已幫你查到並整理好；謄本、地上物、獎勵資格要申請文件才知道，查不到就老實說，不亂猜。</p>'+combineNote(list);}
+
 function reportSig(){try{var raw=mode+'|'+parcels.map(function(p){return [p.county,p.district,p.section,p.sub,p.lot,p.include!==false,p.areaSqm||0,p.zone||''].join(':');}).join('|');var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<raw.length;i++){h1^=raw.charCodeAt(i);h1=Math.imul(h1,0x01000193)>>>0;h2=(Math.imul(h2,31)+raw.charCodeAt(i))>>>0;}return 'r'+h1.toString(16)+h2.toString(16);}catch(e){return 'r0';}}
 window.zhaodiReportSig=reportSig;
 async function makeReport(){if(window._busyReport)return;if(window._busyQuery){alert('🔄 正在幫你查…請等這次查詢完成再產生報告書，避免報告書漏掉進行中的那筆');return;}if(window._busySave){alert('存檔中…請等存檔完成再產生報告書');return;}if(isDemo){alert('這是教學範例，請先查自己的地再產生報告書');return;}if(!parcels.length){alert('先查一塊地，再產生報告書');goStep(1);return;}if(!selectedParcels().length&&!confirm('目前 0 筆算進去，報告書總坪數會是 0。確定要產生嗎？按取消可回步驟1勾選。'))return;const _repToken=(window._repSeq=(window._repSeq||0)+1);
