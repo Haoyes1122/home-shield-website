@@ -2076,8 +2076,10 @@ function fetchOrder(o){return fetch(API+'/api/orders/'+encodeURIComponent(o.id)+
 function statusText(states){
  if(!states)return '報告書份數：目前連不上後台，無法確認份數（不會假裝解鎖）。請確認網路後再試。';
  var reps=states.filter(function(x){return x.ok&&x.d.report;});
- if(!reps.length){var pend=states.some(function(x){return x.ok&&x.d.status==='pending';});
-  return pend?'報告書份數：訂單付款確認中，藍新通知到後自動開通，請稍候再查。':'報告書份數：尚未購買。報告書月費 NT$99／月（每月10份）或單次 NT$15／份。';}
+ if(!reps.length){var pendSt=states.filter(function(x){return x.ok&&x.d.status==='pending';})[0];
+  if(pendSt){var qd=pendSt.d.queryDiag;var why=qd?('（查單狀態：'+(qd.tradeStatus==='0'?'藍新顯示尚未付款':(qd.message||qd.reason||'確認中'))+'）'):'';
+   return '報告書份數：訂單付款確認中，系統會自動向藍新查單開通，請稍候再查。'+why;}
+  return '報告書份數：尚未購買。報告書月費 NT$99／月（每月10份）或單次 NT$15／份。';}
  var total=reps.reduce(function(a,x){return a+(x.d.report.quotaRemaining||0);},0);
  var exp=reps.map(function(x){return x.d.report.expires?String(x.d.report.expires).slice(0,10):'';}).filter(Boolean).sort().pop();
  if(total>0)return '✅ 報告書份數：還剩 '+total+' 份'+(exp?'（效期至 '+exp+'）':'')+'。解鎖一份完整報告書扣 1 份，同一份重看不重扣。';
