@@ -1233,6 +1233,50 @@ REPORT_CSS+='/* 找地好靈通專屬防盜版浮水印（2026-12-26）：全頁
 '.rpWatermark.wmPos-bottom .wmGrid{inset:auto 0 34px 0;grid-template-columns:repeat(3,1fr);transform:none}.rpWatermark.wmPos-bottom .wmName{font-size:16px}'+
 '.wmTrace{font-size:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap}'+
 '@media (max-width:480px){.rpWatermark.wmPos-center .wmName{font-size:30px}.rpWatermark.wmPos-bottom .wmGrid{grid-template-columns:repeat(2,1fr)}}'+'.pdfBtn{display:block;width:100%;padding:16px;font-size:18px;font-weight:900;color:#082635;background:linear-gradient(135deg,#d4af37,#b8912a);border:0;border-radius:14px;margin:12px 0 24px;cursor:pointer}body.pdfMode .rpNav,body.pdfMode .printBtn,body.pdfMode .pdfBtn{display:none!important}body.pdfMode .rpPage{display:block!important;width:100%;max-width:50rem;min-height:1080px;margin:0 auto 20px}body.pdfMode .rpPage.rpA3{width:100%;max-width:70rem;min-height:760px}body.pdfMode .a3Scroll{overflow:visible}body.pdfMode .a3Inner{min-width:0}body.pdfMode .check li{padding:5px 10px;margin:4px 0;font-size:13px;line-height:1.45}.pdfStatus{position:fixed;inset:auto 16px 90px 16px;z-index:99;background:#082635;color:#fff;border:2px solid #b8912a;border-radius:14px;padding:16px;font-weight:900;text-align:center}'+'/* 列印頁數對應修復2027-01-01 */@media print{body{font-size:11pt;line-height:1.55}.rpPage{padding:0}.rpHead{padding:4px 2px 6px;margin-bottom:4px;font-size:10pt}h2.sec{font-size:16pt;margin:8px 0 10px}.card{padding:10px 12px;margin:8px 0}.check{margin:0}.check li{padding:4px 9px;margin:3px 0;font-size:9.5pt;line-height:1.4;break-inside:avoid}.rpFoot{margin-top:10px;padding:6px;font-size:9pt}.rpPage>.cover,.rpPage>.backCover{min-height:244mm;box-sizing:border-box;padding:30px 28px}.tocPage{min-height:244mm;box-sizing:border-box;margin:0}.src{min-height:240mm;box-sizing:border-box;margin-top:0}.kpi{padding:10px}.kpi b{font-size:20pt}td,th{padding:6px}.rpA3 .a3Grid{gap:5mm}.rpA3 figcaption{font-size:8.5pt;padding:6px 8px;line-height:1.45}.rpA3 h2.sec{margin:4px 0 6px}.a3Scroll{overflow:hidden}}@media print{body{margin:0!important;padding:0!important}.rpBook{margin:0;padding:0}.rpPage{margin:0!important}}@media print{body>*:not(.rpBook){display:none!important}}';
+REPORT_CSS+=`
+/* PDF版型修復2027-01-01：A4全幅填滿、字級可讀、封面目錄封底與螢幕一致 */
+body.pdfMode .rpPage{height:1123px;min-height:1123px;display:flex!important;flex-direction:column;padding:16px 30px 56px 54px;font-size:19px;line-height:1.65;overflow:hidden}
+body.pdfMode .rpPage.rpA3{height:794px;min-height:794px;padding:14px 30px 52px 54px}
+body.pdfMode .rpHead{font-size:16px;padding:10px 2px}
+body.pdfMode h2.sec{font-size:31px;margin:22px 0 16px}
+body.pdfMode .card{padding:22px 24px;margin:16px 0;font-size:19px}
+body.pdfMode .kpis{gap:16px}body.pdfMode .kpi{padding:26px 14px;font-size:18px}body.pdfMode .kpi b{font-size:40px}
+body.pdfMode table{font-size:18px}body.pdfMode td,body.pdfMode th{padding:13px 10px}
+body.pdfMode .cover,body.pdfMode .backCover,body.pdfMode .tocPage,body.pdfMode .src{flex:1 1 auto;min-height:0;margin:0}
+body.pdfMode .cover{justify-content:flex-start;padding:72px 52px 48px;margin-left:-54px;padding-left:78px}
+body.pdfMode .cover h1{font-size:58px;line-height:1.25;margin:26px 0 18px}
+body.pdfMode .cover .slogan{font-size:23px;line-height:1.7}
+body.pdfMode .cover .badge,body.pdfMode .cover .rpSpec{font-size:17px;padding:7px 18px}
+body.pdfMode .validityBox{font-size:19px;line-height:1.75;padding:22px;margin:30px 0;max-width:none}
+body.pdfMode .coverMetaGrid{font-size:19px;gap:14px 24px;margin-top:28px}
+body.pdfMode .tocPage{padding:52px 48px;display:flex;flex-direction:column}
+body.pdfMode .tocList{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+body.pdfMode .tocList li{font-size:24px;padding:18px 6px}
+body.pdfMode .backCover{justify-content:space-evenly;padding:56px 52px;margin-left:-54px;padding-left:78px;font-size:20px}
+body.pdfMode .src{padding:44px 42px;font-size:19px;line-height:1.85}
+body.pdfMode .check{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0}
+body.pdfMode .check li{font-size:15.5px;line-height:1.55;padding:12px 14px;margin:0}
+body.pdfMode .rpFoot{font-size:14px;padding:12px}
+@media print{body{font-size:12.5pt}.rpPage{min-height:262mm;display:flex!important;flex-direction:column}h2.sec{font-size:20pt}.card{padding:16px 18px;margin:12px 0;font-size:12.5pt}.kpi{padding:20px 10px}.kpi b{font-size:28pt}td,th{padding:10px 8px;font-size:12pt}.rpPage>.cover,.rpPage>.backCover{flex:1;min-height:0;justify-content:flex-start;padding:44px 36px}.cover h1{font-size:34pt}.cover .slogan{font-size:15pt}.validityBox{font-size:12.5pt;padding:18px;margin:24px 0;max-width:none}.coverMetaGrid{font-size:12.5pt;gap:10px 20px}.tocPage{flex:1;min-height:0;padding:36px 34px;display:flex;flex-direction:column}.tocList{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.tocList li{font-size:15pt;padding:14px 4px}.backCover{justify-content:space-evenly;font-size:13pt}.src{flex:1;min-height:0;padding:32px;font-size:12.5pt;line-height:1.8}.check{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check li{font-size:10.5pt;line-height:1.5;padding:9px 11px;margin:0}}
+`;
+REPORT_CSS+=`
+body.pdfMode .rpPage>.card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+body.pdfMode .check{gap:10px}body.pdfMode .check li{font-size:14.5px;line-height:1.45;padding:9px 12px}
+body.pdfMode .rpPage:has(.check) h2.sec{margin:14px 0 10px}
+@media print{.rpPage>.card{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.check li{font-size:10pt;padding:8px 10px}}
+`;
+REPORT_CSS+=`
+/* 自然流動分頁2027-01-01：內容太多適當調整、不硬鎖一頁、項目內容都要有 */
+body.pdfMode .rpPage{height:auto;min-height:0;overflow:visible}
+body.pdfMode .rpPage:has(>.cover),body.pdfMode .rpPage:has(>.backCover),body.pdfMode .rpPage:has(>.tocPage){height:1123px;min-height:1123px}
+body.pdfMode .rpPage.rpA3{height:794px;min-height:794px;overflow:hidden}
+body.pdfMode .rpPage>.card{flex:none;display:block}
+body.pdfMode .check{display:block}
+body.pdfMode .check li{font-size:17px;line-height:1.6;padding:13px 16px;margin:10px 0}
+body.pdfMode .src{flex:none}
+@media print{.rpPage{min-height:0;display:block!important;break-after:auto;page-break-after:auto}.rpPage:has(>.cover),.rpPage:has(>.tocPage),.rpPage:has(>.backCover),.rpPage.rpA3{break-after:page;page-break-after:always;min-height:262mm}.rpPage.rpA3{min-height:0}.rpPage>.card{flex:none;display:block;break-inside:auto}.check{display:block}.check li{font-size:11.5pt;line-height:1.6;padding:10px 13px;margin:8px 0;break-inside:avoid}.card,figure{break-inside:auto}h2.sec{break-after:avoid}}
+`;
+REPORT_CSS+=`/*封底底部防裁*/body.pdfMode .backCover{padding:40px 52px 64px;font-size:18px}@media print{.backCover{padding-bottom:36px}}`;
 const REPORT_PAGER_JS = `(function(){
 var raw=[].slice.call(document.body.children).filter(function(el){return !el.classList.contains('printBtn')&&!el.classList.contains('pdfBtn')&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE';});
 var items=[];
@@ -1264,6 +1308,63 @@ items.forEach(function(it){
   if(el.classList.contains('cover')||el.classList.contains('backCover'))cur=null;
 });
 pages.forEach(function(pg){if(pg.classList.contains('rpA3')&&!pg.querySelector('figure')){pg.classList.remove('rpA3');delete pg.dataset.mapChap;}});
+
+/* 自然流動：量測內容高度，章節可跨頁、小章節可同頁接續，項目不遺漏 */
+(function(){
+ var meas=document.createElement('div');meas.style.cssText='position:absolute;left:-9999px;top:0;width:820px;visibility:hidden;font-size:19px;line-height:1.65';
+ document.body.appendChild(meas);
+ function hOf(el){var c=el.cloneNode(true);meas.appendChild(c);var h=c.offsetHeight||0;meas.removeChild(c);return h;}
+ function splitEl(el,avail){
+   var kids=null;
+   if(el.tagName==='UL'||el.tagName==='OL')kids=[].slice.call(el.children);
+   else if(el.classList&&(el.classList.contains('card')||el.classList.contains('rpBlur')))kids=[].slice.call(el.children);
+   else if(el.tagName==='TABLE'){var tb=el.querySelector('tbody');if(tb)kids=[].slice.call(tb.children);}
+   if(!kids||kids.length<2)return null;
+   var first=el.cloneNode(false),rest=el.cloneNode(false),used=0,i=0;
+   if(el.tagName==='TABLE'){var th=el.querySelector('thead');if(th){first.appendChild(th.cloneNode(true));rest.appendChild(th.cloneNode(true));}
+     var fb=document.createElement('tbody'),rb=document.createElement('tbody');first.appendChild(fb);rest.appendChild(rb);
+     for(;i<kids.length;i++){var kh=hOf(kids[i])+8;if(i>0&&used+kh>avail)break;used+=kh;fb.appendChild(kids[i]);}
+     for(;i<kids.length;i++)rb.appendChild(kids[i]);
+     return rb.children.length?[first,rest]:null;}
+   for(;i<kids.length;i++){var kh2=hOf(kids[i])+10;if(i>0&&used+kh2>avail)break;used+=kh2;first.appendChild(kids[i]);}
+   for(;i<kids.length;i++)rest.appendChild(kids[i]);
+   return rest.children.length?[first,rest]:null;
+ }
+ var _probe=document.createElement('div');_probe.textContent='量測';meas.appendChild(_probe);var _ph=_probe.offsetHeight;meas.removeChild(_probe);if(!_ph||_ph<5){document.body.removeChild(meas);return;}/*量測不可用跳過*/
+ var MAXH=980,out=[];
+ pages.forEach(function(pg){
+   if(pg.querySelector('.cover,.backCover,.tocPage')||pg.classList.contains('rpA3')){out.push(pg);return;}
+   var queue=[].slice.call(pg.children),curP=null,used=0;
+   function start(){curP=document.createElement('section');curP.className='rpPage';out.push(curP);used=70;}
+   start();
+   while(queue.length){
+     var el=queue.shift(),eh=hOf(el)+14;
+     if(used+eh<=MAXH||curP.children.length===0&&eh<=MAXH+260){curP.appendChild(el);used+=eh;continue;}
+     var sp=splitEl(el,Math.max(240,MAXH-used));
+     if(sp){curP.appendChild(sp[0]);start();queue.unshift(sp[1]);continue;}
+     if(curP.children.length===0){curP.appendChild(el);used+=eh;continue;}
+     start();queue.unshift(el);
+   }
+   curP.dataset.flowH=used;
+ });
+ /* 小頁與下一頁合併接續（非封面目錄封底A3） */
+ var merged=[];
+ for(var i=0;i<out.length;i++){
+   var pg=out[i];
+   var lock=pg.querySelector('.cover,.backCover,.tocPage')||pg.classList.contains('rpA3');
+   if(!lock&&merged.length){
+     var prev=merged[merged.length-1];
+     var prevLock=prev.querySelector('.cover,.backCover,.tocPage')||prev.classList.contains('rpA3');
+     var ph=0;[].slice.call(prev.children).forEach(function(c){ph+=hOf(c)+14;});
+     var ch=0;[].slice.call(pg.children).forEach(function(c){ch+=hOf(c)+14;});
+     if(!prevLock&&ph+ch<=MAXH+70){[].slice.call(pg.children).forEach(function(c){prev.appendChild(c);});continue;}
+   }
+   merged.push(pg);
+ }
+ pages=merged.filter(function(pg){/*移除無用佔頁*/var t=(pg.textContent||'').replace(/\s+/g,'');return t.length>8||pg.querySelector('figure,img,table');});
+ document.body.removeChild(meas);
+})();
+
 if(!pages.length)return;
 var book=document.createElement('main');book.className='rpBook';book.setAttribute('aria-label','報告書逐頁預覽');
 pages.forEach(function(pg,i){
@@ -1314,7 +1415,7 @@ pages.forEach(function(pg,i){
   pg.appendChild(f);book.appendChild(pg);
 });
 document.body.appendChild(book);
-var _chapPage={};pages.forEach(function(pg,i){var hh=pg.querySelector('h2.sec');if(hh){var _t=hh.textContent.trim();var _no=_t.charAt(0);if(_no&&!_chapPage[_no])_chapPage[_no]=i+1;}if(pg.querySelector('.src')&&!_chapPage['src'])_chapPage['src']=i+1;});
+var _chapPage={};pages.forEach(function(pg,i){[].slice.call(pg.querySelectorAll('h2.sec')).forEach(function(hh){var _no=hh.textContent.trim().charAt(0);if(_no&&!_chapPage[_no])_chapPage[_no]=i+1;});if(pg.querySelector('.src')&&!_chapPage['src'])_chapPage['src']=i+1;});
 [].slice.call(document.querySelectorAll('.tocPg')).forEach(function(sp){var no=sp.getAttribute('data-toc-no');var pgNo=_chapPage[no];if(!pgNo){var li=sp.closest?sp.closest('li'):null;if(li&&li.textContent.indexOf('資料來源')>=0)pgNo=_chapPage['src'];}sp.textContent=pgNo?('第 '+pgNo+' 頁'):'';});
 var nav=document.createElement('nav');nav.className='rpNav';nav.setAttribute('aria-label','報告書翻頁');
 var prev=document.createElement('button');prev.type='button';prev.textContent='◀ 上一頁';
@@ -1376,7 +1477,7 @@ window.__saveReportPdf=function(){
   .then(function(){return window.html2canvas?null:loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');})
   .then(function(){
     document.body.classList.add('pdfMode');window.scrollTo(0,0);
-    pages.forEach(function(pg){var a3=pg.classList.contains('rpA3');pg.style.width=(a3?1123:794)+'px';pg.style.maxWidth='none';pg.style.minHeight=(a3?760:1080)+'px';});
+    pages.forEach(function(pg){var a3=pg.classList.contains('rpA3');pg.style.width=(a3?1123:794)+'px';pg.style.maxWidth='none';var lockPg=!!pg.querySelector('.cover,.backCover,.tocPage');pg.style.height=(a3?794:(lockPg?1123:'auto'));if(typeof pg.style.height==='number')pg.style.height+='px';pg.style.minHeight=(a3?794:(lockPg?1123:0))+'px';});
     var pdfItems=[];
     var chain=Promise.resolve();
     pages.forEach(function(pg,i){
@@ -1385,18 +1486,23 @@ window.__saveReportPdf=function(){
         return window.html2canvas(pg,{scale:1.6,useCORS:true,backgroundColor:'#ffffff',logging:false}).then(function(cv){
           var a3=pg.classList.contains('rpA3');
           var pw=a3?1191:595,ph=842;
-          var ml=42,mr=28,mt=32,mb=32,aw=pw-ml-mr,ah=ph-mt-mb;
-          var sc=Math.min(aw/cv.width,ah/cv.height);
-          var w=cv.width*sc,h=cv.height*sc;
-          var b64=cv.toDataURL('image/jpeg',0.92).split(',')[1];
-          var bin=atob(b64);var bytes=new Uint8Array(bin.length);
-          for(var bi=0;bi<bin.length;bi++)bytes[bi]=bin.charCodeAt(bi);
-          pdfItems.push({pw:pw,ph:ph,w:w,h:h,x:ml+(aw-w)/2,y:ph-mt-h,iw:cv.width,ih:cv.height,bytes:bytes});
+          var w=pw,h=ph;
+          var sheetH=a3?cv.height:Math.round(cv.width*842/595);
+          for(var sy=0;sy<cv.height;sy+=sheetH){
+            var sh=Math.min(sheetH,cv.height-sy);
+            var scv=document.createElement('canvas');scv.width=cv.width;scv.height=sh;
+            scv.getContext('2d').fillStyle='#ffffff';scv.getContext('2d').fillRect(0,0,scv.width,sh);
+            scv.getContext('2d').drawImage(cv,0,sy,cv.width,sh,0,0,cv.width,sh);
+            var b64=scv.toDataURL('image/jpeg',0.92).split(',')[1];
+            var bin=atob(b64);var bytes=new Uint8Array(bin.length);
+            for(var bi=0;bi<bin.length;bi++)bytes[bi]=bin.charCodeAt(bi);
+            pdfItems.push({pw:pw,ph:ph,w:pw,h:ph*sh/sheetH,x:0,y:ph-ph*sh/sheetH,iw:scv.width,ih:scv.height,bytes:bytes});
+          }
         });
       });
     });
     return chain.then(function(){
-      document.body.classList.remove('pdfMode');pages.forEach(function(pg){pg.style.width='';pg.style.maxWidth='';pg.style.minHeight='';});show(cur);st.remove();
+      document.body.classList.remove('pdfMode');pages.forEach(function(pg){pg.style.width='';pg.style.maxWidth='';pg.style.height='';pg.style.minHeight='';});show(cur);st.remove();
       var blob=makePdfBlob(pdfItems);
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);
       a.download='找地好靈通報告書-'+(document.body.dataset.created||'').split('/').join('')+'.pdf';
@@ -1405,7 +1511,7 @@ window.__saveReportPdf=function(){
     });
   })
   .catch(function(e){
-    document.body.classList.remove('pdfMode');pages.forEach(function(pg){pg.style.width='';pg.style.maxWidth='';pg.style.minHeight='';});show(cur);st.remove();
+    document.body.classList.remove('pdfMode');pages.forEach(function(pg){pg.style.width='';pg.style.maxWidth='';pg.style.height='';pg.style.minHeight='';});show(cur);st.remove();
     alert('PDF 產生失敗，請改按「列印」，在列印畫面選「另存為 PDF」；若沒有該選項，請換 Chrome 瀏覽器再試。');
   });
 };
