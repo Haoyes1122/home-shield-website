@@ -2038,9 +2038,13 @@ function buy(product,btn){
    .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
    .then(function(y){
      if(!y.ok){msg.innerHTML+='<br>⚠️ '+esc((y.d&&y.d.message)||'付款頁開啟失敗，請用訂單編號聯絡我們');return;}
+     if(!y.d.gateway||!y.d.fields||!y.d.fields.TradeInfo){msg.innerHTML+='<br>⚠️ 付款表單資料不完整，沒有前往付款、也沒有扣款，請稍後再試。';return;}
      var f=document.createElement('form');f.method='POST';f.action=y.d.gateway;
      Object.keys(y.d.fields).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=y.d.fields[k];f.appendChild(i);});
-     document.body.appendChild(f);f.submit();
+     var go=document.createElement('button');go.type='submit';go.className='payOpt';go.textContent='前往藍新付款頁（信用卡／Apple Pay／ATM）';
+     f.appendChild(go);
+     msg.insertAdjacentHTML('beforeend','<br>若沒有自動跳轉，請按下方按鈕前往藍新付款頁。');
+     msg.appendChild(f);f.submit();
    });
  }).catch(function(){btn.disabled=false;msg.textContent='⚠️ 目前連不上付款系統，訂單還沒有建立，請稍後再試。';});
 }
@@ -2076,9 +2080,9 @@ function fetchOrder(o){return fetch(API+'/api/orders/'+encodeURIComponent(o.id)+
 function statusText(states){
  if(!states)return '報告書份數：目前連不上後台，無法確認份數（不會假裝解鎖）。請確認網路後再試。';
  var reps=states.filter(function(x){return x.ok&&x.d.report;});
- if(!reps.length){var pendSt=states.filter(function(x){return x.ok&&x.d.status==='pending';})[0];
+ if(!reps.length){var pendList=states.filter(function(x){return x.ok&&x.d.status==='pending';});var pendSt=pendList[pendList.length-1];
   if(pendSt){var qd=pendSt.d.queryDiag;var why=qd?('（查單狀態：'+(qd.tradeStatus==='0'?'藍新顯示尚未付款':(qd.message||qd.reason||'確認中'))+'）'):'';
-   return '報告書份數：訂單付款確認中，系統會自動向藍新查單開通，請稍候再查。'+why;}
+   return '報告書份數：訂單 '+pendSt.d.id+'（NT$'+pendSt.d.amount+'）付款確認中，系統會自動向藍新查單開通，請稍候再查，不要重複付款。'+why;}
   return '報告書份數：尚未購買。報告書月費 NT$99／月（每月10份）或單次 NT$15／份。';}
  var total=reps.reduce(function(a,x){return a+(x.d.report.quotaRemaining||0);},0);
  var exp=reps.map(function(x){return x.d.report.expires?String(x.d.report.expires).slice(0,10):'';}).filter(Boolean).sort().pop();
@@ -2093,7 +2097,7 @@ function checkOrders(){var orders=loadOrders().filter(function(o){return o.produ
  return Promise.all(orders.map(fetchOrder)).then(function(states){
    orderStates=states;renderStatus();
    /* 付款確認中自動重查（後台會向藍新查單補開通），不用使用者重整或重付 */
-   if(states.some(function(x){return x.ok&&x.d.status==='pending';})){if(payRetry<6){payRetry++;setTimeout(checkOrders,5000);}}else payRetry=0;
+   if(states.some(function(x){return x.ok&&x.d.status==='pending';})){if(payRetry<3){payRetry++;setTimeout(checkOrders,30000);}}else payRetry=0;
    /* 已解鎖紀錄向後台驗證訂單已付款才恢復清晰版；連不上/未付款不恢復 */
    var unlocks=loadUnlocks();window._unlockedSigs=window._unlockedSigs||{};
    Object.keys(unlocks).forEach(function(sig){var rec=unlocks[sig];
